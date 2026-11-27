@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/glof/scenario_schema_v0.1.json",
+  "title": "冰湖灾害过程场景 Schema v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "scenario_id",
+    "scenario_type",
+    "environment",
+    "trigger",
+    "workflow",
+    "process_results",
+    "uncertainty",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "scenario_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,127}$"
+    },
+    "scenario_type": {
+      "type": "string",
+      "enum": [
+        "historical_reconstruction",
+        "forward_simulation",
+        "idealized",
+        "counterfactual",
+        "out_of_distribution",
+        "stress_test"
+      ]
+    },
+    "parent_scenario_id": {
+      "type": ["string", "null"]
+    },
+    "intervention": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["variable_id", "baseline_value", "intervened_value", "other_variables_fixed"],
+      "properties": {
+        "variable_id": {"type": "string"},
+        "baseline_value": {},
+        "intervened_value": {},
+        "other_variables_fixed": {"type": "boolean"}
+      }
+    },
+    "environment": {
+      "$ref": "#/$defs/environment"
+    },
+    "trigger": {
+      "$ref": "#/$defs/trigger"
+    },
+    "observations": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/observation"}
+    },
+    "workflow": {
+      "$ref": "#/$defs/workflow"
+    },
+    "process_results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/process_result"}
+    },
+    "outcome": {
+      "type": ["object", "null"],
+      "additionalProperties": true
+    },
+    "uncertainty": {
+      "$ref": "#/$defs/uncertainty_block"
+    },
+    "applicability": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/applicability_record"}
+    },
+    "visualization": {
+      "$ref": "#/$defs/visualization"
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    }
+  },
+  "$defs": {
+    "value_with_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit", "source_type"],
+      "properties": {
+        "value": {"type": ["number", "string", "boolean", "array", "object", "null"]},
+        "unit": {"type": "string"},
+        "source_type": {
+          "type": "string",
+          "enum": ["observed", "derived", "assumed", "simulated", "calibrated", "expert_label"]
+        },
+        "source_id": {"type": ["string", "null"]},
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "exploratory"]
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["site_id", "crs", "dem", "lake", "dam"],
+      "properties": {
+        "site_id": {"type": "string", "minLength": 1},
+        "crs": {"type": "string", "minLength": 3},
+        "dem": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["uri", "horizontal_resolution_m", "vertical_unit"],
+          "properties": {
+            "uri": {"type": "string", "minLength": 1},
+            "horizontal_resolution_m": {"type": "number", "exclusiveMinimum": 0},
+            "vertical_unit": {"const": "m"},
+            "vertical_datum": {"type": ["string", "null"]}
+          }
+        },
+        "lake": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["surface_elevation_m", "area_m2", "volume_m3"],
+          "properties": {
+            "surface_elevation_m": {"type": "number"},
+            "area_m2": {"type": "number", "exclusiveMinimum": 0},
+            "volume_m3": {"type": "number", "exclusiveMinimum": 0},
+            "bathymetry_uri": {"type": ["string", "null"]}
+          }
+        },
+        "dam": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["crest_elevation_m", "freeboard_m", "material_class"],
+          "properties": {
+            "crest_elevation_m": {"type": "number"},
+            "freeboard_m": {"type": "number", "minimum": 0},
+            "crest_width_m": {"type": "number", "exclusiveMinimum": 0},
+            "downstream_slope_deg": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 90},
+            "material_class": {
+              "type": "string",
+              "enum": ["noncohesive", "mixed", "cohesive", "ice_cored", "unknown"]
+            },
+            "buried_ice_presence": {
+              "type": "string",
+              "enum": ["present", "absent", "unknown"]
+            }
+          }
+        }
+      }
+    },
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "source_volume_m3", "effective_entry_volume_m3", "source_geometry", "entry_location", "entry_velocity_m_s"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["ice_avalanche", "rock_avalanche", "landslide", "rock_ice_avalanche", "mixed", "unknown"]
+        },
+        "source_volume_m3": {"type": "number", "exclusiveMinimum": 0},
+        "effective_entry_volume_m3": {"type": "number", "exclusiveMinimum": 0},
+        "source_geometry": {"$ref": "#/$defs/geometry"},
+        "entry_location": {"$ref": "#/$defs/point_geometry"},
+        "entry_velocity_m_s": {"type": "number", "exclusiveMinimum": 0},
+        "entry_angle_deg": {"type": "number", "minimum": 0, "maximum": 90},
+        "entry_density_kg_m3": {"type": "number", "exclusiveMinimum": 0},
+        "entry_duration_s": {"type": "number", "exclusiveMinimum": 0},
+        "source_type": {
+          "type": "string",
+          "enum": ["observed", "derived", "assumed", "simulated", "calibrated", "expert_label"]
+        },
+        "source_id": {"type": ["string", "null"]}
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "required": ["type", "coordinates"],
+      "properties": {
+        "type": {"type": "string", "enum": ["Point", "Polygon"]},
+        "coordinates": {"type": "array", "minItems": 2}
+      }
+    },
+    "point_geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "coordinates"],
+      "properties": {
+        "type": {"const": "Point"},
+        "coordinates": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {"type": "number"}
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["observation_id", "modality", "uri", "source_id"],
+      "properties": {
+        "observation_id": {"type": "string"},
+        "modality": {"type": "string", "enum": ["optical", "sar", "dem", "bathymetry", "field_measurement", "text", "video"]},
+        "uri": {"type": "string"},
+        "source_id": {"type": "string"},
+        "timestamp": {"type": ["string", "null"], "format": "date-time"}
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workflow_id", "modules"],
+      "properties": {
+        "workflow_id": {"type": "string"},
+        "modules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["stage", "model_id", "model_version", "status"],
+            "properties": {
+              "stage": {"type": "string", "enum": ["P0", "P1", "P2", "P3", "P4"]},
+              "model_id": {"type": "string"},
+              "model_version": {"type": "string"},
+              "status": {"type": "string", "enum": ["pending", "running", "succeeded", "failed", "insufficient_input", "out_of_domain", "not_applicable"]},
+              "parameters": {"type": "object"}
+            }
+          }
+        }
+      }
+    },
+    "process_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage", "status", "model_id", "outputs", "label_confidence"],
+      "properties": {
+        "stage": {"type": "string", "enum": ["P0", "P1", "P2", "P3", "P4"]},
+        "status": {"type": "string", "enum": ["succeeded", "failed", "insufficient_input", "out_of_domain", "not_applicable"]},
+        "model_id": {"type": "string"},
+        "outputs": {"type": "object"},
+        "artifact_uris": {"type": "array", "items": {"type": "string"}},
+        "label_confidence": {"type": "string", "enum": ["high", "medium", "low", "exploratory"]}
+      }
+    },
+    "uncertainty_block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input_uncertainty", "model_uncertainty", "output_uncertainty"],
+      "properties": {
+        "input_uncertainty": {"type": "array", "items": {"$ref": "#/$defs/uncertainty_record"}},
+        "model_uncertainty": {"type": "array", "items": {"$ref": "#/$defs/uncertainty_record"}},
+        "output_uncertainty": {"type": "array", "items": {"$ref": "#/$defs/uncertainty_record"}}
+      }
+    },
+    "uncertainty_record": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["variable_id", "representation"],
+      "properties": {
+        "variable_id": {"type": "string"},
+        "representation": {"type": "string", "enum": ["interval", "distribution", "ensemble", "categorical_confidence", "unknown"]}
+      }
+    },
+    "applicability_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "status"],
+      "properties": {
+        "model_id": {"type": "string"},
+        "status": {"type": "string", "enum": ["in_domain", "near_boundary", "out_of_domain", "unknown"]},
+        "reason": {"type": ["string", "null"]}
+      }
+    },
+    "visualization": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "time_origin": {"type": "string"},
+        "time_unit": {"const": "s"},
+        "snapshot_manifest_uri": {"type": ["string", "null"]},
+        "render_manifest_uri": {"type": ["string", "null"]},
+        "available_modalities": {
+          "type": "array",
+          "items": {"type": "string", "enum": ["map", "three_dimensional", "time_series", "process_graph", "image", "video", "text"]},
+          "uniqueItems": true
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["created_at", "created_by", "sources"],
+      "properties": {
+        "created_at": {"type": "string", "format": "date-time"},
+        "created_by": {"type": "string"},
+        "code_version": {"type": ["string", "null"]},
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source_id", "source_type", "citation_or_uri"],
+            "properties": {
+              "source_id": {"type": "string"},
+              "source_type": {"type": "string", "enum": ["paper", "dataset", "observation", "model", "expert", "synthetic"]},
+              "citation_or_uri": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

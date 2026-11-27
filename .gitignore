@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local data and simulation caches
+data/raw/
+data/interim/
+data/processed/
+simulation_runs/
+cache/
+
+# Large scientific and visualization outputs
+*.tif
+*.tiff
+*.nc
+*.h5
+*.hdf5
+*.zarr/
+*.vtk
+*.vtu
+*.pvtu
+*.xdmf
+*.mp4
+*.avi
+*.mov
+
+# Secrets and local configuration
+.env
+.env.*
+*.token
+*.key

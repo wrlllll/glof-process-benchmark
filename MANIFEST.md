@@ -1,0 +1,28 @@
+# Research Output Manifest
+
+> Auto-maintained by ARIS skills. Tracks all generated artifacts across the research lifecycle.
+
+| Timestamp | Skill | File | Stage | Description |
+|-----------|-------|------|-------|-------------|
+| 2026-11-27 12:00 | /experiment-plan | refine-logs/EXPERIMENT_PLAN_20261127_120020.md | implementation | 研究内容一分阶段执行与实验计划 |
+| 2026-11-27 12:00 | /experiment-plan | refine-logs/EXPERIMENT_PLAN.md | implementation | latest copy |
+| 2026-11-27 12:00 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER_20261127_120020.md | implementation | 研究内容一逐项执行跟踪表 |
+| 2026-11-27 12:00 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER.md | implementation | latest copy |
+| 2026-11-27 12:11 | direct implementation | artifacts/s1/process_variables_v0.1.csv | implementation | P0-P4过程变量字典v0.1 |
+| 2026-11-27 12:11 | direct implementation | artifacts/s1/process_states_v0.1.yaml | implementation | 过程状态、约束和失败码v0.1 |
+| 2026-11-27 12:11 | direct implementation | artifacts/s1/model_registry_v0.1.yaml | implementation | 候选与参考模型注册表v0.1 |
+| 2026-11-27 12:11 | direct implementation | artifacts/s1/scenario_schema_v0.1.json | implementation | 场景JSON Schema v0.1 |
+| 2026-11-27 12:11 | direct implementation | artifacts/s1/examples/scenario_valid_minimal.json | implementation | 通过校验的合成演示场景 |
+| 2026-11-27 12:11 | direct implementation | artifacts/s1/examples/invalid/invalid_cases.json | implementation | 五类非法场景变异测试 |
+| 2026-11-27 12:11 | direct implementation | scripts/validate_s1.py | implementation | S1结构与语义自动校验脚本 |
+| 2026-11-27 12:11 | direct implementation | artifacts/s1/README.md | implementation | S1文件说明与证据边界 |
+| 2026-11-27 12:11 | direct implementation | refine-logs/EXPERIMENT_TRACKER_20261127_121129.md | implementation | S1完成后的执行跟踪表快照 |
+| 2026-11-27 12:11 | direct implementation | refine-logs/EXPERIMENT_TRACKER.md | implementation | latest copy updated after S1 validation |
+| 2026-11-27 12:20 | workspace setup | WORKSPACE.md | implementation | 研究工作区统一入口与导航 |
+| 2026-11-27 12:20 | workspace setup | .gitignore | implementation | 排除大型数据、仿真缓存和敏感配置 |
+| 2026-11-27 12:20 | workspace setup | literature/README.md | implementation | 文献工作目录说明 |
+| 2026-11-27 12:20 | workspace setup | src/README.md | implementation | 流程代码目录说明 |
+| 2026-11-27 12:20 | workspace setup | tests/README.md | implementation | 测试目录说明 |
+| 2026-11-27 12:20 | workspace setup | data/README.md | implementation | 本地数据目录说明 |
+| 2026-11-27 12:20 | workspace setup | visualization/README.md | implementation | 可视化目录说明 |
+| 2026-11-27 12:20 | workspace setup | benchmark/README.md | implementation | Benchmark目录说明 |

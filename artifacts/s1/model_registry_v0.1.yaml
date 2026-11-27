@@ -1,0 +1,216 @@
+registry_version: "0.1"
+updated_at: "2026-11-27"
+status_legend:
+  planned: 已确定接口但尚未实现
+  candidate: 候选方法且需继续提取公式与适用域
+  reference: 用作文献或高保真对照
+  implemented: 已实现并通过最小测试
+
+models:
+  - model_id: P0_SCENARIO_INPUT_V0_1
+    stage: P0
+    method_name: 标准化环境与触发条件适配器
+    status: planned
+    executable: false
+    fidelity: data_adapter
+    inputs:
+      - dem
+      - lake_surface_elevation
+      - lake_area
+      - lake_volume
+      - dam_crest_elevation
+      - dam_freeboard
+      - source_volume
+      - source_location
+      - entry_location
+      - entry_velocity
+    outputs:
+      - effective_entry_volume
+      - trigger_type
+      - entry_location
+      - entry_velocity
+      - entry_angle
+    applicability: 首版仅处理崩滑体有效进入湖泊的情景。
+    known_uncertainties:
+      - 源区体积
+      - 源区到入湖点的体积损失
+      - 入湖速度和角度
+      - DEM与空间配准
+    evidence:
+      - doi: 10.5194/nhess-25-1841-2025
+        role: 参数敏感性依据
+
+  - model_id: P1_IMPULSE_PRODUCT_CANDIDATE
+    stage: P1
+    method_name: Impulse Product Parameter经验关系
+    status: candidate
+    executable: false
+    fidelity: low_cost_empirical
+    inputs:
+      - effective_entry_volume
+      - entry_velocity
+      - entry_angle
+      - entry_density
+      - bathymetry
+    outputs:
+      - initial_wave_amplitude
+      - initial_wave_height
+      - initial_wave_period
+      - initial_wave_type
+    applicability: 需从原文继续提取无量纲参数范围和尺度限制。
+    known_uncertainties:
+      - 实验尺度向真实湖泊外推
+      - 入湖体形状和颗粒性质简化
+      - 波高定义与测点差异
+    evidence:
+      - doi: 10.1061/(ASCE)WW.1943-5460.0000037
+        role: 候选经验关系
+      - doi: 10.1016/j.oceaneng.2010.12.010
+        role: 波型分类候选依据
+
+  - model_id: P1_P2_3D_HYDRO_REFERENCE
+    stage: P1_P2
+    method_name: 三维非静水湖动力模拟
+    status: reference
+    executable: false
+    fidelity: high
+    inputs:
+      - bathymetry
+      - lake_surface_elevation
+      - entry_location
+      - source_volume
+      - entry_velocity
+      - entry_duration
+    outputs:
+      - initial_wave_amplitude
+      - dam_front_water_level_ts
+      - dam_front_velocity_ts
+      - dam_front_arrival_time
+      - overtopping_discharge_ts
+    applicability: 用于少量典型和临界情景复核而非全量标签生成。
+    known_uncertainties:
+      - 入湖边界条件表示
+      - 网格和湍流模型
+      - 入湖体水体等效与质量动量边界差异
+    evidence:
+      - doi: 10.5194/nhess-18-1373-2018
+        role: 敏感性与边界条件证据
+      - doi: 10.5194/hess-20-2519-2016
+        role: Palcacocha完整链案例
+
+  - model_id: P2_PROPAGATION_LOW_COST_V0_1
+    stage: P2
+    method_name: 湖内传播简化模型
+    status: planned
+    executable: false
+    fidelity: low_to_medium
+    inputs:
+      - initial_wave_amplitude
+      - initial_wave_period
+      - initial_wave_type
+      - bathymetry
+      - dem
+      - dam_crest_elevation
+    outputs:
+      - dam_front_arrival_time
+      - dam_front_water_level_ts
+      - dam_front_velocity_ts
+      - dam_front_max_level_increment
+      - maximum_runup
+    applicability: 方法尚待从候选经验衰减或浅水模型中确定。
+    known_uncertainties:
+      - 湖盆几何简化
+      - 波浪反射与破碎
+      - 一维或二维近似
+    evidence:
+      - doi: 10.1016/j.geomorph.2014.06.031
+        role: 模块链和耦合依据
+
+  - model_id: P3_OVERTOPPING_V0_1
+    stage: P3
+    method_name: 基于坝前过程线和坝顶几何的漫顶计算
+    status: planned
+    executable: false
+    fidelity: low_to_medium
+    inputs:
+      - dam_front_water_level_ts
+      - dam_front_velocity_ts
+      - dam_crest_elevation
+      - dam_crest_width
+    outputs:
+      - overtopping_state
+      - overtopping_discharge_ts
+      - overtopping_peak_discharge
+      - overtopping_volume
+      - overtopping_duration
+      - overtopping_max_depth
+    applicability: 首版需区分脉冲漫顶与持续过流并保留完整过程线。
+    known_uncertainties:
+      - 堰流近似对瞬变涌浪的适用性
+      - 坝顶实际几何
+      - 时间分辨率
+    evidence:
+      - doi: 10.5194/hess-20-2519-2016
+        role: 完整链接口参照
+
+  - model_id: P4_EROSION_RULE_V0_1
+    stage: P4
+    method_name: 坝坡侵蚀等级与概率规则
+    status: planned
+    executable: false
+    fidelity: screening
+    inputs:
+      - overtopping_discharge_ts
+      - overtopping_volume
+      - overtopping_duration
+      - overtopping_max_depth
+      - overtopping_max_velocity
+      - dam_downstream_slope
+      - dam_material_class
+      - dam_grain_size_d50
+      - dam_cohesion
+      - buried_ice_presence
+    outputs:
+      - erosion_state
+      - erosion_probability
+      - breach_formed
+    applicability: 用于场景筛选和不确定标签；不能替代水沙动力溃口模型。
+    known_uncertainties:
+      - 坝料参数难以观测
+      - 埋冰与非均质结构
+      - 漫顶侵蚀正反馈被简化
+    evidence:
+      - doi: 10.5194/nhess-22-3041-2022
+        role: 侵蚀参数不确定性依据
+      - doi: 10.1002/2014WR016620
+        role: 非黏性土坝漫顶侵蚀实验依据
+
+  - model_id: INTEGRATED_R_AVAFLOW_REFERENCE
+    stage: P0_P4
+    method_name: r.avaflow集成多相过程链模型
+    status: reference
+    executable: false
+    fidelity: high
+    inputs:
+      - dem
+      - bathymetry
+      - source_volume
+      - source_location
+      - dam_material_class
+      - dam_internal_friction_angle
+    outputs:
+      - process_time_series
+      - erosion_and_entrainment_fields
+      - integrated_process_outcomes
+    applicability: 用于少量典型、临界和模型分歧情景的对照。
+    known_uncertainties:
+      - DEM
+      - 入湖体积和源区
+      - 夹带系数
+      - 基底摩擦角
+      - 参数回算到前向预测的迁移
+    evidence:
+      - doi: 10.5194/hess-24-93-2020
+        role: 多竞争情景回算
+      - doi: 10.5194/nhess-25-1841-2025
+        role: 输入参数敏感性

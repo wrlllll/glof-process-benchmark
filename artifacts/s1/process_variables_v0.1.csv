@@ -1,0 +1,51 @@
+variable_id,stage,name_zh,name_en,symbol,data_type,unit,role,source_type,required,valid_range,spatial_reference,temporal_semantics,uncertainty,notes
+dem,P0,数字高程模型,digital elevation model,DEM,raster,m,context,observed_or_derived,required,resolution_and_vertical_accuracy_must_be_recorded,scenario_crs,static,source_and_vertical_error,地形基准
+lake_surface_elevation,P0,湖面高程,lake surface elevation,z_lake,float,m,input,observed_or_assumed,required,finite,scenario_crs,initial,interval_or_distribution,必须声明高程基准
+lake_area,P0,湖泊面积,lake area,A_lake,float,m2,input,observed_or_derived,required,greater_than_0,scenario_crs,initial,measurement_error,对应初始湖面
+lake_volume,P0,湖泊体积,lake volume,V_lake,float,m3,input,derived_or_assumed,required,greater_than_0,scenario_crs,initial,interval_or_distribution,应记录水深面积关系来源
+bathymetry,P0,湖盆水深,bathymetry,h_b,raster_or_mesh,m,input,observed_derived_or_assumed,conditional,nonnegative,scenario_crs,initial,source_and_interpolation_error,高保真传播模型通常需要
+dam_crest_elevation,P0,坝顶高程,dam crest elevation,z_crest,float,m,input,observed_or_derived,required,finite,scenario_crs,initial,measurement_error,与湖面高程共同确定超高
+dam_freeboard,P0,坝顶超高,dam freeboard,F,float,m,input,derived,required,greater_than_or_equal_to_0,dam_section,initial,propagated_error,应满足坝顶高程减湖面高程
+dam_crest_width,P0,坝顶宽度,dam crest width,B_c,float,m,input,observed_or_assumed,conditional,greater_than_0,dam_section,initial,interval_or_distribution,漫顶计算输入
+dam_height,P0,坝高,dam height,H_d,float,m,input,observed_or_derived,optional,greater_than_0,dam_section,initial,measurement_error,侵蚀与稳定性背景量
+dam_upstream_slope,P0,坝体上游坡度,upstream dam slope,S_u,float,degree,input,derived_or_assumed,optional,between_0_and_90,dam_section,initial,interval,角度制
+dam_downstream_slope,P0,坝体下游坡度,downstream dam slope,S_d,float,degree,input,derived_or_assumed,conditional,between_0_and_90,dam_section,initial,interval,侵蚀模块重要输入
+dam_material_class,P0,坝体材料类别,dam material class,C_mat,enum,none,input,observed_or_expert_label,required,[noncohesive|mixed|cohesive|ice_cored|unknown],dam_body,static,categorical_confidence,unknown必须降低P4可信度
+dam_grain_size_d50,P0,坝料中值粒径,median grain size,d50,float,m,input,observed_or_assumed,optional,greater_than_0,dam_body,static,interval_or_distribution,不可无来源跨案例迁移
+dam_cohesion,P0,坝料黏聚力,dam material cohesion,c,float,Pa,input,observed_calibrated_or_assumed,optional,greater_than_or_equal_to_0,dam_body,static,interval_or_distribution,P4高不确定参数
+dam_internal_friction_angle,P0,坝料内摩擦角,internal friction angle,phi,float,degree,input,observed_calibrated_or_assumed,optional,between_0_and_90,dam_body,static,interval_or_distribution,P4参数
+buried_ice_presence,P0,坝内埋冰状态,buried ice presence,C_ice,enum,none,input,observed_or_assumed,optional,[present|absent|unknown],dam_body,static,categorical_confidence,影响侵蚀与稳定性
+trigger_type,P0,触发类型,trigger type,T_trig,enum,none,input,observed_or_assumed,required,[ice_avalanche|rock_avalanche|landslide|rock_ice_avalanche|mixed|unknown],source_area,event,categorical_confidence,首版聚焦崩滑体入湖
+source_volume,P0,源区体积,source volume,V_s,float,m3,input,derived_or_assumed,required,greater_than_0,source_area,event,interval_or_distribution,优先敏感参数
+source_location,P0,源区位置,source location,x_s,point_or_polygon,scenario_crs,input,observed_or_derived,required,inside_study_area,source_area,initial,spatial_error,必须保存几何来源
+entry_location,P0,入湖位置,lake entry location,x_e,point,scenario_crs,input,derived_or_simulated,required,on_lake_boundary,lake_boundary,event,spatial_error,影响传播距离和方向
+entry_velocity,P0,入湖速度,entry velocity,v_e,float,m_per_s,input,simulated_or_assumed,required,greater_than_0,entry_location,event,interval_or_distribution,不可与源区速度混用
+entry_angle,P0,入湖角度,entry angle,alpha,float,degree,input,derived_or_assumed,conditional,between_0_and_90,entry_location,event,interval,相对水平面定义
+entry_density,P0,入湖体堆积密度,bulk density,rho_s,float,kg_per_m3,input,observed_or_assumed,conditional,greater_than_0,entry_location,event,interval_or_distribution,混合体需说明定义
+entry_duration,P0,入湖历时,entry duration,T_e,float,s,input,simulated_or_assumed,conditional,greater_than_0,entry_location,event,interval,边界条件参数
+effective_entry_volume,P0,有效入湖体积,effective entering volume,V_e,float,m3,intermediate,simulated_or_derived,required,greater_than_0,entry_location,event,propagated_uncertainty,不等同于源区总体积
+initial_wave_amplitude,P1,初始涌浪振幅,initial wave amplitude,a_0,float,m,output,simulated,required,greater_than_or_equal_to_0,near_entry,initial_wave,model_and_input_uncertainty,需声明测点定义
+initial_wave_height,P1,初始涌浪波高,initial wave height,H_0,float,m,output,simulated,conditional,greater_than_or_equal_to_0,near_entry,initial_wave,model_and_input_uncertainty,不得与振幅混用
+initial_wave_period,P1,初始涌浪周期,initial wave period,T_0,float,s,output,simulated,conditional,greater_than_0,near_entry,initial_wave,model_and_input_uncertainty,传播模块接口
+initial_wave_type,P1,初始涌浪类型,initial wave type,C_wave,enum,none,output,simulated_or_rule_based,optional,[stokes|cnoidal|solitary|bore|impulsive|unknown],near_entry,initial_wave,categorical_confidence,分类规则需记录适用域
+initial_wave_energy,P1,初始涌浪能量,initial wave energy,E_0,float,J,output,simulated_or_derived,optional,greater_than_or_equal_to_0,near_entry,initial_wave,propagated_uncertainty,用于模型间对照
+dam_front_arrival_time,P2,波浪到坝时间,wave arrival time at dam,t_a,float,s,output,simulated,required,greater_than_or_equal_to_0,dam_front,event,model_and_input_uncertainty,相对触发时刻
+dam_front_water_level_ts,P2,坝前水位过程线,dam front water level time series,eta_d,time_series,m,output,simulated,required,finite,dam_front,time_varying,ensemble_or_interval,首选传给P3的接口
+dam_front_velocity_ts,P2,坝前流速过程线,dam front velocity time series,u_d,time_series,m_per_s,output,simulated,conditional,finite,dam_front,time_varying,ensemble_or_interval,需说明深度平均或局部值
+dam_front_max_level_increment,P2,坝前最大增水,maximum dam-front level rise,delta_eta_max,float,m,output,derived_from_simulation,required,greater_than_or_equal_to_0,dam_front,event,propagated_uncertainty,诊断量
+maximum_runup,P2,最大爬高,maximum run-up,R_max,float,m,output,simulated,optional,greater_than_or_equal_to_0,shore_or_dam,event,model_and_input_uncertainty,必须说明相对基准
+overtopping_state,P3,漫顶状态,overtopping state,C_o,enum,none,output,simulated_or_rule_based,required,[no_overtopping|pulse_overtopping|sustained_overflow|not_evaluated],dam_crest,event,categorical_or_probability,不能直接推出溃口
+overtopping_discharge_ts,P3,漫顶流量过程线,overtopping discharge time series,Q_o,time_series,m3_per_s,output,simulated,conditional,greater_than_or_equal_to_0,dam_crest,time_varying,ensemble_or_interval,P4首选输入
+overtopping_peak_discharge,P3,漫顶峰值流量,peak overtopping discharge,Q_o_peak,float,m3_per_s,output,derived_from_simulation,conditional,greater_than_or_equal_to_0,dam_crest,event,propagated_uncertainty,未漫顶时为0
+overtopping_volume,P3,漫顶总体积,total overtopping volume,V_o,float,m3,output,derived_from_simulation,conditional,greater_than_or_equal_to_0,dam_crest,event,propagated_uncertainty,未漫顶时为0
+overtopping_duration,P3,漫顶历时,overtopping duration,T_o,float,s,output,derived_from_simulation,conditional,greater_than_or_equal_to_0,dam_crest,event,propagated_uncertainty,可区分脉冲和持续过流
+overtopping_max_depth,P3,坝顶最大过流水深,maximum overtopping depth,h_o_max,float,m,output,simulated_or_derived,optional,greater_than_or_equal_to_0,dam_crest,event,model_and_input_uncertainty,侵蚀输入
+overtopping_max_velocity,P3,坝坡最大流速,maximum overtopping velocity,u_o_max,float,m_per_s,output,simulated_or_derived,optional,greater_than_or_equal_to_0,dam_slope,event,model_and_input_uncertainty,侵蚀输入
+erosion_state,P4,坝坡侵蚀状态,erosion state,C_e,enum,none,output,simulated_rule_based_or_expert_label,required,[none|local_erosion|sustained_erosion|breach_formed|not_evaluated],dam_body,event,categorical_or_probability,首版可输出等级或概率
+erosion_probability,P4,持续侵蚀概率,probability of sustained erosion,p_e,float,probability,output,simulated_or_rule_based,optional,between_0_and_1,dam_body,event,probability_with_method,不得伪装为观测真值
+maximum_erosion_depth,P4,最大侵蚀深度,maximum erosion depth,d_e_max,float,m,output,simulated,optional,greater_than_or_equal_to_0,dam_body,event,ensemble_or_interval,高保真复核变量
+eroded_volume,P4,侵蚀体积,eroded volume,V_er,float,m3,output,simulated,optional,greater_than_or_equal_to_0,dam_body,event,ensemble_or_interval,需保存时间窗口
+breach_formed,P4,是否形成溃口,breach formed,C_b,boolean,none,output,simulated_or_rule_based,required,[true|false|null],dam_body,event,probability_or_confidence,与漫顶状态分离
+breach_width,P4,最终溃口宽度,breach width,B_b,float,m,output,simulated_or_empirical,optional,greater_than_0,dam_body,final,interval_or_distribution,仅形成溃口时适用
+breach_depth,P4,最终溃口深度,breach depth,D_b,float,m,output,simulated_or_empirical,optional,greater_than_0,dam_body,final,interval_or_distribution,仅形成溃口时适用
+breach_outflow_ts,P4,溃口出流过程线,breach outflow hydrograph,Q_b,time_series,m3_per_s,output,simulated,optional,greater_than_or_equal_to_0,breach,time_varying,ensemble_or_interval,连接下游传播的可选接口

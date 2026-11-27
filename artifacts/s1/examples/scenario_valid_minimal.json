@@ -1,0 +1,101 @@
+{
+  "schema_version": "0.1",
+  "scenario_id": "PALCACOCHA_TOY_001",
+  "scenario_type": "idealized",
+  "parent_scenario_id": null,
+  "intervention": null,
+  "environment": {
+    "site_id": "Lake_Palcacocha_toy",
+    "crs": "EPSG:32718",
+    "dem": {
+      "uri": "data/toy/palcacocha_dem.tif",
+      "horizontal_resolution_m": 30.0,
+      "vertical_unit": "m",
+      "vertical_datum": "unspecified_toy"
+    },
+    "lake": {
+      "surface_elevation_m": 4562.0,
+      "area_m2": 500000.0,
+      "volume_m3": 17000000.0,
+      "bathymetry_uri": null
+    },
+    "dam": {
+      "crest_elevation_m": 4570.0,
+      "freeboard_m": 8.0,
+      "crest_width_m": 25.0,
+      "downstream_slope_deg": 20.0,
+      "material_class": "unknown",
+      "buried_ice_presence": "unknown"
+    }
+  },
+  "trigger": {
+    "type": "ice_avalanche",
+    "source_volume_m3": 1000000.0,
+    "effective_entry_volume_m3": 800000.0,
+    "source_geometry": {
+      "type": "Point",
+      "coordinates": [221000.0, 8952000.0, 5000.0]
+    },
+    "entry_location": {
+      "type": "Point",
+      "coordinates": [221300.0, 8951500.0, 4562.0]
+    },
+    "entry_velocity_m_s": 35.0,
+    "entry_angle_deg": 35.0,
+    "entry_density_kg_m3": 900.0,
+    "entry_duration_s": 20.0,
+    "source_type": "assumed",
+    "source_id": "SYNTHETIC_TOY_INPUT"
+  },
+  "observations": [],
+  "workflow": {
+    "workflow_id": "P0_P4_TOY_V0_1",
+    "modules": [
+      {"stage": "P0", "model_id": "P0_SCENARIO_INPUT_V0_1", "model_version": "0.1", "status": "succeeded", "parameters": {}},
+      {"stage": "P1", "model_id": "P1_TOY", "model_version": "0.1", "status": "succeeded", "parameters": {}},
+      {"stage": "P2", "model_id": "P2_TOY", "model_version": "0.1", "status": "succeeded", "parameters": {}},
+      {"stage": "P3", "model_id": "P3_TOY", "model_version": "0.1", "status": "succeeded", "parameters": {}},
+      {"stage": "P4", "model_id": "P4_TOY", "model_version": "0.1", "status": "succeeded", "parameters": {}}
+    ]
+  },
+  "process_results": [
+    {"stage": "P0", "status": "succeeded", "model_id": "P0_SCENARIO_INPUT_V0_1", "outputs": {"trigger_validity": "valid_entry"}, "artifact_uris": [], "label_confidence": "low"},
+    {"stage": "P1", "status": "succeeded", "model_id": "P1_TOY", "outputs": {"wave_generation": "wave_generated", "initial_wave_amplitude_m": 15.0}, "artifact_uris": [], "label_confidence": "exploratory"},
+    {"stage": "P2", "status": "succeeded", "model_id": "P2_TOY", "outputs": {"dam_front_response": "wave_reached", "dam_front_arrival_time_s": 45.0, "dam_front_max_level_increment_m": 10.0}, "artifact_uris": [], "label_confidence": "exploratory"},
+    {"stage": "P3", "status": "succeeded", "model_id": "P3_TOY", "outputs": {"overtopping_state": "pulse_overtopping", "overtopping_peak_discharge_m3_s": 4200.0, "overtopping_volume_m3": 78000.0, "overtopping_duration_s": 90.0}, "artifact_uris": [], "label_confidence": "exploratory"},
+    {"stage": "P4", "status": "succeeded", "model_id": "P4_TOY", "outputs": {"erosion_state": "local_erosion", "erosion_probability": 0.31, "breach_formed": false}, "artifact_uris": [], "label_confidence": "exploratory"}
+  ],
+  "outcome": {
+    "summary": "演示场景：发生脉冲漫顶和局部侵蚀但未形成溃口。"
+  },
+  "uncertainty": {
+    "input_uncertainty": [
+      {"variable_id": "source_volume", "representation": "interval", "lower_m3": 500000.0, "upper_m3": 1500000.0}
+    ],
+    "model_uncertainty": [
+      {"variable_id": "P1_TOY", "representation": "unknown"}
+    ],
+    "output_uncertainty": [
+      {"variable_id": "erosion_state", "representation": "categorical_confidence"}
+    ]
+  },
+  "applicability": [
+    {"model_id": "P1_TOY", "status": "unknown", "reason": "软件结构测试而非物理标签"}
+  ],
+  "visualization": {
+    "time_origin": "trigger_start",
+    "time_unit": "s",
+    "snapshot_manifest_uri": null,
+    "render_manifest_uri": null,
+    "available_modalities": ["map", "three_dimensional", "time_series", "process_graph", "text"]
+  },
+  "provenance": {
+    "created_at": "2026-11-27T12:30:00+08:00",
+    "created_by": "S1 structure prototype",
+    "code_version": null,
+    "sources": [
+      {"source_id": "SYNTHETIC_TOY_INPUT", "source_type": "synthetic", "citation_or_uri": "artifacts/s1/examples/scenario_valid_minimal.json"},
+      {"source_id": "SOMOS2016", "source_type": "paper", "citation_or_uri": "https://doi.org/10.5194/hess-20-2519-2016"}
+    ]
+  }
+}

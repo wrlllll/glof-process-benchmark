@@ -1,0 +1,153 @@
+schema_version: "0.1"
+language: zh-CN
+process_scope:
+  start: P0
+  end: P4
+  stages:
+    - id: P0
+      name: 环境与触发
+    - id: P1
+      name: 涌浪生成
+    - id: P2
+      name: 湖内传播与坝前响应
+    - id: P3
+      name: 坝体漫顶
+    - id: P4
+      name: 坝坡侵蚀响应
+
+execution_status:
+  - pending
+  - running
+  - succeeded
+  - failed
+  - insufficient_input
+  - out_of_domain
+  - not_applicable
+
+process_states:
+  P0:
+    trigger_validity:
+      - valid_entry
+      - no_effective_entry
+      - insufficient_input
+      - out_of_domain
+  P1:
+    wave_generation:
+      - no_significant_wave
+      - wave_generated
+      - not_evaluated
+  P2:
+    dam_front_response:
+      - wave_not_reached
+      - wave_reached
+      - not_evaluated
+  P3:
+    overtopping:
+      - no_overtopping
+      - pulse_overtopping
+      - sustained_overflow
+      - not_evaluated
+  P4:
+    erosion:
+      - none
+      - local_erosion
+      - sustained_erosion
+      - breach_formed
+      - not_evaluated
+
+allowed_forward_transitions:
+  - from: P0.valid_entry
+    to: P1.wave_generated
+  - from: P0.no_effective_entry
+    to: P1.no_significant_wave
+  - from: P1.no_significant_wave
+    to: P2.wave_not_reached
+  - from: P1.wave_generated
+    to: P2.wave_reached
+  - from: P2.wave_not_reached
+    to: P3.no_overtopping
+  - from: P2.wave_reached
+    to: P3.no_overtopping
+  - from: P2.wave_reached
+    to: P3.pulse_overtopping
+  - from: P2.wave_reached
+    to: P3.sustained_overflow
+  - from: P3.no_overtopping
+    to: P4.none
+  - from: P3.pulse_overtopping
+    to: P4.none
+  - from: P3.pulse_overtopping
+    to: P4.local_erosion
+  - from: P3.pulse_overtopping
+    to: P4.sustained_erosion
+  - from: P3.pulse_overtopping
+    to: P4.breach_formed
+  - from: P3.sustained_overflow
+    to: P4.none
+  - from: P3.sustained_overflow
+    to: P4.local_erosion
+  - from: P3.sustained_overflow
+    to: P4.sustained_erosion
+  - from: P3.sustained_overflow
+    to: P4.breach_formed
+
+constraints:
+  - id: C001
+    severity: error
+    expression: dam_freeboard ~= dam_crest_elevation - lake_surface_elevation
+    tolerance: 0.1 m
+    message: 坝顶超高必须与坝顶和湖面高程一致。
+  - id: C002
+    severity: error
+    expression: source_volume > 0 and effective_entry_volume > 0
+    message: 有效入湖情景的体积必须为正。
+  - id: C003
+    severity: error
+    expression: P3.no_overtopping -> P4.erosion in [none, not_evaluated]
+    message: 无漫顶时不能标记为本次漫顶引起的侵蚀或溃口。
+  - id: C004
+    severity: error
+    expression: erosion_state == breach_formed -> breach_formed == true
+    message: 溃口状态和布尔标签必须一致。
+  - id: C005
+    severity: error
+    expression: breach_formed == false -> breach_width and breach_depth are absent
+    message: 未形成溃口时不得给出确定的溃口几何。
+  - id: C006
+    severity: warning
+    expression: dam_material_class == unknown -> P4 confidence must be downgraded
+    message: 坝料未知时必须扩大不确定性或降低P4可信度。
+  - id: C007
+    severity: error
+    expression: stage order is P0 < P1 < P2 < P3 < P4
+    message: 过程结果必须遵循阶段顺序。
+  - id: C008
+    severity: error
+    expression: model applicability == out_of_domain -> label_confidence != high
+    message: 适用域外结果不能作为高可信标签。
+  - id: C009
+    severity: warning
+    expression: increasing freeboard should not increase overtopping under controlled counterfactual conditions
+    scope: local_and_in_domain
+    message: 违反时应检查模型、接口或条件控制。
+  - id: C010
+    severity: warning
+    expression: increasing effective entry volume should not systematically reduce initial wave intensity under controlled conditions
+    scope: local_and_in_domain
+    message: 违反时应检查模型适用域和其他变量是否真正固定。
+
+failure_codes:
+  E_SCHEMA: 场景结构不符合Schema。
+  E_UNIT: 单位缺失或不一致。
+  E_RANGE: 参数超出允许范围。
+  E_SPATIAL: 空间关系不合法。
+  E_STATE: 状态转换不合法。
+  E_APPLICABILITY: 输入超出模型适用域。
+  E_MODEL: 模型执行失败。
+  E_PROVENANCE: 来源信息不足。
+
+confidence_levels:
+  high: 观测或多来源验证支持且处于模型适用域。
+  medium: 主要输入有依据但仍包含显著模型或参数不确定性。
+  low: 关键输入为假设或适用域接近边界。
+  exploratory: 适用域外或专门生成的压力测试样本。

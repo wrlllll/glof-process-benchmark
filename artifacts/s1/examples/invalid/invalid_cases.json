@@ -1,0 +1,42 @@
+[
+  {
+    "case_id": "I001_MISSING_TRIGGER",
+    "description": "缺少触发对象",
+    "expected_error": "E_SCHEMA",
+    "operations": [
+      {"op": "remove", "path": "/trigger"}
+    ]
+  },
+  {
+    "case_id": "I002_NEGATIVE_SOURCE_VOLUME",
+    "description": "源区体积为负数",
+    "expected_error": "E_SCHEMA",
+    "operations": [
+      {"op": "replace", "path": "/trigger/source_volume_m3", "value": -1.0}
+    ]
+  },
+  {
+    "case_id": "I003_FREEBOARD_MISMATCH",
+    "description": "超高与坝顶和湖面高程不一致",
+    "expected_error": "E_FREEBOARD",
+    "operations": [
+      {"op": "replace", "path": "/environment/dam/freeboard_m", "value": 20.0}
+    ]
+  },
+  {
+    "case_id": "I004_EROSION_WITHOUT_OVERTOPPING",
+    "description": "标记为未漫顶但同时标记局部侵蚀",
+    "expected_error": "E_STATE",
+    "operations": [
+      {"op": "replace", "path": "/process_results/3/outputs/overtopping_state", "value": "no_overtopping"}
+    ]
+  },
+  {
+    "case_id": "I005_MISSING_P4_MODULE",
+    "description": "工作流缺少P4模块",
+    "expected_error": "E_MODULES",
+    "operations": [
+      {"op": "remove", "path": "/workflow/modules/4"}
+    ]
+  }
+]
