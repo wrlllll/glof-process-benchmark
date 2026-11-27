@@ -4,10 +4,11 @@
 
 ## 当前状态
 
-- 当前阶段：S1 已完成，准备进入 S2；
-- 已完成：研究计划、核心论文精读、50 个过程变量、状态约束、模型注册表、场景 Schema；
+- 当前阶段：S1、S2 已完成，准备进入 S3；
+- 已完成：研究计划、核心论文精读、50 个过程变量、状态约束、模型注册表、场景 Schema和最小软件闭环；
 - 自动校验：合法场景通过，5 类非法场景均被正确拒绝；
-- 下一任务：建立 P0—P4 模拟模块、统一执行器和 provenance 记录器。
+- 软件验证：P0—P4 全部可运行，4 项自动测试通过；
+- 下一任务：接入首个有文献依据的低成本物理模块，优先处理 P3 漫顶计算。
 
 ## 快速入口
 
@@ -32,6 +33,13 @@
 - [合法演示场景](artifacts/s1/examples/scenario_valid_minimal.json)
 - [自动校验脚本](scripts/validate_s1.py)
 
+### S2 最小软件闭环
+
+- [S2 完成说明](artifacts/s2/README.md)
+- [流程源代码](src/glof_pipeline/)
+- [端到端演示脚本](scripts/run_s2_demo.py)
+- [S2 自动测试](tests/test_s2_pipeline.py)
+
 ## 目录结构
 
 ```text
@@ -54,6 +62,8 @@ pi/
 
 ```powershell
 python scripts/validate_s1.py
+python -m unittest discover -s tests -v
+python scripts/run_s2_demo.py
 ```
 
 ## 工作原则
@@ -67,11 +77,11 @@ python scripts/validate_s1.py
 
 ## 下一步
 
-进入 S2，依次完成：
+进入 S3，依次完成：
 
-1. 定义统一 `ModuleResult`；
-2. 编写 P0—P4 模拟模块；
-3. 建立场景执行器；
-4. 保存逐阶段结果与 provenance；
-5. 验证模块可替换性；
-6. 生成首个统一时间快照供可视化读取。
+1. 精读并冻结 P3 漫顶模块的公式、变量和适用域；
+2. 实现真实 P3 适配器；
+3. 使用人工坝前过程线进行单元测试；
+4. 与 P3 toy 模块比较状态、峰值流量、体积和历时；
+5. 保持其他模块接口不变，验证模型可替换性；
+6. 再依次接入 P1、P2 和 P4 的低成本方法。

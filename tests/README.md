@@ -1,3 +1,9 @@
 # Tests
 
-存放场景 Schema、过程约束、模块接口、反事实一致性和回归测试。
+运行全部测试：
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+S2 测试覆盖端到端执行、模块替换、上游失败传播、逐阶段产物和 provenance 完整性。

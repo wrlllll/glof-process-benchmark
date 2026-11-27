@@ -27,3 +27,10 @@
 | 2026-11-27 12:20 | workspace setup | visualization/README.md | implementation | 可视化目录说明 |
 | 2026-11-27 12:20 | workspace setup | benchmark/README.md | implementation | Benchmark目录说明 |
 | 2026-11-27 12:55 | workspace setup | README.md | implementation | GitHub仓库首页与工作区入口 |
+| 2026-11-27 13:03 | S2 implementation | pyproject.toml | implementation | Python包与依赖配置 |
+| 2026-11-27 13:03 | S2 implementation | src/glof_pipeline/ | implementation | P0-P4模块接口、toy模块、执行器与provenance |
+| 2026-11-27 13:03 | S2 implementation | scripts/run_s2_demo.py | implementation | 一条命令运行S2演示 |
+| 2026-11-27 13:03 | S2 implementation | tests/test_s2_pipeline.py | implementation | 端到端、替换、失败传播与追溯测试 |
+| 2026-11-27 13:03 | S2 implementation | artifacts/s2/README.md | implementation | S2完成说明、运行方式和证据边界 |
+| 2026-11-27 13:03 | S2 implementation | refine-logs/EXPERIMENT_TRACKER.md | implementation | R005-R007更新为DONE |
+| 2026-11-27 13:03 | S2 implementation | refine-logs/EXPERIMENT_TRACKER_20261127_130302.md | implementation | S2完成后的执行跟踪表快照 |
