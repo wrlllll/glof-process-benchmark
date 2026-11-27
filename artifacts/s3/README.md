@@ -10,6 +10,9 @@
 - `scripts/run_s3_p3_demo.py`
 - `tests/test_s3_p3_overtopping.py`
 - `artifacts/s3/model_registry_delta_v0.1.yaml`
+- `artifacts/s3/p3_sensitivity_plan.md`
+- `artifacts/s3/p3_sensitivity_results_v0.1.csv`
+- `artifacts/s3/p3_sensitivity_summary_v0.1.json`
 
 ## 方法冻结
 
@@ -80,6 +83,18 @@ python scripts/run_s3_p3_demo.py
 
 当前合成演示结果为：脉冲漫顶，峰值流量 317.351027 m³/s，漫顶体积 3084.640875 m³，历时 16.83401 s。由于坝前过程线仍来自 toy P2，这些数值只用于检验接口和方向性，不能解释为 Palcacocha 的真实预测。
 
+## P3 参数包络
+
+运行命令：
+
+```powershell
+python scripts/run_s3_p3_sensitivity.py
+```
+
+使用 `C={1.38,1.45,1.71}`、`L={12.5,25,50} m` 的九点网格和一个去掉速度水头的组件消融。7 项方向性与解析一致性检查全部通过。网格内峰值和体积最大/最小比约为 4.95652；`C` 与 `L` 只缩放流量和体积，不改变状态与历时。加入速度水头相对纯水位计算使基线峰值增加 2.746%、体积增加 3.327%、历时增加 0.794%。详细解释见 `artifacts/s3/findings.md`。
+
+这里的三个 `L` 是设计扰动而非现场测量，所有结果仍使用 toy P2，不能作为 Palcacocha 场址预测。
+
 ## 文献检索记录
 
 - 检索日期：2026-11-27；
@@ -92,11 +107,10 @@ python scripts/run_s3_p3_demo.py
 
 S3-P3 v0.1 已完成，但 S3 尚未整体完成。下一顺序为：
 
-1. 用 P3 系数范围与有效溢流宽度做敏感性包络；
-2. 接入 P1 初始涌浪低成本方法；
-3. 接入 P2 坝前传播/爬高方法；
-4. 最后处理 P4 侵蚀响应，因为其不确定性和误标风险最高；
-5. P1—P4 均替换后再声明“真实弱耦合闭环”。
+1. 接入 P1 初始涌浪低成本方法；
+2. 接入 P2 坝前传播/爬高方法；
+3. 最后处理 P4 侵蚀响应，因为其不确定性和误标风险最高；
+4. P1—P4 均替换后再声明“真实弱耦合闭环”。
 
 ## AI 使用声明
 

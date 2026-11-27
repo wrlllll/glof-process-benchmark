@@ -39,3 +39,11 @@
 | 2026-11-27 13:30 | direct implementation | src/glof_pipeline/physics_modules.py | implementation | P3低成本物理适配器 |
 | 2026-11-27 13:30 | direct implementation | tests/test_s3_p3_overtopping.py | validation | P3解析、异常、替换与反事实测试 |
 | 2026-11-27 13:30 | direct implementation | scripts/run_s3_p3_demo.py | implementation | S3-P3 mixed-fidelity演示脚本 |
+| 2026-11-27 14:00 | ablation-planner + direct implementation | artifacts/s3/p3_sensitivity_plan.md | experiment design | P3组件消融与参数包络计划，待外部复核 |
+| 2026-11-27 14:00 | direct implementation | src/glof_pipeline/sensitivity.py | implementation | P3确定性敏感性运行与汇总逻辑 |
+| 2026-11-27 14:00 | direct implementation | scripts/run_s3_p3_sensitivity.py | implementation | P3参数包络一键运行脚本 |
+| 2026-11-27 14:00 | direct implementation | tests/test_s3_p3_sensitivity.py | validation | 参数网格、解析缩放与状态不变性测试 |
+| 2026-11-27 14:00 | experiment run | artifacts/s3/p3_sensitivity_results_v0.1.csv | results | 9点C×L网格与速度水头消融结果 |
+| 2026-11-27 14:00 | experiment run | artifacts/s3/p3_sensitivity_summary_v0.1.json | results | P3参数包络自动检查与数值摘要 |
+| 2026-11-27 14:00 | experiment synthesis | artifacts/s3/findings.md | findings | P3敏感性发现与后续含义 |
+| 2026-11-27 14:00 | experiment tracking | refine-logs/EXPERIMENT_LOG.md | tracking | P3参数包络实验日志 |

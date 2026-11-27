@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.1",
+  "scenario_id": "PALCACOCHA_TOY_001",
+  "run_count": 10,
+  "design": {
+    "coefficients_si": [
+      1.38,
+      1.45,
+      1.71
+    ],
+    "effective_lengths_m": [
+      12.5,
+      25.0,
+      50.0
+    ],
+    "effective_length_semantics": "design_factors_not_field_measurements",
+    "component_ablation": "remove_velocity_head"
+  },
+  "checks": {
+    "coefficient_monotonic_peak_and_volume": true,
+    "effective_length_monotonic_peak_and_volume": true,
+    "coefficient_length_linear_scaling": true,
+    "grid_state_invariant": true,
+    "grid_duration_invariant": true,
+    "velocity_head_does_not_reduce_peak": true,
+    "velocity_head_does_not_reduce_volume": true
+  },
+  "envelope": {
+    "minimum_peak_discharge_m3_s": 151.015316,
+    "maximum_peak_discharge_m3_s": 748.510698,
+    "peak_ratio_max_to_min": 4.956521748,
+    "minimum_overtopping_volume_m3": 1467.86359,
+    "maximum_overtopping_volume_m3": 7275.49779,
+    "volume_ratio_max_to_min": 4.956521736,
+    "expected_linear_ratio_max_to_min": 4.956521739
+  },
+  "velocity_head_ablation": {
+    "baseline_peak_discharge_m3_s": 317.351027,
+    "without_velocity_head_peak_discharge_m3_s": 308.869787,
+    "baseline_volume_m3": 3084.640875,
+    "without_velocity_head_volume_m3": 2985.327965,
+    "baseline_duration_s": 16.83401,
+    "without_velocity_head_duration_s": 16.701401
+  },
+  "interpretation_boundary": "All values use a toy P2 dam-front hydrograph and validate P3 behavior only; they are not site predictions."
+}

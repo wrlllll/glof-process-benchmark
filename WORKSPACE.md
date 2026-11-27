@@ -9,7 +9,8 @@
 - 自动校验：合法场景通过，5 类非法场景均被正确拒绝；
 - 软件验证：P0—P4 全部可运行，4 项自动测试通过；
 - 已接入首个有文献依据的低成本物理模块：P3 宽顶堰漫顶适配器；
-- 下一任务：先做 P3 参数包络，再接入 P1 初始涌浪低成本方法。
+- P3 参数包络与速度水头消融已完成，10 次运行和 7 项检查全部通过；
+- 下一任务：筛选并接入 P1 初始涌浪低成本方法。
 
 ## 快速入口
 
@@ -48,6 +49,10 @@
 - [P3 物理适配器](src/glof_pipeline/physics_modules.py)
 - [S3-P3 自动测试](tests/test_s3_p3_overtopping.py)
 - [S3-P3 演示脚本](scripts/run_s3_p3_demo.py)
+- [P3 参数包络计划](artifacts/s3/p3_sensitivity_plan.md)
+- [P3 参数包络结果](artifacts/s3/p3_sensitivity_results_v0.1.csv)
+- [S3 阶段发现](artifacts/s3/findings.md)
+- [实验日志](refine-logs/EXPERIMENT_LOG.md)
 
 ## 目录结构
 
@@ -74,6 +79,7 @@ python scripts/validate_s1.py
 python -m unittest discover -s tests -v
 python scripts/run_s2_demo.py
 python scripts/run_s3_p3_demo.py
+python scripts/run_s3_p3_sensitivity.py
 ```
 
 ## 工作原则
@@ -89,8 +95,7 @@ python scripts/run_s3_p3_demo.py
 
 S3 当前继续完成：
 
-1. 对 P3 的堰流系数和有效溢流宽度做敏感性包络；
-2. 接入 P1 初始涌浪低成本方法；
-3. 接入 P2 坝前传播/爬高方法；
-4. 接入 P4 侵蚀响应并避免确定性伪标签；
-5. 完成弱耦合 P0—P4 真实闭环后，再进入批量情景库。
+1. 接入 P1 初始涌浪低成本方法；
+2. 接入 P2 坝前传播/爬高方法；
+3. 接入 P4 侵蚀响应并避免确定性伪标签；
+4. 完成弱耦合 P0—P4 真实闭环后，再进入批量情景库。

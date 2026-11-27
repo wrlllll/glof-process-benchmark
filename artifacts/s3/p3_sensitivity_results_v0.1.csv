@@ -1,0 +1,11 @@
+﻿variant_id,variant_type,weir_coefficient_si,effective_weir_length_m,include_velocity_head,overtopping_state,peak_discharge_m3_s,overtopping_volume_m3,overtopping_duration_s,maximum_energy_head_above_crest_m,applicability_status,peak_ratio_to_baseline,volume_ratio_to_baseline
+grid_c1.38_l12.5,coefficient_length_grid,1.38,12.5,True,pulse_overtopping,151.015316,1467.86359,16.83401,4.247707,conditional,0.475862068,0.475862069
+grid_c1.38_l25,coefficient_length_grid,1.38,25.0,True,pulse_overtopping,302.030633,2935.727185,16.83401,4.247707,conditional,0.951724139,0.95172414
+grid_c1.38_l50,coefficient_length_grid,1.38,50.0,True,pulse_overtopping,604.061265,5871.454355,16.83401,4.247707,conditional,1.903448275,1.903448276
+grid_c1.45_l12.5,coefficient_length_grid,1.45,12.5,True,pulse_overtopping,158.675513,1542.320435,16.83401,4.247707,conditional,0.499999998,0.499999999
+grid_c1.45_l25,coefficient_length_grid,1.45,25.0,True,pulse_overtopping,317.351027,3084.640875,16.83401,4.247707,conditional,1.0,1.0
+grid_c1.45_l50,coefficient_length_grid,1.45,50.0,True,pulse_overtopping,634.702054,6169.28175,16.83401,4.247707,conditional,2.0,2.0
+grid_c1.71_l12.5,coefficient_length_grid,1.71,12.5,True,pulse_overtopping,187.127674,1818.87444,16.83401,4.247707,conditional,0.589655171,0.58965517
+grid_c1.71_l25,coefficient_length_grid,1.71,25.0,True,pulse_overtopping,374.255349,3637.748895,16.83401,4.247707,conditional,1.179310345,1.179310345
+grid_c1.71_l50,coefficient_length_grid,1.71,50.0,True,pulse_overtopping,748.510698,7275.49779,16.83401,4.247707,conditional,2.358620689,2.35862069
+ablation_no_velocity_head,component_ablation,1.45,25.0,False,pulse_overtopping,308.869787,2985.327965,16.701401,4.171686,conditional,0.973274893,0.967804061
