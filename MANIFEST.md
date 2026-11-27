@@ -34,3 +34,8 @@
 | 2026-11-27 13:03 | S2 implementation | artifacts/s2/README.md | implementation | S2完成说明、运行方式和证据边界 |
 | 2026-11-27 13:03 | S2 implementation | refine-logs/EXPERIMENT_TRACKER.md | implementation | R005-R007更新为DONE |
 | 2026-11-27 13:03 | S2 implementation | refine-logs/EXPERIMENT_TRACKER_20261127_130302.md | implementation | S2完成后的执行跟踪表快照 |
+| 2026-11-27 13:30 | deep-research + direct implementation | artifacts/s3/README.md | research/implementation | P3公式、证据、适用域、限制与验证说明 |
+| 2026-11-27 13:30 | direct implementation | artifacts/s3/model_registry_delta_v0.1.yaml | implementation | P3宽顶堰模型注册增量 |
+| 2026-11-27 13:30 | direct implementation | src/glof_pipeline/physics_modules.py | implementation | P3低成本物理适配器 |
+| 2026-11-27 13:30 | direct implementation | tests/test_s3_p3_overtopping.py | validation | P3解析、异常、替换与反事实测试 |
+| 2026-11-27 13:30 | direct implementation | scripts/run_s3_p3_demo.py | implementation | S3-P3 mixed-fidelity演示脚本 |

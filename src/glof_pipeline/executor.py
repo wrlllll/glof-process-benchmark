@@ -9,6 +9,7 @@ import jsonschema
 
 from .base import BaseProcessModule
 from .provenance import git_commit, utc_now
+from .physics_modules import BroadCrestedWeirP3Module
 from .serialization import content_hash, read_json, write_json
 from .toy_modules import default_toy_modules
 from .types import ModuleResult, PipelineContext, PipelineRunResult, STAGES, StageStatus
@@ -98,6 +99,10 @@ class PipelineExecutor:
         write_json(run_dir / "snapshots" / "process_timeline.json", physical_timeline)
 
         run_status = "succeeded" if not failure_seen else "failed"
+        module_label_semantics = {
+            stage: result.provenance.get("label_semantics", "unknown")
+            for stage, result in context.results.items()
+        }
         manifest = {
             "schema_version": "0.1",
             "scenario_id": scenario_id,
@@ -124,7 +129,8 @@ class PipelineExecutor:
                 "scenario_input": "scenario_input.json",
                 "physical_timeline": "snapshots/process_timeline.json",
             },
-            "label_semantics": "toy_architecture_output_not_physical_truth",
+            "label_semantics": self._pipeline_label_semantics(context),
+            "module_label_semantics": module_label_semantics,
         }
         write_json(run_dir / "run_manifest.json", manifest)
         return PipelineRunResult(
@@ -208,8 +214,18 @@ class PipelineExecutor:
                 "source_stages": ["P2", "P3"],
                 "code_version": context.code_version,
             },
-            "label_semantics": "toy_architecture_output_not_physical_truth",
+            "label_semantics": PipelineExecutor._pipeline_label_semantics(context),
         }
+
+    @staticmethod
+    def _pipeline_label_semantics(context: PipelineContext) -> str:
+        semantics = {
+            result.provenance.get("label_semantics", "unknown")
+            for result in context.results.values()
+        }
+        if len(semantics) == 1:
+            return next(iter(semantics))
+        return "mixed_fidelity_pipeline_not_validated_hazard_truth"
 
     @staticmethod
     def _state_at_time(context: PipelineContext, time_s: float) -> str:
@@ -230,3 +246,22 @@ class PipelineExecutor:
 def build_toy_pipeline(project_root: Path | None = None) -> PipelineExecutor:
     root = (project_root or Path.cwd()).resolve()
     return PipelineExecutor(default_toy_modules(), project_root=root)
+
+
+def build_hybrid_p3_pipeline(
+    *,
+    effective_weir_length_m: float,
+    weir_coefficient_si: float = 1.45,
+    include_velocity_head: bool = True,
+    project_root: Path | None = None,
+) -> PipelineExecutor:
+    """Build the S3-P3 mixed-fidelity chain (toy P0/P1/P2/P4 + physical P3)."""
+
+    root = (project_root or Path.cwd()).resolve()
+    modules = default_toy_modules()
+    modules[3] = BroadCrestedWeirP3Module(
+        effective_weir_length_m=effective_weir_length_m,
+        weir_coefficient_si=weir_coefficient_si,
+        include_velocity_head=include_velocity_head,
+    )
+    return PipelineExecutor(modules, project_root=root)

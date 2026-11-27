@@ -1,0 +1,59 @@
+schema_version: "0.1"
+created_at: "2026-11-27T13:30:00+08:00"
+scope: "S3 P3 reduced-order overtopping adapter"
+
+models:
+  - model_id: P3_BROAD_CRESTED_WEIR_V0_1
+    stage: P3
+    status: implemented
+    method_class: reduced_order_hydraulic_rating
+    equation: "Q(t) = C * L * H(t)^(3/2)"
+    head_definition: "H(t) = max(0, z_water(t) + u(t)^2/(2g) - z_crest)"
+    inputs:
+      - dam_front_water_level_ts
+      - dam_front_velocity_ts
+      - dam_crest_elevation_m
+      - effective_weir_length_m
+      - weir_coefficient_si
+    outputs:
+      - overtopping_state
+      - overtopping_discharge_ts
+      - overtopping_peak_discharge_m3_s
+      - overtopping_volume_m3
+      - overtopping_duration_s
+      - overtopping_start_time_s
+      - overtopping_end_time_s
+    default_parameters:
+      weir_coefficient_si: 1.45
+      gravity_m_s2: 9.80665
+      include_velocity_head: true
+      free_flow_assumed: true
+    reference_domain:
+      weir_coefficient_si: [1.38, 1.71]
+      intended_use: screening_and_scenario_generation
+    assumptions:
+      - broad_crested_overflow_representation
+      - quasi_steady_instantaneous_rating
+      - free_unsubmerged_outflow
+      - fixed_crest_geometry
+      - effective_overflow_length_known
+    excluded_processes:
+      - tailwater_submergence
+      - three_dimensional_runup
+      - erosion_geometry_feedback
+      - breach_growth
+    evidence:
+      - source_id: USACE_HEC_RAS_WEIR
+        type: official_technical_reference
+        uri: https://www.hec.usace.army.mil/confluence/rasdocs/ras1dtechref/6.5/modeling-bridges/hydraulic-computations-through-the-bridge/high-flow-computations
+      - source_id: MCKINNEY2018
+        type: peer_reviewed_primary_study
+        doi: 10.5194/nhess-18-1373-2018
+      - source_id: BALMFORTH2008
+        type: peer_reviewed_primary_study
+        doi: 10.1029/2007JF000756
+      - source_id: LU2022
+        type: peer_reviewed_primary_study
+        doi: 10.1016/j.enggeo.2022.106763
+    label_semantics: reduced_order_physics_estimate_not_validated_hazard_truth
+

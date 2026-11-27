@@ -17,6 +17,8 @@ class BaseProcessModule(ABC):
     stage: str
     module_id: str
     module_version: str = "0.1"
+    label_semantics: str = "toy_architecture_output_not_physical_truth"
+    evidence: list[dict[str, str]] = []
 
     def __init__(self) -> None:
         if self.stage not in STAGES:
@@ -66,7 +68,8 @@ class BaseProcessModule(ABC):
             "seed": context.seed,
             "input_hash_sha256": content_hash(inputs),
             "upstream_modules": upstream,
-            "label_semantics": "toy_architecture_output_not_physical_truth",
+            "label_semantics": self.label_semantics,
+            "evidence": self.evidence,
         }
         return ModuleResult(
             stage=self.stage,

@@ -9,7 +9,8 @@
 - 已建立 P0—P4 的 50 个过程变量、10 条状态约束和 7 个候选/参考模型；
 - 已建立场景 JSON Schema、合法示例和 5 类非法场景测试；
 - 已实现模块替换、上游失败传播、逐阶段 provenance 和统一时间快照；
-- 下一阶段是 S3：接入首个有文献依据的低成本物理模块。
+- S3-P3 v0.1 已完成：接入有文献依据的宽顶堰漫顶适配器，显式记录公式、适用域和不确定性；
+- 当前自动测试 10/10 通过，下一步是 P3 参数包络与 P1 初始涌浪方法。
 
 ## 入口
 
@@ -18,6 +19,7 @@
 - [当前任务跟踪表](refine-logs/EXPERIMENT_TRACKER.md)
 - [S1 规范说明](artifacts/s1/README.md)
 - [S2 最小软件闭环](artifacts/s2/README.md)
+- [S3-P3 漫顶适配器](artifacts/s3/README.md)
 - [核心论文精读与过程矩阵](outputs/研究内容1_核心论文精读与过程矩阵_v0.1.md)
 
 ## 快速校验
@@ -32,6 +34,7 @@ python scripts/validate_s1.py
 
 ```powershell
 python scripts/run_s2_demo.py
+python scripts/run_s3_p3_demo.py
 ```
 
 ## 研究边界
