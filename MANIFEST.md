@@ -26,3 +26,4 @@
 | 2026-11-27 12:20 | workspace setup | data/README.md | implementation | 本地数据目录说明 |
 | 2026-11-27 12:20 | workspace setup | visualization/README.md | implementation | 可视化目录说明 |
 | 2026-11-27 12:20 | workspace setup | benchmark/README.md | implementation | Benchmark目录说明 |
+| 2026-11-27 12:55 | workspace setup | README.md | implementation | GitHub仓库首页与工作区入口 |
