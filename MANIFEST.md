@@ -54,3 +54,6 @@
 | 2026-11-30 23:00 | direct implementation | tests/test_s3_p1_impulse.py | validation | P1公式、域、失败传播与接口测试 |
 | 2026-11-30 23:00 | direct implementation | scripts/run_s3_p1_p3_demo.py | implementation | P1/P3物理适配器混合链演示 |
 | 2026-11-30 23:00 | research synthesis | artifacts/s3/P1_impulse_adapter_v0.1.md | research/implementation | P1公式、输入、域、结果与限制说明 |
+| 2026-11-30 23:30 | data-analytics:visualize-data + direct implementation | visualization/render_p1_effect.py | visualization | P1近场效果、空间边界与适用域可视化脚本 |
+| 2026-11-30 23:30 | generated visualization | visualization/outputs/p1_effect_overview_v0.1.png | visualization | P1合成示例效果面板 |
+| 2026-11-30 23:30 | generated visualization | visualization/outputs/p1_effect_summary_v0.1.json | data | P1效果面板底层定量数据与语义 |

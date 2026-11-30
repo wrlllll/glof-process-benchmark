@@ -53,6 +53,8 @@
 - [P1 方法三段式扫描](literature/P1_method_three_way_scan_v0.1.md)
 - [S3-P1 方法、域与验证](artifacts/s3/P1_impulse_adapter_v0.1.md)
 - [P1+P3 混合链演示](scripts/run_s3_p1_p3_demo.py)
+- [P1 效果可视化面板](visualization/outputs/p1_effect_overview_v0.1.png)
+- [P1 可视化底层数据](visualization/outputs/p1_effect_summary_v0.1.json)
 - [P3 参数包络计划](artifacts/s3/p3_sensitivity_plan.md)
 - [P3 参数包络结果](artifacts/s3/p3_sensitivity_results_v0.1.csv)
 - [S3 阶段发现](artifacts/s3/findings.md)
@@ -85,6 +87,7 @@ python scripts/run_s2_demo.py
 python scripts/run_s3_p3_demo.py
 python scripts/run_s3_p3_sensitivity.py
 python scripts/run_s3_p1_p3_demo.py
+python visualization/render_p1_effect.py
 ```
 
 ## 工作原则

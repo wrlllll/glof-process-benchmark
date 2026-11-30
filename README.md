@@ -22,6 +22,7 @@
 - [S2 最小软件闭环](artifacts/s2/README.md)
 - [S3-P3 漫顶适配器](artifacts/s3/README.md)
 - [S3-P1 初始涌浪适配器](artifacts/s3/P1_impulse_adapter_v0.1.md)
+- [P1 效果可视化](visualization/outputs/p1_effect_overview_v0.1.png)
 - [核心论文精读与过程矩阵](outputs/研究内容1_核心论文精读与过程矩阵_v0.1.md)
 
 ## 快速校验
@@ -38,6 +39,7 @@ python scripts/validate_s1.py
 python scripts/run_s2_demo.py
 python scripts/run_s3_p3_demo.py
 python scripts/run_s3_p1_p3_demo.py
+python visualization/render_p1_effect.py
 ```
 
 ## 研究边界
