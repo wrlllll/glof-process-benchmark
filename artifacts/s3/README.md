@@ -1,20 +1,35 @@
-# S3-P3：有文献依据的低成本漫顶适配器
+# S3：低成本物理适配器
 
 ## 本轮完成范围
 
-本轮只完成 S3 的第一个真实模块：将 P3 从软件结构测试函数替换为有明确水力学定义的宽顶堰低成本适配器。P0、P1、P2、P4 仍保留 S2 toy 实现，因此当前成果是一个 **mixed-fidelity 流程验证**，不是完整的物理过程链，也不能直接生成危险性真值。
+当前已把 P1 和 P3 从软件结构测试函数替换为有文献依据、带适用域声明的低成本物理适配器：P1 使用 Heller–Hager impulse product parameter 估计冲击区近场最大波，P3 使用宽顶堰关系计算给定坝前过程线下的漫顶。P0、P2、P4 仍保留 S2 toy 实现，因此当前成果仍是一个 **mixed-fidelity 流程验证**，不是完整的物理过程链，也不能直接生成危险性真值。
 
 实现文件：
 
 - `src/glof_pipeline/physics_modules.py`
+- `scripts/run_s3_p1_p3_demo.py`
 - `scripts/run_s3_p3_demo.py`
+- `tests/test_s3_p1_impulse.py`
 - `tests/test_s3_p3_overtopping.py`
+- `artifacts/s3/P1_impulse_adapter_v0.1.md`
 - `artifacts/s3/model_registry_delta_v0.1.yaml`
 - `artifacts/s3/p3_sensitivity_plan.md`
 - `artifacts/s3/p3_sensitivity_results_v0.1.csv`
 - `artifacts/s3/p3_sensitivity_summary_v0.1.json`
 
-## 方法冻结
+## P1 方法冻结
+
+P1 采用 Heller–Hager 的冲量积参数：
+
+\[
+P=F S^{1/2}M^{1/4}\left[\cos\left(\frac{6}{7}\alpha\right)\right]^{1/2}
+\]
+
+并由 `P` 与冲击点静水深估计近场最大波高、振幅、位置和周期。模块对 Froude 数、相对厚度、相对质量、相对密度、相对体积、相对宽度、`P` 和入水角共八项条件逐项检查；任一条件越界时，P1 输出状态为 `out_of_domain`，下游阶段停止运行。
+
+该结果是冲击区近场最大波，不是到达冰碛坝前的波高。公式、变量、有效域、反证和验证详见 `artifacts/s3/P1_impulse_adapter_v0.1.md` 与 `literature/P1_method_three_way_scan_v0.1.md`。
+
+## P3 方法冻结
 
 采用标准自由出流堰流关系：
 
@@ -66,7 +81,16 @@ USACE HEC-RAS 技术参考给出同一形式，并说明自由出流宽顶堰的
 
 ## 自动验证
 
-`python -m unittest discover -s tests -v` 当前共 10 项测试全部通过，其中 S3 新增 6 项：
+`python -m unittest discover -s tests -v` 当前共 20 项测试全部通过，其中 P1 新增 6 项、P3 及其敏感性分析新增 10 项。P1 重点验证：
+
+1. 公式结果与手算一致；
+2. 八项有效域均被显式检查；
+3. 越域后 P2—P4 不再执行；
+4. 缺失必要几何或物性输入时明确失败，不静默补默认值；
+5. 其他条件不变时，增大入湖体积不会降低近场波高；
+6. P1 和 P3 同时替换后仍可通过原有接口运行。
+
+P3 基础验证包括：
 
 1. 1 m 恒定能量水头与解析堰流公式一致；
 2. 脉冲过零点采用线性插值，历时定义明确；
@@ -78,10 +102,11 @@ USACE HEC-RAS 技术参考给出同一形式，并说明自由出流宽顶堰的
 演示命令：
 
 ```powershell
+python scripts/run_s3_p1_p3_demo.py
 python scripts/run_s3_p3_demo.py
 ```
 
-当前合成演示结果为：脉冲漫顶，峰值流量 317.351027 m³/s，漫顶体积 3084.640875 m³，历时 16.83401 s。由于坝前过程线仍来自 toy P2，这些数值只用于检验接口和方向性，不能解释为 Palcacocha 的真实预测。
+P1+P3 合成演示中，冲量积参数为 1.049355，近场最大波高为 28.869255 m、振幅为 23.095404 m、周期为 20.813941 s；P3 峰值流量为 935.44793 m³/s、漫顶体积为 12732.01679 m³。P2 仍是 toy，因而 P1 数值不会被物理地传播到坝前，P3 数值也不能解释为 Palcacocha 的真实预测。
 
 ## P3 参数包络
 
@@ -105,12 +130,12 @@ python scripts/run_s3_p3_sensitivity.py
 
 ## 下一步
 
-S3-P3 v0.1 已完成，但 S3 尚未整体完成。下一顺序为：
+S3-P1 和 S3-P3 v0.1 已完成，但 S3 尚未整体完成。下一顺序为：
 
-1. 接入 P1 初始涌浪低成本方法；
-2. 接入 P2 坝前传播/爬高方法；
+1. 接入 P2 跨湖传播与坝前过程线方法，使 P1 的近场波真正传递给 P3；
+2. 对 P1—P2 的幅值衰减、到达时间和波型适用性做包络与反证测试；
 3. 最后处理 P4 侵蚀响应，因为其不确定性和误标风险最高；
-4. P1—P4 均替换后再声明“真实弱耦合闭环”。
+4. P1—P4 均替换并通过全过程一致性检查后，再声明“真实弱耦合闭环”。
 
 ## AI 使用声明
 

@@ -36,6 +36,16 @@ class BaseProcessModule(ABC):
     ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], list[str]]:
         """Return outputs, uncertainty, applicability, and warnings."""
 
+    def result_status(
+        self,
+        outputs: dict[str, Any],
+        uncertainty: dict[str, Any],
+        applicability: dict[str, Any],
+    ) -> StageStatus:
+        """Allow adapters to distinguish domain failure from execution failure."""
+
+        return StageStatus.SUCCEEDED
+
     def execute(self, context: PipelineContext) -> ModuleResult:
         started_at = utc_now()
         started_clock = perf_counter()
@@ -43,7 +53,7 @@ class BaseProcessModule(ABC):
         try:
             inputs = self.collect_inputs(context)
             outputs, uncertainty, applicability, warnings = self.run_model(inputs, context)
-            status = StageStatus.SUCCEEDED
+            status = self.result_status(outputs, uncertainty, applicability)
         except (KeyError, ValueError, ModuleExecutionError, RuntimeError) as exc:
             outputs = {}
             uncertainty = {"status": "not_evaluated"}

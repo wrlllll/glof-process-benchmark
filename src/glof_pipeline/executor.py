@@ -9,7 +9,7 @@ import jsonschema
 
 from .base import BaseProcessModule
 from .provenance import git_commit, utc_now
-from .physics_modules import BroadCrestedWeirP3Module
+from .physics_modules import BroadCrestedWeirP3Module, HellerHagerP1Module
 from .serialization import content_hash, read_json, write_json
 from .toy_modules import default_toy_modules
 from .types import ModuleResult, PipelineContext, PipelineRunResult, STAGES, StageStatus
@@ -259,6 +259,26 @@ def build_hybrid_p3_pipeline(
 
     root = (project_root or Path.cwd()).resolve()
     modules = default_toy_modules()
+    modules[3] = BroadCrestedWeirP3Module(
+        effective_weir_length_m=effective_weir_length_m,
+        weir_coefficient_si=weir_coefficient_si,
+        include_velocity_head=include_velocity_head,
+    )
+    return PipelineExecutor(modules, project_root=root)
+
+
+def build_hybrid_p1_p3_pipeline(
+    *,
+    effective_weir_length_m: float,
+    weir_coefficient_si: float = 1.45,
+    include_velocity_head: bool = True,
+    project_root: Path | None = None,
+) -> PipelineExecutor:
+    """Build the S3 chain with physical P1/P3 and toy P0/P2/P4."""
+
+    root = (project_root or Path.cwd()).resolve()
+    modules = default_toy_modules()
+    modules[1] = HellerHagerP1Module()
     modules[3] = BroadCrestedWeirP3Module(
         effective_weir_length_m=effective_weir_length_m,
         weir_coefficient_si=weir_coefficient_si,

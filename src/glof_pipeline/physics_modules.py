@@ -10,7 +10,7 @@ import math
 from typing import Any
 
 from .base import BaseProcessModule, ModuleExecutionError
-from .types import PipelineContext
+from .types import PipelineContext, StageStatus
 
 
 HEC_RAS_WEIR_REFERENCE = (
@@ -19,6 +19,225 @@ HEC_RAS_WEIR_REFERENCE = (
     "high-flow-computations"
 )
 MCKINNEY_2018_REFERENCE = "https://doi.org/10.5194/nhess-18-1373-2018"
+HELLER_HAGER_2010_REFERENCE = (
+    "https://doi.org/10.1061/(ASCE)WW.1943-5460.0000037"
+)
+VAW_211_REFERENCE = (
+    "https://ethz.ch/content/dam/ethz/special-interest/baug/vaw/vaw-dam/"
+    "documents/das-institut/mitteilungen/2000-2009/211.pdf"
+)
+ZITTI_2016_REFERENCE = "https://doi.org/10.1002/2016JF003891"
+
+
+class HellerHagerP1Module(BaseProcessModule):
+    """Estimate near-field impulse-wave features from slide impact parameters.
+
+    This adapter implements the Heller-Hager impulse product parameter method
+    as documented in VAW Mitteilung 211.  It represents the maximum wave in
+    the impact zone, not the wave arriving at a moraine or shoreline.
+    """
+
+    stage = "P1"
+    module_id = "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1"
+    label_semantics = "empirical_near_field_estimate_not_validated_hazard_truth"
+    evidence = [
+        {
+            "source_id": "HELLER_HAGER_2010",
+            "source_type": "peer_reviewed_primary_study",
+            "uri": HELLER_HAGER_2010_REFERENCE,
+            "supports": "Impulse product parameter and near-field empirical relations",
+        },
+        {
+            "source_id": "VAW_211",
+            "source_type": "official_technical_monograph",
+            "uri": VAW_211_REFERENCE,
+            "supports": "Equations, variable definitions, and calibration ranges",
+        },
+        {
+            "source_id": "ZITTI_2016",
+            "source_type": "peer_reviewed_primary_counterevidence",
+            "uri": ZITTI_2016_REFERENCE,
+            "supports": "Material and apparatus sensitivity for snow-avalanche impacts",
+        },
+    ]
+
+    GRAVITY_M_S2 = 9.81
+    DOMAIN = {
+        "slide_froude_number": (0.86, 6.83),
+        "relative_slide_thickness": (0.09, 1.64),
+        "relative_slide_mass": (0.11, 10.02),
+        "relative_slide_density": (0.59, 1.72),
+        "relative_slide_volume": (0.05, 5.94),
+        "relative_slide_width": (0.74, 3.33),
+        "impulse_product_parameter": (0.17, 8.13),
+    }
+
+    def collect_inputs(self, context: PipelineContext) -> dict[str, Any]:
+        trigger = context.scenario["trigger"]
+        lake = context.scenario["environment"]["lake"]
+        return {
+            "effective_entry_volume_m3": float(
+                context.require_output("P0", "effective_entry_volume_m3")
+            ),
+            "entry_velocity_m_s": float(
+                context.require_output("P0", "entry_velocity_m_s")
+            ),
+            "entry_angle_deg": float(context.require_output("P0", "entry_angle_deg")),
+            "entry_density_kg_m3": float(trigger["entry_density_kg_m3"]),
+            "entry_width_m": float(trigger["entry_width_m"]),
+            "entry_thickness_m": float(trigger["entry_thickness_m"]),
+            "impact_water_depth_m": float(lake["impact_water_depth_m"]),
+            "water_density_kg_m3": float(lake["water_density_kg_m3"]),
+        }
+
+    @staticmethod
+    def _positive_finite(value: Any, name: str) -> float:
+        rendered = float(value)
+        if not math.isfinite(rendered) or rendered <= 0.0:
+            raise ModuleExecutionError(f"{name} must be finite and positive.")
+        return rendered
+
+    def run_model(self, inputs, context):
+        volume = self._positive_finite(
+            inputs["effective_entry_volume_m3"], "effective_entry_volume_m3"
+        )
+        velocity = self._positive_finite(
+            inputs["entry_velocity_m_s"], "entry_velocity_m_s"
+        )
+        thickness = self._positive_finite(
+            inputs["entry_thickness_m"], "entry_thickness_m"
+        )
+        width = self._positive_finite(inputs["entry_width_m"], "entry_width_m")
+        depth = self._positive_finite(
+            inputs["impact_water_depth_m"], "impact_water_depth_m"
+        )
+        slide_density = self._positive_finite(
+            inputs["entry_density_kg_m3"], "entry_density_kg_m3"
+        )
+        water_density = self._positive_finite(
+            inputs["water_density_kg_m3"], "water_density_kg_m3"
+        )
+        angle_deg = float(inputs["entry_angle_deg"])
+        if not math.isfinite(angle_deg) or not 0.0 < angle_deg < 90.0:
+            raise ModuleExecutionError("entry_angle_deg must be finite and between 0 and 90.")
+
+        froude = velocity / math.sqrt(self.GRAVITY_M_S2 * depth)
+        relative_thickness = thickness / depth
+        relative_mass = slide_density * volume / (
+            water_density * width * depth**2
+        )
+        relative_density = slide_density / water_density
+        relative_volume = volume / (width * depth**2)
+        relative_width = width / depth
+        directional_term = math.cos(math.radians((6.0 / 7.0) * angle_deg))
+        if directional_term <= 0.0:
+            raise ModuleExecutionError("Impact-angle directional term must be positive.")
+        impulse_product = (
+            froude
+            * relative_thickness**0.5
+            * relative_mass**0.25
+            * directional_term**0.5
+        )
+
+        dimensionless = {
+            "slide_froude_number": froude,
+            "relative_slide_thickness": relative_thickness,
+            "relative_slide_mass": relative_mass,
+            "relative_slide_density": relative_density,
+            "relative_slide_volume": relative_volume,
+            "relative_slide_width": relative_width,
+            "impulse_product_parameter": impulse_product,
+        }
+        domain_checks = {
+            name: {
+                "value": round(value, 9),
+                "minimum": bounds[0],
+                "maximum": bounds[1],
+                "in_domain": bounds[0] <= value <= bounds[1],
+            }
+            for name, value in dimensionless.items()
+            for bounds in [self.DOMAIN[name]]
+        }
+        angle_in_domain = 30.0 < angle_deg < 90.0
+        domain_checks["entry_angle_deg"] = {
+            "value": angle_deg,
+            "minimum_exclusive": 30.0,
+            "maximum_exclusive": 90.0,
+            "in_domain": angle_in_domain,
+        }
+        all_in_domain = all(item["in_domain"] for item in domain_checks.values())
+
+        maximum_wave_height = (5.0 / 9.0) * impulse_product**0.8 * depth
+        maximum_wave_amplitude = (4.0 / 9.0) * impulse_product**0.8 * depth
+        maximum_wave_location = 5.5 * impulse_product**0.5 * depth
+        maximum_wave_period = (
+            9.0
+            * impulse_product**0.5
+            * math.sqrt(depth / self.GRAVITY_M_S2)
+        )
+
+        outputs = {
+            "wave_generation": "wave_generated",
+            "wave_generation_method": "heller_hager_impulse_product",
+            "initial_wave_amplitude_m": round(maximum_wave_amplitude, 6),
+            "initial_wave_height_m": round(maximum_wave_height, 6),
+            "initial_wave_period_s": round(maximum_wave_period, 6),
+            "initial_wave_type": "impulsive",
+            "wave_type_classification": "not_further_classified",
+            "maximum_wave_location_from_impact_m": round(
+                maximum_wave_location, 6
+            ),
+            "slide_froude_number": round(froude, 9),
+            "relative_slide_thickness": round(relative_thickness, 9),
+            "relative_slide_mass": round(relative_mass, 9),
+            "relative_slide_density": round(relative_density, 9),
+            "relative_slide_volume": round(relative_volume, 9),
+            "relative_slide_width": round(relative_width, 9),
+            "impulse_product_parameter": round(impulse_product, 9),
+        }
+        uncertainty = {
+            "representation": "empirical_model_and_input",
+            "quantified_prediction_interval": False,
+            "reported_fit_r2": {
+                "maximum_wave_amplitude": 0.88,
+                "maximum_wave_height": 0.82,
+                "maximum_wave_location": 0.23,
+                "maximum_wave_period": 0.33,
+            },
+            "structural_uncertainty": [
+                "two_dimensional_prismatic_wave_channel_basis",
+                "granular_slide_representation",
+                "natural_bathymetry_and_lateral_spreading_not_resolved",
+            ],
+        }
+        applicability = {
+            "status": "in_domain" if all_in_domain else "out_of_domain",
+            "intended_use": "near_field_screening_and_scenario_generation",
+            "domain_checks": domain_checks,
+            "output_location_semantics": "maximum_wave_in_slide_impact_zone",
+            "not_validated_for": [
+                "direct_dam_front_wave_height",
+                "complex_three_dimensional_bathymetry",
+                "material_specific_snow_ice_rheology",
+            ],
+        }
+        warnings = [
+            "P1 output is a near-field maximum and must not be used as dam-front wave height.",
+            "The empirical relations originate from idealized wave-channel experiments.",
+            "Snow-avalanche experiments report systematic differences from the calibration data set.",
+            "Wave-period and maximum-location relations have substantially lower reported fit than wave height.",
+        ]
+        if not all_in_domain:
+            failed = [
+                name for name, check in domain_checks.items() if not check["in_domain"]
+            ]
+            warnings.append("Out-of-domain inputs: " + ", ".join(failed))
+        return outputs, uncertainty, applicability, warnings
+
+    def result_status(self, outputs, uncertainty, applicability):
+        if applicability.get("status") == "out_of_domain":
+            return StageStatus.OUT_OF_DOMAIN
+        return StageStatus.SUCCEEDED
 
 
 class BroadCrestedWeirP3Module(BaseProcessModule):

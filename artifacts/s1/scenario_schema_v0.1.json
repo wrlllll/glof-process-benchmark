@@ -129,6 +129,8 @@
             "surface_elevation_m": {"type": "number"},
             "area_m2": {"type": "number", "exclusiveMinimum": 0},
             "volume_m3": {"type": "number", "exclusiveMinimum": 0},
+            "impact_water_depth_m": {"type": "number", "exclusiveMinimum": 0},
+            "water_density_kg_m3": {"type": "number", "exclusiveMinimum": 0},
             "bathymetry_uri": {"type": ["string", "null"]}
           }
         },
@@ -167,6 +169,8 @@
         "source_geometry": {"$ref": "#/$defs/geometry"},
         "entry_location": {"$ref": "#/$defs/point_geometry"},
         "entry_velocity_m_s": {"type": "number", "exclusiveMinimum": 0},
+        "entry_width_m": {"type": "number", "exclusiveMinimum": 0},
+        "entry_thickness_m": {"type": "number", "exclusiveMinimum": 0},
         "entry_angle_deg": {"type": "number", "minimum": 0, "maximum": 90},
         "entry_density_kg_m3": {"type": "number", "exclusiveMinimum": 0},
         "entry_duration_s": {"type": "number", "exclusiveMinimum": 0},

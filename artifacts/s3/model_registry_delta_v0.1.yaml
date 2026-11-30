@@ -1,8 +1,63 @@
 schema_version: "0.1"
-created_at: "2026-11-27T13:30:00+08:00"
-scope: "S3 P3 reduced-order overtopping adapter"
+created_at: "2026-11-30T23:00:00+08:00"
+scope: "S3 reduced-order P1 and P3 physical adapters"
 
 models:
+  - model_id: P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1
+    stage: P1
+    status: implemented
+    method_class: empirical_near_field_impulse_wave
+    equations:
+      impulse_product: "P = F * S^(1/2) * M^(1/4) * cos((6/7)*alpha)^(1/2)"
+      maximum_wave_height: "H_M = (5/9) * P^(4/5) * h"
+      maximum_wave_amplitude: "a_M = (4/9) * P^(4/5) * h"
+      maximum_wave_location: "x_M = (11/2) * P^(1/2) * h"
+      maximum_wave_period: "T_M = 9 * P^(1/2) * sqrt(h/g)"
+    inputs:
+      - effective_entry_volume_m3
+      - entry_velocity_m_s
+      - entry_angle_deg
+      - entry_density_kg_m3
+      - entry_width_m
+      - entry_thickness_m
+      - impact_water_depth_m
+      - water_density_kg_m3
+    outputs:
+      - initial_wave_amplitude_m
+      - initial_wave_height_m
+      - initial_wave_period_s
+      - maximum_wave_location_from_impact_m
+      - impulse_product_parameter
+    reference_domain:
+      slide_froude_number: [0.86, 6.83]
+      relative_slide_thickness: [0.09, 1.64]
+      relative_slide_mass: [0.11, 10.02]
+      relative_slide_density: [0.59, 1.72]
+      relative_slide_volume: [0.05, 5.94]
+      relative_slide_width: [0.74, 3.33]
+      impulse_product_parameter: [0.17, 8.13]
+      entry_angle_deg_exclusive: [30.0, 90.0]
+    assumptions:
+      - near_field_maximum_wave
+      - idealized_prismatic_wave_channel_basis
+      - granular_slide_representation
+    excluded_processes:
+      - cross_lake_propagation
+      - three_dimensional_lateral_spreading
+      - dam_runup_and_overtopping
+      - material_specific_snow_ice_rheology
+    evidence:
+      - source_id: HELLER_HAGER_2010
+        type: peer_reviewed_primary_study
+        doi: 10.1061/(ASCE)WW.1943-5460.0000037
+      - source_id: VAW_211
+        type: official_technical_monograph
+        uri: https://ethz.ch/content/dam/ethz/special-interest/baug/vaw/vaw-dam/documents/das-institut/mitteilungen/2000-2009/211.pdf
+      - source_id: ZITTI_2016
+        type: peer_reviewed_primary_counterevidence
+        doi: 10.1002/2016JF003891
+    label_semantics: empirical_near_field_estimate_not_validated_hazard_truth
+
   - model_id: P3_BROAD_CRESTED_WEIR_V0_1
     stage: P3
     status: implemented

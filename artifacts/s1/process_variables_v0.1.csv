@@ -22,6 +22,10 @@ entry_location,P0,入湖位置,lake entry location,x_e,point,scenario_crs,input,
 entry_velocity,P0,入湖速度,entry velocity,v_e,float,m_per_s,input,simulated_or_assumed,required,greater_than_0,entry_location,event,interval_or_distribution,不可与源区速度混用
 entry_angle,P0,入湖角度,entry angle,alpha,float,degree,input,derived_or_assumed,conditional,between_0_and_90,entry_location,event,interval,相对水平面定义
 entry_density,P0,入湖体堆积密度,bulk density,rho_s,float,kg_per_m3,input,observed_or_assumed,conditional,greater_than_0,entry_location,event,interval_or_distribution,混合体需说明定义
+entry_width,P0,入湖体宽度,entry width,b_s,float,m,input,simulated_derived_or_assumed,conditional,greater_than_0,entry_location,event,interval_or_distribution,Heller-Hager相对质量与宽度输入
+entry_thickness,P0,入湖体厚度,entry thickness,s,float,m,input,simulated_derived_or_assumed,conditional,greater_than_0,entry_location,event,interval_or_distribution,应取入水瞬间而非源区厚度
+impact_water_depth,P0,冲击点静水深,still water depth at impact,h,float,m,input,observed_derived_or_assumed,conditional,greater_than_0,entry_location,pre_impact,interval_or_distribution,不能用全湖平均水深冒充局部水深
+water_density,P0,湖水密度,water density,rho_w,float,kg_per_m3,input,observed_or_assumed,conditional,greater_than_0,lake,pre_impact,interval,淡水默认值也必须记录
 entry_duration,P0,入湖历时,entry duration,T_e,float,s,input,simulated_or_assumed,conditional,greater_than_0,entry_location,event,interval,边界条件参数
 effective_entry_volume,P0,有效入湖体积,effective entering volume,V_e,float,m3,intermediate,simulated_or_derived,required,greater_than_0,entry_location,event,propagated_uncertainty,不等同于源区总体积
 initial_wave_amplitude,P1,初始涌浪振幅,initial wave amplitude,a_0,float,m,output,simulated,required,greater_than_or_equal_to_0,near_entry,initial_wave,model_and_input_uncertainty,需声明测点定义

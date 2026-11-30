@@ -17,6 +17,8 @@
       "surface_elevation_m": 4562.0,
       "area_m2": 500000.0,
       "volume_m3": 17000000.0,
+      "impact_water_depth_m": 50.0,
+      "water_density_kg_m3": 1000.0,
       "bathymetry_uri": null
     },
     "dam": {
@@ -41,6 +43,8 @@
       "coordinates": [221300.0, 8951500.0, 4562.0]
     },
     "entry_velocity_m_s": 35.0,
+    "entry_width_m": 100.0,
+    "entry_thickness_m": 15.0,
     "entry_angle_deg": 35.0,
     "entry_density_kg_m3": 900.0,
     "entry_duration_s": 20.0,

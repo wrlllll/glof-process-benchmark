@@ -47,3 +47,10 @@
 | 2026-11-27 14:00 | experiment run | artifacts/s3/p3_sensitivity_summary_v0.1.json | results | P3参数包络自动检查与数值摘要 |
 | 2026-11-27 14:00 | experiment synthesis | artifacts/s3/findings.md | findings | P3敏感性发现与后续含义 |
 | 2026-11-27 14:00 | experiment tracking | refine-logs/EXPERIMENT_LOG.md | tracking | P3参数包络实验日志 |
+| 2026-11-30 23:00 | deep-research three-way-scan | literature/P1_method_three_way_scan_v0.1.md | research | P1候选方法、反证与实现选择 |
+| 2026-11-30 23:00 | direct implementation | artifacts/s1/scenario_schema_v0.1.json | implementation | 增加P1宽度、厚度、冲击水深和水密度字段 |
+| 2026-11-30 23:00 | direct implementation | artifacts/s1/process_variables_v0.1.csv | implementation | P1输入变量扩展至54项 |
+| 2026-11-30 23:00 | direct implementation | src/glof_pipeline/physics_modules.py | implementation | Heller–Hager P1适配器与有效域检查 |
+| 2026-11-30 23:00 | direct implementation | tests/test_s3_p1_impulse.py | validation | P1公式、域、失败传播与接口测试 |
+| 2026-11-30 23:00 | direct implementation | scripts/run_s3_p1_p3_demo.py | implementation | P1/P3物理适配器混合链演示 |
+| 2026-11-30 23:00 | research synthesis | artifacts/s3/P1_impulse_adapter_v0.1.md | research/implementation | P1公式、输入、域、结果与限制说明 |

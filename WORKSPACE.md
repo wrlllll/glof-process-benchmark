@@ -4,13 +4,14 @@
 
 ## 当前状态
 
-- 当前阶段：S1、S2 和 S3-P3 v0.1 已完成，S3 继续推进；
-- 已完成：研究计划、核心论文精读、50 个过程变量、状态约束、模型注册表、场景 Schema和最小软件闭环；
+- 当前阶段：S1、S2、S3-P1 和 S3-P3 v0.1 已完成，S3 继续推进；
+- 已完成：研究计划、核心论文精读、54 个过程变量、状态约束、模型注册表、场景 Schema和最小软件闭环；
 - 自动校验：合法场景通过，5 类非法场景均被正确拒绝；
-- 软件验证：P0—P4 全部可运行，4 项自动测试通过；
+- 软件验证：P0—P4 全部可运行，20 项自动测试通过；
 - 已接入首个有文献依据的低成本物理模块：P3 宽顶堰漫顶适配器；
 - P3 参数包络与速度水头消融已完成，10 次运行和 7 项检查全部通过；
-- 下一任务：筛选并接入 P1 初始涌浪低成本方法。
+- 已接入 P1 Heller–Hager 近场初始涌浪适配器，并完成八项有效域检查；
+- 下一任务：筛选并接入 P2 跨湖传播与坝前过程线低成本方法。
 
 ## 快速入口
 
@@ -49,6 +50,9 @@
 - [P3 物理适配器](src/glof_pipeline/physics_modules.py)
 - [S3-P3 自动测试](tests/test_s3_p3_overtopping.py)
 - [S3-P3 演示脚本](scripts/run_s3_p3_demo.py)
+- [P1 方法三段式扫描](literature/P1_method_three_way_scan_v0.1.md)
+- [S3-P1 方法、域与验证](artifacts/s3/P1_impulse_adapter_v0.1.md)
+- [P1+P3 混合链演示](scripts/run_s3_p1_p3_demo.py)
 - [P3 参数包络计划](artifacts/s3/p3_sensitivity_plan.md)
 - [P3 参数包络结果](artifacts/s3/p3_sensitivity_results_v0.1.csv)
 - [S3 阶段发现](artifacts/s3/findings.md)
@@ -80,6 +84,7 @@ python -m unittest discover -s tests -v
 python scripts/run_s2_demo.py
 python scripts/run_s3_p3_demo.py
 python scripts/run_s3_p3_sensitivity.py
+python scripts/run_s3_p1_p3_demo.py
 ```
 
 ## 工作原则
@@ -95,7 +100,6 @@ python scripts/run_s3_p3_sensitivity.py
 
 S3 当前继续完成：
 
-1. 接入 P1 初始涌浪低成本方法；
-2. 接入 P2 坝前传播/爬高方法；
-3. 接入 P4 侵蚀响应并避免确定性伪标签；
-4. 完成弱耦合 P0—P4 真实闭环后，再进入批量情景库。
+1. 接入 P2 坝前传播/爬高方法；
+2. 接入 P4 侵蚀响应并避免确定性伪标签；
+3. 完成弱耦合 P0—P4 真实闭环后，再进入批量情景库。

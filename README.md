@@ -6,11 +6,12 @@
 
 - S1 过程知识与数据规范已完成；
 - S2 最小软件闭环已完成，P0—P4 可以一条命令运行；
-- 已建立 P0—P4 的 50 个过程变量、10 条状态约束和 7 个候选/参考模型；
+- 已建立 P0—P4 的 54 个过程变量、10 条状态约束和 7 个候选/参考模型；
 - 已建立场景 JSON Schema、合法示例和 5 类非法场景测试；
 - 已实现模块替换、上游失败传播、逐阶段 provenance 和统一时间快照；
 - S3-P3 v0.1 已完成：接入有文献依据的宽顶堰漫顶适配器，显式记录公式、适用域和不确定性；
-- 当前自动测试 10/10 通过，下一步是 P3 参数包络与 P1 初始涌浪方法。
+- S3-P1 v0.1 已完成：接入 Heller–Hager 近场初始涌浪适配器和八项有效域检查；
+- 当前自动测试 20/20 通过，下一步是 P2 跨湖传播与坝前过程线方法。
 
 ## 入口
 
@@ -20,6 +21,7 @@
 - [S1 规范说明](artifacts/s1/README.md)
 - [S2 最小软件闭环](artifacts/s2/README.md)
 - [S3-P3 漫顶适配器](artifacts/s3/README.md)
+- [S3-P1 初始涌浪适配器](artifacts/s3/P1_impulse_adapter_v0.1.md)
 - [核心论文精读与过程矩阵](outputs/研究内容1_核心论文精读与过程矩阵_v0.1.md)
 
 ## 快速校验
@@ -35,6 +37,7 @@ python scripts/validate_s1.py
 ```powershell
 python scripts/run_s2_demo.py
 python scripts/run_s3_p3_demo.py
+python scripts/run_s3_p1_p3_demo.py
 ```
 
 ## 研究边界
