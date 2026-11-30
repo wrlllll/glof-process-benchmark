@@ -2,16 +2,19 @@
 
 ## 本轮完成范围
 
-当前已把 P1 和 P3 从软件结构测试函数替换为有文献依据、带适用域声明的低成本物理适配器：P1 使用 Heller–Hager impulse product parameter 估计冲击区近场最大波，P3 使用宽顶堰关系计算给定坝前过程线下的漫顶。P0、P2、P4 仍保留 S2 toy 实现，因此当前成果仍是一个 **mixed-fidelity 流程验证**，不是完整的物理过程链，也不能直接生成危险性真值。
+当前已把 P1、P2 和 P3 从软件结构测试函数替换为有文献依据、带适用域声明的低成本物理适配器：P1 使用 Heller–Hager impulse product parameter 估计冲击区近场最大波，P2 使用 VAW 211 三维径向关系计算跨湖衰减并以 solitary-wave 形式闭合坝前时序，P3 使用宽顶堰关系计算漫顶。P0 和 P4 仍保留 S2 toy 实现，因此当前成果仍是一个 **mixed-fidelity 流程验证**，不是完整的物理过程链，也不能直接生成危险性真值。
 
 实现文件：
 
 - `src/glof_pipeline/physics_modules.py`
+- `scripts/run_s3_p1_p2_p3_demo.py`
 - `scripts/run_s3_p1_p3_demo.py`
 - `scripts/run_s3_p3_demo.py`
 - `tests/test_s3_p1_impulse.py`
+- `tests/test_s3_p2_propagation.py`
 - `tests/test_s3_p3_overtopping.py`
 - `artifacts/s3/P1_impulse_adapter_v0.1.md`
+- `artifacts/s3/P2_radial_propagation_adapter_v0.1.md`
 - `artifacts/s3/model_registry_delta_v0.1.yaml`
 - `artifacts/s3/p3_sensitivity_plan.md`
 - `artifacts/s3/p3_sensitivity_results_v0.1.csv`
@@ -28,6 +31,18 @@ P=F S^{1/2}M^{1/4}\left[\cos\left(\frac{6}{7}\alpha\right)\right]^{1/2}
 并由 `P` 与冲击点静水深估计近场最大波高、振幅、位置和周期。模块对 Froude 数、相对厚度、相对质量、相对密度、相对体积、相对宽度、`P` 和入水角共八项条件逐项检查；任一条件越界时，P1 输出状态为 `out_of_domain`，下游阶段停止运行。
 
 该结果是冲击区近场最大波，不是到达冰碛坝前的波高。公式、变量、有效域、反证和验证详见 `artifacts/s3/P1_impulse_adapter_v0.1.md` 与 `literature/P1_method_three_way_scan_v0.1.md`。
+
+## P2 方法冻结
+
+P2 采用 VAW 211 的三维自由径向传播关系：
+
+\[
+H_d=\frac{3}{2}P^{4/5}\cos^2\left(\frac{2\gamma}{3}\right)(r/h)^{-2/3}h
+\]
+
+并由 `a_d=4H_d/5`、经验周期关系和有限振幅波速计算坝前标量波参数及到达时间。由于 P3 需要过程线，当前以一阶 solitary-wave `sech²` 形式构造 `η(t)`，再由深度平均平移速度关系构造 `u(t)`。
+
+模块检查 `r/h`、传播方向、是否离开近场、破波阈值和波型判据五项条件；任一越界时 P2 标记为 `out_of_domain` 并停止 P3—P4。该方法不解析真实湖底、反射、折射、浅化、岸线爬高或多波干涉；标量传播公式与时序闭合也必须分别解释。详见 `artifacts/s3/P2_radial_propagation_adapter_v0.1.md` 与 `literature/P2_method_three_way_scan_v0.1.md`。
 
 ## P3 方法冻结
 
@@ -81,7 +96,7 @@ USACE HEC-RAS 技术参考给出同一形式，并说明自由出流宽顶堰的
 
 ## 自动验证
 
-`python -m unittest discover -s tests -v` 当前共 20 项测试全部通过，其中 P1 新增 6 项、P3 及其敏感性分析新增 10 项。P1 重点验证：
+`python -m unittest discover -s tests -v` 当前共 27 项测试全部通过，其中 P1 新增 6 项、P2 新增 7 项、P3 及其敏感性分析新增 10 项。P1 重点验证：
 
 1. 公式结果与手算一致；
 2. 八项有效域均被显式检查；
@@ -89,6 +104,16 @@ USACE HEC-RAS 技术参考给出同一形式，并说明自由出流宽顶堰的
 4. 缺失必要几何或物性输入时明确失败，不静默补默认值；
 5. 其他条件不变时，增大入湖体积不会降低近场波高；
 6. P1 和 P3 同时替换后仍可通过原有接口运行。
+
+P2 基础验证包括：
+
+1. 参考场景逐项复现径向传播公式；
+2. 五项有效域检查完整保存；
+3. 距离和方向变化产生正确衰减方向；
+4. 越域时阻断 P3—P4；
+5. 缺失传播几何时显式失败；
+6. 水位、速度和到达时间满足时序闭合；
+7. 替换 P2 后 P3 输出发生实质变化。
 
 P3 基础验证包括：
 
@@ -103,10 +128,13 @@ P3 基础验证包括：
 
 ```powershell
 python scripts/run_s3_p1_p3_demo.py
+python scripts/run_s3_p1_p2_p3_demo.py
 python scripts/run_s3_p3_demo.py
 ```
 
-P1+P3 合成演示中，冲量积参数为 1.049355，近场最大波高为 28.869255 m、振幅为 23.095404 m、周期为 20.813941 s；P3 峰值流量为 935.44793 m³/s、漫顶体积为 12732.01679 m³。P2 仍是 toy，因而 P1 数值不会被物理地传播到坝前，P3 数值也不能解释为 Palcacocha 的真实预测。
+当前 P1—P2—P3 合成演示中，冲量积参数为 1.049355，P1 近场最大波高为 28.869255 m；在假定 `r=1000 m`、`γ=0°` 时，P2 坝前波高为 10.579034 m、最大增水为 8.463227 m、到达时间为 39.365958 s；P3 峰值流量为 40.46069 m³/s、漫顶体积为 95.756269 m³。传播几何和其他场址输入仍是合成假设，因此不能解释为 Palcacocha 的真实预测。
+
+旧的 P1+P3 演示保留为接口回归基线，其中 toy P2 会得到 P3 峰值 935.44793 m³/s、体积 12732.01679 m³。它与当前结果的巨大差异正说明 P2 方法选择会直接改变下游标签，而不是证明任一数值已经完成场址校准。
 
 ## P3 参数包络
 
@@ -118,7 +146,7 @@ python scripts/run_s3_p3_sensitivity.py
 
 使用 `C={1.38,1.45,1.71}`、`L={12.5,25,50} m` 的九点网格和一个去掉速度水头的组件消融。7 项方向性与解析一致性检查全部通过。网格内峰值和体积最大/最小比约为 4.95652；`C` 与 `L` 只缩放流量和体积，不改变状态与历时。加入速度水头相对纯水位计算使基线峰值增加 2.746%、体积增加 3.327%、历时增加 0.794%。详细解释见 `artifacts/s3/findings.md`。
 
-这里的三个 `L` 是设计扰动而非现场测量，所有结果仍使用 toy P2，不能作为 Palcacocha 场址预测。
+这里的三个 `L` 是设计扰动而非现场测量；该历史参数包络仍使用 toy P2，只用于隔离 P3 行为，不能作为 Palcacocha 场址预测。
 
 ## 文献检索记录
 
@@ -130,12 +158,12 @@ python scripts/run_s3_p3_sensitivity.py
 
 ## 下一步
 
-S3-P1 和 S3-P3 v0.1 已完成，但 S3 尚未整体完成。下一顺序为：
+S3-P1、S3-P2 和 S3-P3 v0.1 已完成，但 S3 尚未整体完成。下一顺序为：
 
-1. 接入 P2 跨湖传播与坝前过程线方法，使 P1 的近场波真正传递给 P3；
-2. 对 P1—P2 的幅值衰减、到达时间和波型适用性做包络与反证测试；
-3. 最后处理 P4 侵蚀响应，因为其不确定性和误标风险最高；
-4. P1—P4 均替换并通过全过程一致性检查后，再声明“真实弱耦合闭环”。
+1. 对 P1—P2 的幅值衰减、到达时间和时序闭合做包络与高保真反证测试；
+2. 处理 P4 侵蚀响应，以等级、区间或概率表达结构不确定性；
+3. P1—P4 均替换并通过全过程一致性检查后，再声明“真实弱耦合闭环”；
+4. 随后再进入三维可视化和批量场景生成。
 
 ## AI 使用声明
 

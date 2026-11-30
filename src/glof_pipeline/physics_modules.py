@@ -27,6 +27,13 @@ VAW_211_REFERENCE = (
     "documents/das-institut/mitteilungen/2000-2009/211.pdf"
 )
 ZITTI_2016_REFERENCE = "https://doi.org/10.1002/2016JF003891"
+VAW_204_REFERENCE = (
+    "https://ethz.ch/content/dam/ethz/special-interest/baug/vaw/vaw-dam/"
+    "documents/das-institut/mitteilungen/2000-2009/204.pdf"
+)
+HELLER_SPINNEKEN_2015_REFERENCE = (
+    "https://doi.org/10.1016/j.coastaleng.2015.06.006"
+)
 
 
 class HellerHagerP1Module(BaseProcessModule):
@@ -232,6 +239,328 @@ class HellerHagerP1Module(BaseProcessModule):
                 name for name, check in domain_checks.items() if not check["in_domain"]
             ]
             warnings.append("Out-of-domain inputs: " + ", ".join(failed))
+        return outputs, uncertainty, applicability, warnings
+
+    def result_status(self, outputs, uncertainty, applicability):
+        if applicability.get("status") == "out_of_domain":
+            return StageStatus.OUT_OF_DOMAIN
+        return StageStatus.SUCCEEDED
+
+
+class HellerHagerP2RadialPropagationModule(BaseProcessModule):
+    """Propagate a P1 near-field wave to the dam with a 3D decay relation.
+
+    The scalar dam-front wave follows VAW 211 Eqs. (3.13)--(3.15). A
+    first-order solitary-wave profile supplies an explicit, replaceable time
+    series closure for P3; it is not a bathymetry-resolving simulation.
+    """
+
+    stage = "P2"
+    module_id = "P2_HELLER_HAGER_3D_RADIAL_V0_1"
+    label_semantics = "reduced_order_propagation_with_parametric_waveform_not_hazard_truth"
+    evidence = [
+        {
+            "source_id": "VAW_211",
+            "source_type": "official_technical_monograph",
+            "uri": VAW_211_REFERENCE,
+            "supports": "3D radial decay, period, amplitude, celerity, and domain",
+        },
+        {
+            "source_id": "VAW_204",
+            "source_type": "doctoral_monograph",
+            "uri": VAW_204_REFERENCE,
+            "supports": "First-order solitary-wave sech-squared profile",
+        },
+        {
+            "source_id": "HELLER_SPINNEKEN_2015",
+            "source_type": "peer_reviewed_primary_study",
+            "uri": HELLER_SPINNEKEN_2015_REFERENCE,
+            "supports": "Water-body geometry controls 2D and 3D wave decay",
+        },
+        {
+            "source_id": "MCKINNEY2018",
+            "source_type": "peer_reviewed_primary_counterevidence",
+            "uri": MCKINNEY_2018_REFERENCE,
+            "supports": "Bathymetry, topography, and 3D effects at Lake Palcacocha",
+        },
+    ]
+
+    GRAVITY_M_S2 = 9.81
+    RADIAL_DISTANCE_DOMAIN = (5.0, 30.0)
+    PROPAGATION_ANGLE_DOMAIN = (-90.0, 90.0)
+    SOLITARY_BREAKING_LIMIT = 0.78
+
+    def collect_inputs(self, context: PipelineContext) -> dict[str, Any]:
+        lake = context.scenario["environment"]["lake"]
+        dam = context.scenario["environment"]["dam"]
+        trigger = context.scenario["trigger"]
+        return {
+            "impulse_product_parameter": float(
+                context.require_output("P1", "impulse_product_parameter")
+            ),
+            "near_field_amplitude_m": float(
+                context.require_output("P1", "initial_wave_amplitude_m")
+            ),
+            "maximum_wave_location_from_impact_m": float(
+                context.require_output(
+                    "P1", "maximum_wave_location_from_impact_m"
+                )
+            ),
+            "slide_froude_number": float(
+                context.require_output("P1", "slide_froude_number")
+            ),
+            "relative_slide_thickness": float(
+                context.require_output("P1", "relative_slide_thickness")
+            ),
+            "relative_slide_mass": float(
+                context.require_output("P1", "relative_slide_mass")
+            ),
+            "entry_angle_deg": float(trigger["entry_angle_deg"]),
+            "impact_water_depth_m": float(lake["impact_water_depth_m"]),
+            "lake_surface_elevation_m": float(lake["surface_elevation_m"]),
+            "impact_to_dam_distance_m": float(dam["impact_to_dam_distance_m"]),
+            "wave_propagation_angle_deg": float(
+                dam["wave_propagation_angle_deg"]
+            ),
+        }
+
+    @staticmethod
+    def _positive_finite(value: Any, name: str) -> float:
+        rendered = float(value)
+        if not math.isfinite(rendered) or rendered <= 0.0:
+            raise ModuleExecutionError(f"{name} must be finite and positive.")
+        return rendered
+
+    @staticmethod
+    def _finite(value: Any, name: str) -> float:
+        rendered = float(value)
+        if not math.isfinite(rendered):
+            raise ModuleExecutionError(f"{name} must be finite.")
+        return rendered
+
+    @staticmethod
+    def _wave_type_matches(
+        froude: float,
+        relative_thickness: float,
+        relative_mass: float,
+        entry_angle_deg: float,
+    ) -> tuple[str, float, float, float, list[str]]:
+        product = (
+            relative_thickness ** (1.0 / 3.0)
+            * relative_mass
+            * math.cos(math.radians((6.0 / 7.0) * entry_angle_deg))
+        )
+        stokes_boundary = (4.0 / 5.0) * froude ** (-7.0 / 5.0)
+        bore_boundary = froude ** (-5.0 / 2.0)
+        matches: list[str] = []
+        if product < stokes_boundary:
+            matches.append("stokes_like")
+        if stokes_boundary <= product <= bore_boundary:
+            matches.append("cnoidal_or_solitary_like")
+        if product > bore_boundary:
+            matches.append("bore_like")
+        classification = matches[0] if len(matches) == 1 else "ambiguous"
+        return classification, product, stokes_boundary, bore_boundary, matches
+
+    def run_model(self, inputs, context):
+        impulse = self._positive_finite(
+            inputs["impulse_product_parameter"], "impulse_product_parameter"
+        )
+        near_amplitude = self._positive_finite(
+            inputs["near_field_amplitude_m"], "near_field_amplitude_m"
+        )
+        max_location = self._positive_finite(
+            inputs["maximum_wave_location_from_impact_m"],
+            "maximum_wave_location_from_impact_m",
+        )
+        froude = self._positive_finite(
+            inputs["slide_froude_number"], "slide_froude_number"
+        )
+        relative_thickness = self._positive_finite(
+            inputs["relative_slide_thickness"], "relative_slide_thickness"
+        )
+        relative_mass = self._positive_finite(
+            inputs["relative_slide_mass"], "relative_slide_mass"
+        )
+        depth = self._positive_finite(
+            inputs["impact_water_depth_m"], "impact_water_depth_m"
+        )
+        distance = self._positive_finite(
+            inputs["impact_to_dam_distance_m"], "impact_to_dam_distance_m"
+        )
+        surface_elevation = self._finite(
+            inputs["lake_surface_elevation_m"], "lake_surface_elevation_m"
+        )
+        propagation_angle = self._finite(
+            inputs["wave_propagation_angle_deg"], "wave_propagation_angle_deg"
+        )
+        entry_angle = self._finite(inputs["entry_angle_deg"], "entry_angle_deg")
+
+        relative_distance = distance / depth
+        relative_max_location = max_location / depth
+        angle_factor = math.cos(math.radians((2.0 / 3.0) * propagation_angle)) ** 2
+        relative_wave_height = (
+            (3.0 / 2.0)
+            * impulse ** (4.0 / 5.0)
+            * angle_factor
+            * relative_distance ** (-2.0 / 3.0)
+        )
+        wave_height = relative_wave_height * depth
+        amplitude = (4.0 / 5.0) * wave_height
+        period = (
+            15.0
+            * relative_wave_height ** (1.0 / 4.0)
+            * math.sqrt(depth / self.GRAVITY_M_S2)
+        )
+        local_celerity = math.sqrt(self.GRAVITY_M_S2 * (depth + amplitude))
+        mean_amplitude = 0.5 * (near_amplitude + amplitude)
+        mean_path_celerity = math.sqrt(
+            self.GRAVITY_M_S2 * (depth + mean_amplitude)
+        )
+        arrival_time = distance / mean_path_celerity
+        characteristic_wavelength = period * local_celerity
+        relative_amplitude = amplitude / depth
+
+        (
+            wave_type,
+            wave_type_product,
+            stokes_boundary,
+            bore_boundary,
+            wave_type_matches,
+        ) = self._wave_type_matches(
+            froude,
+            relative_thickness,
+            relative_mass,
+            entry_angle,
+        )
+
+        lower_distance, upper_distance = self.RADIAL_DISTANCE_DOMAIN
+        lower_angle, upper_angle = self.PROPAGATION_ANGLE_DOMAIN
+        domain_checks = {
+            "relative_radial_distance": {
+                "value": round(relative_distance, 9),
+                "minimum": lower_distance,
+                "maximum": upper_distance,
+                "in_domain": lower_distance <= relative_distance <= upper_distance,
+            },
+            "wave_propagation_angle_deg": {
+                "value": propagation_angle,
+                "minimum": lower_angle,
+                "maximum": upper_angle,
+                "in_domain": lower_angle <= propagation_angle <= upper_angle,
+            },
+            "beyond_near_field_maximum": {
+                "value": round(relative_distance, 9),
+                "minimum_exclusive": round(relative_max_location, 9),
+                "in_domain": relative_distance > relative_max_location,
+            },
+            "nonbreaking_solitary_closure": {
+                "value": round(relative_amplitude, 9),
+                "maximum": self.SOLITARY_BREAKING_LIMIT,
+                "in_domain": relative_amplitude <= self.SOLITARY_BREAKING_LIMIT,
+            },
+            "wave_type_classification_unambiguous": {
+                "value": len(wave_type_matches),
+                "expected": 1,
+                "in_domain": len(wave_type_matches) == 1,
+            },
+        }
+        all_in_domain = all(check["in_domain"] for check in domain_checks.values())
+
+        wave_number = math.sqrt(3.0 * amplitude / (4.0 * depth**3))
+        pulse_scale_s = 1.0 / (wave_number * local_celerity)
+        time_step = max(0.1, min(1.0, period / 40.0))
+        end_time = arrival_time + max(3.0 * period, 8.0 * pulse_scale_s)
+        sample_count = int(math.ceil(end_time / time_step))
+        time_values = {
+            round(index * time_step, 9) for index in range(sample_count + 1)
+        }
+        time_values.add(round(arrival_time, 9))
+        level_series: list[dict[str, float]] = []
+        velocity_series: list[dict[str, float]] = []
+        for time_s in sorted(time_values):
+            argument = wave_number * local_celerity * (time_s - arrival_time)
+            increment = 0.0 if abs(argument) > 12.0 else amplitude / math.cosh(argument) ** 2
+            if increment < 5e-7:
+                increment = 0.0
+            velocity = local_celerity * increment / (depth + increment)
+            level_series.append(
+                {
+                    "time_s": round(time_s, 6),
+                    "level_increment_m": round(increment, 6),
+                    "water_level_elevation_m": round(
+                        surface_elevation + increment, 6
+                    ),
+                }
+            )
+            velocity_series.append(
+                {
+                    "time_s": round(time_s, 6),
+                    "velocity_m_s": round(velocity, 6),
+                }
+            )
+
+        outputs = {
+            "dam_front_response": "wave_reached",
+            "propagation_method": "vaw_211_three_dimensional_radial_decay",
+            "impact_to_dam_distance_m": round(distance, 6),
+            "wave_propagation_angle_deg": round(propagation_angle, 6),
+            "relative_radial_distance": round(relative_distance, 9),
+            "dam_front_wave_height_m": round(wave_height, 6),
+            "dam_front_wave_amplitude_m": round(amplitude, 6),
+            "dam_front_max_level_increment_m": round(amplitude, 6),
+            "dam_front_wave_period_s": round(period, 6),
+            "dam_front_wave_celerity_m_s": round(local_celerity, 6),
+            "dam_front_mean_path_celerity_m_s": round(mean_path_celerity, 6),
+            "dam_front_arrival_time_s": round(arrival_time, 6),
+            "dam_front_characteristic_wavelength_m": round(
+                characteristic_wavelength, 6
+            ),
+            "initial_wave_type_classification": wave_type,
+            "wave_type_product": round(wave_type_product, 9),
+            "wave_type_stokes_boundary": round(stokes_boundary, 9),
+            "wave_type_bore_boundary": round(bore_boundary, 9),
+            "waveform_closure": "first_order_solitary_sech_squared",
+            "dam_front_water_level_ts": level_series,
+            "dam_front_velocity_ts": velocity_series,
+        }
+        uncertainty = {
+            "representation": "structural_and_input",
+            "quantified_prediction_interval": False,
+            "scalar_wave_source": "VAW_211_equations_3_13_to_3_15",
+            "time_series_closure": "VAW_204_first_order_solitary_wave_profile",
+            "dominant_structural_assumptions": [
+                "free_radial_three_dimensional_spreading",
+                "constant_representative_water_depth",
+                "straight_impact_to_dam_path",
+                "no_reflection_refraction_or_shoaling",
+                "solitary_wave_closure_for_dam_front_time_series",
+            ],
+        }
+        applicability = {
+            "status": "in_domain" if all_in_domain else "out_of_domain",
+            "intended_use": "screening_scenario_generation_and_p3_boundary",
+            "domain_checks": domain_checks,
+            "not_validated_for": [
+                "variable_bathymetry",
+                "shoreline_reflection_and_interference",
+                "dam_face_runup",
+                "wave_breaking_and_bore_front",
+                "site_calibrated_hazard_prediction",
+            ],
+        }
+        warnings = [
+            "P2 uses idealized free radial spreading and does not resolve lake bathymetry.",
+            "The VAW 211 2D-to-3D transformation is theoretically derived and lacks direct validation in the manual.",
+            "The sech-squared time series is a solitary-wave closure, not a simulated free-surface record.",
+            "Reflections, refraction, shoaling, run-up, and multi-wave interference are omitted.",
+            "The wave-type classification is based on 2D tests because a reliable 3D classification is unavailable.",
+        ]
+        if not all_in_domain:
+            failed = [
+                name for name, check in domain_checks.items() if not check["in_domain"]
+            ]
+            warnings.append("Out-of-domain P2 conditions: " + ", ".join(failed))
         return outputs, uncertainty, applicability, warnings
 
     def result_status(self, outputs, uncertainty, applicability):

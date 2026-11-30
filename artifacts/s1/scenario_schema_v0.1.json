@@ -142,6 +142,8 @@
             "crest_elevation_m": {"type": "number"},
             "freeboard_m": {"type": "number", "minimum": 0},
             "crest_width_m": {"type": "number", "exclusiveMinimum": 0},
+            "impact_to_dam_distance_m": {"type": "number", "exclusiveMinimum": 0},
+            "wave_propagation_angle_deg": {"type": "number", "minimum": -90, "maximum": 90},
             "downstream_slope_deg": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 90},
             "material_class": {
               "type": "string",

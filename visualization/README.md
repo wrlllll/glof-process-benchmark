@@ -16,3 +16,18 @@ python visualization/render_p1_effect.py
 - `visualization/outputs/p1_effect_summary_v0.1.json`：图中全部定量值及展示语义。
 
 图中的正弦曲线只使用 `a_M` 和 `T_M` 帮助阅读，不是 P1 求解出的自由液面时序，不能作为坝前过程线或 P2 边界条件。
+
+## P1—P2—P3 联动面板
+
+运行：
+
+```powershell
+python visualization/render_p1_p2_p3_effect.py
+```
+
+输出：
+
+- `visualization/outputs/p1_p2_p3_effect_overview_v0.1.png`：沿程波高衰减、坝前水位/速度与漫顶流量；
+- `visualization/outputs/p1_p2_p3_effect_summary_v0.1.json`：P1—P3 全部底层输出及绘图数据。
+
+该面板将 VAW 211 的标量传播结果与 solitary-wave 时序闭合分开说明；二者均不是湖盆 CFD 或实测水位记录。

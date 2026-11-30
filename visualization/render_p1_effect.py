@@ -348,7 +348,7 @@ def render(scenario: dict, result: ModuleResult, output_path: Path) -> None:
     fig.text(
         0.055,
         0.025,
-        "定量来源：Heller–Hager impulse product parameter；输入为合成假设。H_M、a_M、T_M、x_M 是近场经验输出，P2 仍需生成坝前 η(t)、u(t)。",
+        "定量来源：Heller–Hager impulse product parameter；输入为合成假设。H_M、a_M、T_M、x_M 仅是近场经验输出，坝前 η(t)、u(t) 由独立 P2 模块生成。",
         fontsize=8.8,
         color="#627D98",
     )

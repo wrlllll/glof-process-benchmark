@@ -1,0 +1,6591 @@
+{
+  "scenario_id": "PALCACOCHA_TOY_001",
+  "scenario_semantics": "synthetic_assumptions_not_site_calibration",
+  "pipeline_status": "succeeded",
+  "P1": {
+    "stage": "P1",
+    "module_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+    "module_version": "0.1",
+    "status": "succeeded",
+    "inputs_used": {
+      "effective_entry_volume_m3": 800000.0,
+      "entry_velocity_m_s": 35.0,
+      "entry_angle_deg": 35.0,
+      "entry_density_kg_m3": 900.0,
+      "entry_width_m": 100.0,
+      "entry_thickness_m": 15.0,
+      "impact_water_depth_m": 50.0,
+      "water_density_kg_m3": 1000.0
+    },
+    "outputs": {
+      "wave_generation": "wave_generated",
+      "wave_generation_method": "heller_hager_impulse_product",
+      "initial_wave_amplitude_m": 23.095404,
+      "initial_wave_height_m": 28.869255,
+      "initial_wave_period_s": 20.813941,
+      "initial_wave_type": "impulsive",
+      "wave_type_classification": "not_further_classified",
+      "maximum_wave_location_from_impact_m": 281.704637,
+      "slide_froude_number": 1.580332743,
+      "relative_slide_thickness": 0.3,
+      "relative_slide_mass": 2.88,
+      "relative_slide_density": 0.9,
+      "relative_slide_volume": 3.2,
+      "relative_slide_width": 2.0,
+      "impulse_product_parameter": 1.049355405
+    },
+    "uncertainty": {
+      "representation": "empirical_model_and_input",
+      "quantified_prediction_interval": false,
+      "reported_fit_r2": {
+        "maximum_wave_amplitude": 0.88,
+        "maximum_wave_height": 0.82,
+        "maximum_wave_location": 0.23,
+        "maximum_wave_period": 0.33
+      },
+      "structural_uncertainty": [
+        "two_dimensional_prismatic_wave_channel_basis",
+        "granular_slide_representation",
+        "natural_bathymetry_and_lateral_spreading_not_resolved"
+      ]
+    },
+    "applicability": {
+      "status": "in_domain",
+      "intended_use": "near_field_screening_and_scenario_generation",
+      "domain_checks": {
+        "slide_froude_number": {
+          "value": 1.580332743,
+          "minimum": 0.86,
+          "maximum": 6.83,
+          "in_domain": true
+        },
+        "relative_slide_thickness": {
+          "value": 0.3,
+          "minimum": 0.09,
+          "maximum": 1.64,
+          "in_domain": true
+        },
+        "relative_slide_mass": {
+          "value": 2.88,
+          "minimum": 0.11,
+          "maximum": 10.02,
+          "in_domain": true
+        },
+        "relative_slide_density": {
+          "value": 0.9,
+          "minimum": 0.59,
+          "maximum": 1.72,
+          "in_domain": true
+        },
+        "relative_slide_volume": {
+          "value": 3.2,
+          "minimum": 0.05,
+          "maximum": 5.94,
+          "in_domain": true
+        },
+        "relative_slide_width": {
+          "value": 2.0,
+          "minimum": 0.74,
+          "maximum": 3.33,
+          "in_domain": true
+        },
+        "impulse_product_parameter": {
+          "value": 1.049355405,
+          "minimum": 0.17,
+          "maximum": 8.13,
+          "in_domain": true
+        },
+        "entry_angle_deg": {
+          "value": 35.0,
+          "minimum_exclusive": 30.0,
+          "maximum_exclusive": 90.0,
+          "in_domain": true
+        }
+      },
+      "output_location_semantics": "maximum_wave_in_slide_impact_zone",
+      "not_validated_for": [
+        "direct_dam_front_wave_height",
+        "complex_three_dimensional_bathymetry",
+        "material_specific_snow_ice_rheology"
+      ]
+    },
+    "provenance": {
+      "module_class": "glof_pipeline.physics_modules.HellerHagerP1Module",
+      "code_version": "66f0231ee49c6e6c7ed26e58455c00eb99575a93",
+      "scenario_id": "PALCACOCHA_TOY_001",
+      "run_id": "20261130T153155Z_8df138b6",
+      "seed": 42,
+      "input_hash_sha256": "bc69fed635bb1a40578026fbf469ed1cbadc2bd67518faba6da9e145ab3e14b3",
+      "upstream_modules": {
+        "P0": {
+          "module_id": "P0_TOY_TRIGGER_V0_1",
+          "module_version": "0.1",
+          "status": "succeeded"
+        }
+      },
+      "label_semantics": "empirical_near_field_estimate_not_validated_hazard_truth",
+      "evidence": [
+        {
+          "source_id": "HELLER_HAGER_2010",
+          "source_type": "peer_reviewed_primary_study",
+          "uri": "https://doi.org/10.1061/(ASCE)WW.1943-5460.0000037",
+          "supports": "Impulse product parameter and near-field empirical relations"
+        },
+        {
+          "source_id": "VAW_211",
+          "source_type": "official_technical_monograph",
+          "uri": "https://ethz.ch/content/dam/ethz/special-interest/baug/vaw/vaw-dam/documents/das-institut/mitteilungen/2000-2009/211.pdf",
+          "supports": "Equations, variable definitions, and calibration ranges"
+        },
+        {
+          "source_id": "ZITTI_2016",
+          "source_type": "peer_reviewed_primary_counterevidence",
+          "uri": "https://doi.org/10.1002/2016JF003891",
+          "supports": "Material and apparatus sensitivity for snow-avalanche impacts"
+        }
+      ]
+    },
+    "warnings": [
+      "P1 output is a near-field maximum and must not be used as dam-front wave height.",
+      "The empirical relations originate from idealized wave-channel experiments.",
+      "Snow-avalanche experiments report systematic differences from the calibration data set.",
+      "Wave-period and maximum-location relations have substantially lower reported fit than wave height."
+    ],
+    "started_at": "2026-11-30T15:31:55.093Z",
+    "completed_at": "2026-11-30T15:31:55.093Z",
+    "runtime_ms": 0.047
+  },
+  "P2": {
+    "stage": "P2",
+    "module_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+    "module_version": "0.1",
+    "status": "succeeded",
+    "inputs_used": {
+      "impulse_product_parameter": 1.049355405,
+      "near_field_amplitude_m": 23.095404,
+      "maximum_wave_location_from_impact_m": 281.704637,
+      "slide_froude_number": 1.580332743,
+      "relative_slide_thickness": 0.3,
+      "relative_slide_mass": 2.88,
+      "entry_angle_deg": 35.0,
+      "impact_water_depth_m": 50.0,
+      "lake_surface_elevation_m": 4562.0,
+      "impact_to_dam_distance_m": 1000.0,
+      "wave_propagation_angle_deg": 0.0
+    },
+    "outputs": {
+      "dam_front_response": "wave_reached",
+      "propagation_method": "vaw_211_three_dimensional_radial_decay",
+      "impact_to_dam_distance_m": 1000.0,
+      "wave_propagation_angle_deg": 0.0,
+      "relative_radial_distance": 20.0,
+      "dam_front_wave_height_m": 10.579034,
+      "dam_front_wave_amplitude_m": 8.463227,
+      "dam_front_max_level_increment_m": 8.463227,
+      "dam_front_wave_period_s": 22.967343,
+      "dam_front_wave_celerity_m_s": 23.948367,
+      "dam_front_mean_path_celerity_m_s": 25.402659,
+      "dam_front_arrival_time_s": 39.365958,
+      "dam_front_characteristic_wavelength_m": 550.030354,
+      "initial_wave_type_classification": "bore_like",
+      "wave_type_product": 1.66966831,
+      "wave_type_stokes_boundary": 0.421543147,
+      "wave_type_bore_boundary": 0.318514094,
+      "waveform_closure": "first_order_solitary_sech_squared",
+      "dam_front_water_level_ts": [
+        {
+          "time_s": 0.0,
+          "level_increment_m": 4.9e-05,
+          "water_level_elevation_m": 4562.000049
+        },
+        {
+          "time_s": 0.574184,
+          "level_increment_m": 6e-05,
+          "water_level_elevation_m": 4562.00006
+        },
+        {
+          "time_s": 1.148367,
+          "level_increment_m": 7.3e-05,
+          "water_level_elevation_m": 4562.000073
+        },
+        {
+          "time_s": 1.722551,
+          "level_increment_m": 8.9e-05,
+          "water_level_elevation_m": 4562.000089
+        },
+        {
+          "time_s": 2.296734,
+          "level_increment_m": 0.000108,
+          "water_level_elevation_m": 4562.000108
+        },
+        {
+          "time_s": 2.870918,
+          "level_increment_m": 0.000132,
+          "water_level_elevation_m": 4562.000132
+        },
+        {
+          "time_s": 3.445101,
+          "level_increment_m": 0.00016,
+          "water_level_elevation_m": 4562.00016
+        },
+        {
+          "time_s": 4.019285,
+          "level_increment_m": 0.000195,
+          "water_level_elevation_m": 4562.000195
+        },
+        {
+          "time_s": 4.593469,
+          "level_increment_m": 0.000237,
+          "water_level_elevation_m": 4562.000237
+        },
+        {
+          "time_s": 5.167652,
+          "level_increment_m": 0.000289,
+          "water_level_elevation_m": 4562.000289
+        },
+        {
+          "time_s": 5.741836,
+          "level_increment_m": 0.000351,
+          "water_level_elevation_m": 4562.000351
+        },
+        {
+          "time_s": 6.316019,
+          "level_increment_m": 0.000427,
+          "water_level_elevation_m": 4562.000427
+        },
+        {
+          "time_s": 6.890203,
+          "level_increment_m": 0.00052,
+          "water_level_elevation_m": 4562.00052
+        },
+        {
+          "time_s": 7.464387,
+          "level_increment_m": 0.000632,
+          "water_level_elevation_m": 4562.000632
+        },
+        {
+          "time_s": 8.03857,
+          "level_increment_m": 0.000769,
+          "water_level_elevation_m": 4562.000769
+        },
+        {
+          "time_s": 8.612754,
+          "level_increment_m": 0.000936,
+          "water_level_elevation_m": 4562.000936
+        },
+        {
+          "time_s": 9.186937,
+          "level_increment_m": 0.001138,
+          "water_level_elevation_m": 4562.001138
+        },
+        {
+          "time_s": 9.761121,
+          "level_increment_m": 0.001384,
+          "water_level_elevation_m": 4562.001384
+        },
+        {
+          "time_s": 10.335304,
+          "level_increment_m": 0.001684,
+          "water_level_elevation_m": 4562.001684
+        },
+        {
+          "time_s": 10.909488,
+          "level_increment_m": 0.002049,
+          "water_level_elevation_m": 4562.002049
+        },
+        {
+          "time_s": 11.483672,
+          "level_increment_m": 0.002492,
+          "water_level_elevation_m": 4562.002492
+        },
+        {
+          "time_s": 12.057855,
+          "level_increment_m": 0.003032,
+          "water_level_elevation_m": 4562.003032
+        },
+        {
+          "time_s": 12.632039,
+          "level_increment_m": 0.003688,
+          "water_level_elevation_m": 4562.003688
+        },
+        {
+          "time_s": 13.206222,
+          "level_increment_m": 0.004486,
+          "water_level_elevation_m": 4562.004486
+        },
+        {
+          "time_s": 13.780406,
+          "level_increment_m": 0.005457,
+          "water_level_elevation_m": 4562.005457
+        },
+        {
+          "time_s": 14.35459,
+          "level_increment_m": 0.006638,
+          "water_level_elevation_m": 4562.006638
+        },
+        {
+          "time_s": 14.928773,
+          "level_increment_m": 0.008074,
+          "water_level_elevation_m": 4562.008074
+        },
+        {
+          "time_s": 15.502957,
+          "level_increment_m": 0.009821,
+          "water_level_elevation_m": 4562.009821
+        },
+        {
+          "time_s": 16.07714,
+          "level_increment_m": 0.011946,
+          "water_level_elevation_m": 4562.011946
+        },
+        {
+          "time_s": 16.651324,
+          "level_increment_m": 0.014529,
+          "water_level_elevation_m": 4562.014529
+        },
+        {
+          "time_s": 17.225507,
+          "level_increment_m": 0.017672,
+          "water_level_elevation_m": 4562.017672
+        },
+        {
+          "time_s": 17.799691,
+          "level_increment_m": 0.021493,
+          "water_level_elevation_m": 4562.021493
+        },
+        {
+          "time_s": 18.373875,
+          "level_increment_m": 0.026139,
+          "water_level_elevation_m": 4562.026139
+        },
+        {
+          "time_s": 18.948058,
+          "level_increment_m": 0.031787,
+          "water_level_elevation_m": 4562.031787
+        },
+        {
+          "time_s": 19.522242,
+          "level_increment_m": 0.038653,
+          "water_level_elevation_m": 4562.038653
+        },
+        {
+          "time_s": 20.096425,
+          "level_increment_m": 0.046998,
+          "water_level_elevation_m": 4562.046998
+        },
+        {
+          "time_s": 20.670609,
+          "level_increment_m": 0.057139,
+          "water_level_elevation_m": 4562.057139
+        },
+        {
+          "time_s": 21.244792,
+          "level_increment_m": 0.069458,
+          "water_level_elevation_m": 4562.069458
+        },
+        {
+          "time_s": 21.818976,
+          "level_increment_m": 0.08442,
+          "water_level_elevation_m": 4562.08442
+        },
+        {
+          "time_s": 22.39316,
+          "level_increment_m": 0.102586,
+          "water_level_elevation_m": 4562.102586
+        },
+        {
+          "time_s": 22.967343,
+          "level_increment_m": 0.124631,
+          "water_level_elevation_m": 4562.124631
+        },
+        {
+          "time_s": 23.541527,
+          "level_increment_m": 0.151371,
+          "water_level_elevation_m": 4562.151371
+        },
+        {
+          "time_s": 24.11571,
+          "level_increment_m": 0.183785,
+          "water_level_elevation_m": 4562.183785
+        },
+        {
+          "time_s": 24.689894,
+          "level_increment_m": 0.223046,
+          "water_level_elevation_m": 4562.223046
+        },
+        {
+          "time_s": 25.264078,
+          "level_increment_m": 0.270557,
+          "water_level_elevation_m": 4562.270557
+        },
+        {
+          "time_s": 25.838261,
+          "level_increment_m": 0.327986,
+          "water_level_elevation_m": 4562.327986
+        },
+        {
+          "time_s": 26.412445,
+          "level_increment_m": 0.397309,
+          "water_level_elevation_m": 4562.397309
+        },
+        {
+          "time_s": 26.986628,
+          "level_increment_m": 0.480849,
+          "water_level_elevation_m": 4562.480849
+        },
+        {
+          "time_s": 27.560812,
+          "level_increment_m": 0.581318,
+          "water_level_elevation_m": 4562.581318
+        },
+        {
+          "time_s": 28.134995,
+          "level_increment_m": 0.70185,
+          "water_level_elevation_m": 4562.70185
+        },
+        {
+          "time_s": 28.709179,
+          "level_increment_m": 0.846021,
+          "water_level_elevation_m": 4562.846021
+        },
+        {
+          "time_s": 29.283363,
+          "level_increment_m": 1.017845,
+          "water_level_elevation_m": 4563.017845
+        },
+        {
+          "time_s": 29.857546,
+          "level_increment_m": 1.221735,
+          "water_level_elevation_m": 4563.221735
+        },
+        {
+          "time_s": 30.43173,
+          "level_increment_m": 1.462398,
+          "water_level_elevation_m": 4563.462398
+        },
+        {
+          "time_s": 31.005913,
+          "level_increment_m": 1.744654,
+          "water_level_elevation_m": 4563.744654
+        },
+        {
+          "time_s": 31.580097,
+          "level_increment_m": 2.073148,
+          "water_level_elevation_m": 4564.073148
+        },
+        {
+          "time_s": 32.154281,
+          "level_increment_m": 2.451908,
+          "water_level_elevation_m": 4564.451908
+        },
+        {
+          "time_s": 32.728464,
+          "level_increment_m": 2.883749,
+          "water_level_elevation_m": 4564.883749
+        },
+        {
+          "time_s": 33.302648,
+          "level_increment_m": 3.369494,
+          "water_level_elevation_m": 4565.369494
+        },
+        {
+          "time_s": 33.876831,
+          "level_increment_m": 3.907035,
+          "water_level_elevation_m": 4565.907035
+        },
+        {
+          "time_s": 34.451015,
+          "level_increment_m": 4.490307,
+          "water_level_elevation_m": 4566.490307
+        },
+        {
+          "time_s": 35.025198,
+          "level_increment_m": 5.108308,
+          "water_level_elevation_m": 4567.108308
+        },
+        {
+          "time_s": 35.599382,
+          "level_increment_m": 5.744376,
+          "water_level_elevation_m": 4567.744376
+        },
+        {
+          "time_s": 36.173566,
+          "level_increment_m": 6.376001,
+          "water_level_elevation_m": 4568.376001
+        },
+        {
+          "time_s": 36.747749,
+          "level_increment_m": 6.97547,
+          "water_level_elevation_m": 4568.97547
+        },
+        {
+          "time_s": 37.321933,
+          "level_increment_m": 7.51156,
+          "water_level_elevation_m": 4569.51156
+        },
+        {
+          "time_s": 37.896116,
+          "level_increment_m": 7.952297,
+          "water_level_elevation_m": 4569.952297
+        },
+        {
+          "time_s": 38.4703,
+          "level_increment_m": 8.268543,
+          "water_level_elevation_m": 4570.268543
+        },
+        {
+          "time_s": 39.044483,
+          "level_increment_m": 8.437806,
+          "water_level_elevation_m": 4570.437806
+        },
+        {
+          "time_s": 39.365958,
+          "level_increment_m": 8.463227,
+          "water_level_elevation_m": 4570.463227
+        },
+        {
+          "time_s": 39.618667,
+          "level_increment_m": 8.447506,
+          "water_level_elevation_m": 4570.447506
+        },
+        {
+          "time_s": 40.192851,
+          "level_increment_m": 8.296911,
+          "water_level_elevation_m": 4570.296911
+        },
+        {
+          "time_s": 40.767034,
+          "level_increment_m": 7.997251,
+          "water_level_elevation_m": 4569.997251
+        },
+        {
+          "time_s": 41.341218,
+          "level_increment_m": 7.569983,
+          "water_level_elevation_m": 4569.569983
+        },
+        {
+          "time_s": 41.915401,
+          "level_increment_m": 7.043649,
+          "water_level_elevation_m": 4569.043649
+        },
+        {
+          "time_s": 42.489585,
+          "level_increment_m": 6.45008,
+          "water_level_elevation_m": 4568.45008
+        },
+        {
+          "time_s": 43.063769,
+          "level_increment_m": 5.820756,
+          "water_level_elevation_m": 4567.820756
+        },
+        {
+          "time_s": 43.637952,
+          "level_increment_m": 5.183921,
+          "water_level_elevation_m": 4567.183921
+        },
+        {
+          "time_s": 44.212136,
+          "level_increment_m": 4.562762,
+          "water_level_elevation_m": 4566.562762
+        },
+        {
+          "time_s": 44.786319,
+          "level_increment_m": 3.974645,
+          "water_level_elevation_m": 4565.974645
+        },
+        {
+          "time_s": 45.360503,
+          "level_increment_m": 3.431219,
+          "water_level_elevation_m": 4565.431219
+        },
+        {
+          "time_s": 45.934686,
+          "level_increment_m": 2.939092,
+          "water_level_elevation_m": 4564.939092
+        },
+        {
+          "time_s": 46.50887,
+          "level_increment_m": 2.50079,
+          "water_level_elevation_m": 4564.50079
+        },
+        {
+          "time_s": 47.083054,
+          "level_increment_m": 2.11579,
+          "water_level_elevation_m": 4564.11579
+        },
+        {
+          "time_s": 47.657237,
+          "level_increment_m": 1.781471,
+          "water_level_elevation_m": 4563.781471
+        },
+        {
+          "time_s": 48.231421,
+          "level_increment_m": 1.493914,
+          "water_level_elevation_m": 4563.493914
+        },
+        {
+          "time_s": 48.805604,
+          "level_increment_m": 1.248524,
+          "water_level_elevation_m": 4563.248524
+        },
+        {
+          "time_s": 49.379788,
+          "level_increment_m": 1.040483,
+          "water_level_elevation_m": 4563.040483
+        },
+        {
+          "time_s": 49.953972,
+          "level_increment_m": 0.865057,
+          "water_level_elevation_m": 4562.865057
+        },
+        {
+          "time_s": 50.528155,
+          "level_increment_m": 0.717795,
+          "water_level_elevation_m": 4562.717795
+        },
+        {
+          "time_s": 51.102339,
+          "level_increment_m": 0.594629,
+          "water_level_elevation_m": 4562.594629
+        },
+        {
+          "time_s": 51.676522,
+          "level_increment_m": 0.491931,
+          "water_level_elevation_m": 4562.491931
+        },
+        {
+          "time_s": 52.250706,
+          "level_increment_m": 0.406515,
+          "water_level_elevation_m": 4562.406515
+        },
+        {
+          "time_s": 52.824889,
+          "level_increment_m": 0.335619,
+          "water_level_elevation_m": 4562.335619
+        },
+        {
+          "time_s": 53.399073,
+          "level_increment_m": 0.276876,
+          "water_level_elevation_m": 4562.276876
+        },
+        {
+          "time_s": 53.973257,
+          "level_increment_m": 0.228271,
+          "water_level_elevation_m": 4562.228271
+        },
+        {
+          "time_s": 54.54744,
+          "level_increment_m": 0.1881,
+          "water_level_elevation_m": 4562.1881
+        },
+        {
+          "time_s": 55.121624,
+          "level_increment_m": 0.154933,
+          "water_level_elevation_m": 4562.154933
+        },
+        {
+          "time_s": 55.695807,
+          "level_increment_m": 0.127568,
+          "water_level_elevation_m": 4562.127568
+        },
+        {
+          "time_s": 56.269991,
+          "level_increment_m": 0.105007,
+          "water_level_elevation_m": 4562.105007
+        },
+        {
+          "time_s": 56.844174,
+          "level_increment_m": 0.086415,
+          "water_level_elevation_m": 4562.086415
+        },
+        {
+          "time_s": 57.418358,
+          "level_increment_m": 0.071101,
+          "water_level_elevation_m": 4562.071101
+        },
+        {
+          "time_s": 57.992542,
+          "level_increment_m": 0.058491,
+          "water_level_elevation_m": 4562.058491
+        },
+        {
+          "time_s": 58.566725,
+          "level_increment_m": 0.048111,
+          "water_level_elevation_m": 4562.048111
+        },
+        {
+          "time_s": 59.140909,
+          "level_increment_m": 0.039569,
+          "water_level_elevation_m": 4562.039569
+        },
+        {
+          "time_s": 59.715092,
+          "level_increment_m": 0.03254,
+          "water_level_elevation_m": 4562.03254
+        },
+        {
+          "time_s": 60.289276,
+          "level_increment_m": 0.026758,
+          "water_level_elevation_m": 4562.026758
+        },
+        {
+          "time_s": 60.86346,
+          "level_increment_m": 0.022003,
+          "water_level_elevation_m": 4562.022003
+        },
+        {
+          "time_s": 61.437643,
+          "level_increment_m": 0.018091,
+          "water_level_elevation_m": 4562.018091
+        },
+        {
+          "time_s": 62.011827,
+          "level_increment_m": 0.014874,
+          "water_level_elevation_m": 4562.014874
+        },
+        {
+          "time_s": 62.58601,
+          "level_increment_m": 0.012229,
+          "water_level_elevation_m": 4562.012229
+        },
+        {
+          "time_s": 63.160194,
+          "level_increment_m": 0.010054,
+          "water_level_elevation_m": 4562.010054
+        },
+        {
+          "time_s": 63.734377,
+          "level_increment_m": 0.008266,
+          "water_level_elevation_m": 4562.008266
+        },
+        {
+          "time_s": 64.308561,
+          "level_increment_m": 0.006795,
+          "water_level_elevation_m": 4562.006795
+        },
+        {
+          "time_s": 64.882745,
+          "level_increment_m": 0.005586,
+          "water_level_elevation_m": 4562.005586
+        },
+        {
+          "time_s": 65.456928,
+          "level_increment_m": 0.004592,
+          "water_level_elevation_m": 4562.004592
+        },
+        {
+          "time_s": 66.031112,
+          "level_increment_m": 0.003775,
+          "water_level_elevation_m": 4562.003775
+        },
+        {
+          "time_s": 66.605295,
+          "level_increment_m": 0.003103,
+          "water_level_elevation_m": 4562.003103
+        },
+        {
+          "time_s": 67.179479,
+          "level_increment_m": 0.002551,
+          "water_level_elevation_m": 4562.002551
+        },
+        {
+          "time_s": 67.753662,
+          "level_increment_m": 0.002097,
+          "water_level_elevation_m": 4562.002097
+        },
+        {
+          "time_s": 68.327846,
+          "level_increment_m": 0.001724,
+          "water_level_elevation_m": 4562.001724
+        },
+        {
+          "time_s": 68.90203,
+          "level_increment_m": 0.001417,
+          "water_level_elevation_m": 4562.001417
+        },
+        {
+          "time_s": 69.476213,
+          "level_increment_m": 0.001165,
+          "water_level_elevation_m": 4562.001165
+        },
+        {
+          "time_s": 70.050397,
+          "level_increment_m": 0.000958,
+          "water_level_elevation_m": 4562.000958
+        },
+        {
+          "time_s": 70.62458,
+          "level_increment_m": 0.000787,
+          "water_level_elevation_m": 4562.000787
+        },
+        {
+          "time_s": 71.198764,
+          "level_increment_m": 0.000647,
+          "water_level_elevation_m": 4562.000647
+        },
+        {
+          "time_s": 71.772948,
+          "level_increment_m": 0.000532,
+          "water_level_elevation_m": 4562.000532
+        },
+        {
+          "time_s": 72.347131,
+          "level_increment_m": 0.000437,
+          "water_level_elevation_m": 4562.000437
+        },
+        {
+          "time_s": 72.921315,
+          "level_increment_m": 0.00036,
+          "water_level_elevation_m": 4562.00036
+        },
+        {
+          "time_s": 73.495498,
+          "level_increment_m": 0.000296,
+          "water_level_elevation_m": 4562.000296
+        },
+        {
+          "time_s": 74.069682,
+          "level_increment_m": 0.000243,
+          "water_level_elevation_m": 4562.000243
+        },
+        {
+          "time_s": 74.643865,
+          "level_increment_m": 0.0002,
+          "water_level_elevation_m": 4562.0002
+        },
+        {
+          "time_s": 75.218049,
+          "level_increment_m": 0.000164,
+          "water_level_elevation_m": 4562.000164
+        },
+        {
+          "time_s": 75.792233,
+          "level_increment_m": 0.000135,
+          "water_level_elevation_m": 4562.000135
+        },
+        {
+          "time_s": 76.366416,
+          "level_increment_m": 0.000111,
+          "water_level_elevation_m": 4562.000111
+        },
+        {
+          "time_s": 76.9406,
+          "level_increment_m": 9.1e-05,
+          "water_level_elevation_m": 4562.000091
+        },
+        {
+          "time_s": 77.514783,
+          "level_increment_m": 7.5e-05,
+          "water_level_elevation_m": 4562.000075
+        },
+        {
+          "time_s": 78.088967,
+          "level_increment_m": 6.2e-05,
+          "water_level_elevation_m": 4562.000062
+        },
+        {
+          "time_s": 78.663151,
+          "level_increment_m": 5.1e-05,
+          "water_level_elevation_m": 4562.000051
+        },
+        {
+          "time_s": 79.237334,
+          "level_increment_m": 4.2e-05,
+          "water_level_elevation_m": 4562.000042
+        },
+        {
+          "time_s": 79.811518,
+          "level_increment_m": 3.4e-05,
+          "water_level_elevation_m": 4562.000034
+        },
+        {
+          "time_s": 80.385701,
+          "level_increment_m": 2.8e-05,
+          "water_level_elevation_m": 4562.000028
+        },
+        {
+          "time_s": 80.959885,
+          "level_increment_m": 2.3e-05,
+          "water_level_elevation_m": 4562.000023
+        },
+        {
+          "time_s": 81.534068,
+          "level_increment_m": 1.9e-05,
+          "water_level_elevation_m": 4562.000019
+        },
+        {
+          "time_s": 82.108252,
+          "level_increment_m": 1.6e-05,
+          "water_level_elevation_m": 4562.000016
+        },
+        {
+          "time_s": 82.682436,
+          "level_increment_m": 1.3e-05,
+          "water_level_elevation_m": 4562.000013
+        },
+        {
+          "time_s": 83.256619,
+          "level_increment_m": 1.1e-05,
+          "water_level_elevation_m": 4562.000011
+        },
+        {
+          "time_s": 83.830803,
+          "level_increment_m": 9e-06,
+          "water_level_elevation_m": 4562.000009
+        },
+        {
+          "time_s": 84.404986,
+          "level_increment_m": 7e-06,
+          "water_level_elevation_m": 4562.000007
+        },
+        {
+          "time_s": 84.97917,
+          "level_increment_m": 6e-06,
+          "water_level_elevation_m": 4562.000006
+        },
+        {
+          "time_s": 85.553353,
+          "level_increment_m": 5e-06,
+          "water_level_elevation_m": 4562.000005
+        },
+        {
+          "time_s": 86.127537,
+          "level_increment_m": 4e-06,
+          "water_level_elevation_m": 4562.000004
+        },
+        {
+          "time_s": 86.701721,
+          "level_increment_m": 3e-06,
+          "water_level_elevation_m": 4562.000003
+        },
+        {
+          "time_s": 87.275904,
+          "level_increment_m": 3e-06,
+          "water_level_elevation_m": 4562.000003
+        },
+        {
+          "time_s": 87.850088,
+          "level_increment_m": 2e-06,
+          "water_level_elevation_m": 4562.000002
+        },
+        {
+          "time_s": 88.424271,
+          "level_increment_m": 2e-06,
+          "water_level_elevation_m": 4562.000002
+        },
+        {
+          "time_s": 88.998455,
+          "level_increment_m": 1e-06,
+          "water_level_elevation_m": 4562.000001
+        },
+        {
+          "time_s": 89.572639,
+          "level_increment_m": 1e-06,
+          "water_level_elevation_m": 4562.000001
+        },
+        {
+          "time_s": 90.146822,
+          "level_increment_m": 1e-06,
+          "water_level_elevation_m": 4562.000001
+        },
+        {
+          "time_s": 90.721006,
+          "level_increment_m": 1e-06,
+          "water_level_elevation_m": 4562.000001
+        },
+        {
+          "time_s": 91.295189,
+          "level_increment_m": 1e-06,
+          "water_level_elevation_m": 4562.000001
+        },
+        {
+          "time_s": 91.869373,
+          "level_increment_m": 1e-06,
+          "water_level_elevation_m": 4562.000001
+        },
+        {
+          "time_s": 92.443556,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 93.01774,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 93.591924,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 94.166107,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 94.740291,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 95.314474,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 95.888658,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 96.462842,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 97.037025,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 97.611209,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 98.185392,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 98.759576,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 99.333759,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 99.907943,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 100.482127,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 101.05631,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 101.630494,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 102.204677,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 102.778861,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 103.353044,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 103.927228,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 104.501412,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 105.075595,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 105.649779,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 106.223962,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 106.798146,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 107.37233,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 107.946513,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 108.520697,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        }
+      ],
+      "dam_front_velocity_ts": [
+        {
+          "time_s": 0.0,
+          "velocity_m_s": 2.4e-05
+        },
+        {
+          "time_s": 0.574184,
+          "velocity_m_s": 2.9e-05
+        },
+        {
+          "time_s": 1.148367,
+          "velocity_m_s": 3.5e-05
+        },
+        {
+          "time_s": 1.722551,
+          "velocity_m_s": 4.3e-05
+        },
+        {
+          "time_s": 2.296734,
+          "velocity_m_s": 5.2e-05
+        },
+        {
+          "time_s": 2.870918,
+          "velocity_m_s": 6.3e-05
+        },
+        {
+          "time_s": 3.445101,
+          "velocity_m_s": 7.7e-05
+        },
+        {
+          "time_s": 4.019285,
+          "velocity_m_s": 9.3e-05
+        },
+        {
+          "time_s": 4.593469,
+          "velocity_m_s": 0.000114
+        },
+        {
+          "time_s": 5.167652,
+          "velocity_m_s": 0.000138
+        },
+        {
+          "time_s": 5.741836,
+          "velocity_m_s": 0.000168
+        },
+        {
+          "time_s": 6.316019,
+          "velocity_m_s": 0.000205
+        },
+        {
+          "time_s": 6.890203,
+          "velocity_m_s": 0.000249
+        },
+        {
+          "time_s": 7.464387,
+          "velocity_m_s": 0.000303
+        },
+        {
+          "time_s": 8.03857,
+          "velocity_m_s": 0.000368
+        },
+        {
+          "time_s": 8.612754,
+          "velocity_m_s": 0.000448
+        },
+        {
+          "time_s": 9.186937,
+          "velocity_m_s": 0.000545
+        },
+        {
+          "time_s": 9.761121,
+          "velocity_m_s": 0.000663
+        },
+        {
+          "time_s": 10.335304,
+          "velocity_m_s": 0.000807
+        },
+        {
+          "time_s": 10.909488,
+          "velocity_m_s": 0.000981
+        },
+        {
+          "time_s": 11.483672,
+          "velocity_m_s": 0.001194
+        },
+        {
+          "time_s": 12.057855,
+          "velocity_m_s": 0.001452
+        },
+        {
+          "time_s": 12.632039,
+          "velocity_m_s": 0.001766
+        },
+        {
+          "time_s": 13.206222,
+          "velocity_m_s": 0.002148
+        },
+        {
+          "time_s": 13.780406,
+          "velocity_m_s": 0.002613
+        },
+        {
+          "time_s": 14.35459,
+          "velocity_m_s": 0.003179
+        },
+        {
+          "time_s": 14.928773,
+          "velocity_m_s": 0.003867
+        },
+        {
+          "time_s": 15.502957,
+          "velocity_m_s": 0.004703
+        },
+        {
+          "time_s": 16.07714,
+          "velocity_m_s": 0.00572
+        },
+        {
+          "time_s": 16.651324,
+          "velocity_m_s": 0.006957
+        },
+        {
+          "time_s": 17.225507,
+          "velocity_m_s": 0.008461
+        },
+        {
+          "time_s": 17.799691,
+          "velocity_m_s": 0.01029
+        },
+        {
+          "time_s": 18.373875,
+          "velocity_m_s": 0.012513
+        },
+        {
+          "time_s": 18.948058,
+          "velocity_m_s": 0.015215
+        },
+        {
+          "time_s": 19.522242,
+          "velocity_m_s": 0.018499
+        },
+        {
+          "time_s": 20.096425,
+          "velocity_m_s": 0.022489
+        },
+        {
+          "time_s": 20.670609,
+          "velocity_m_s": 0.027336
+        },
+        {
+          "time_s": 21.244792,
+          "velocity_m_s": 0.033222
+        },
+        {
+          "time_s": 21.818976,
+          "velocity_m_s": 0.040366
+        },
+        {
+          "time_s": 22.39316,
+          "velocity_m_s": 0.049035
+        },
+        {
+          "time_s": 22.967343,
+          "velocity_m_s": 0.059546
+        },
+        {
+          "time_s": 23.541527,
+          "velocity_m_s": 0.072283
+        },
+        {
+          "time_s": 24.11571,
+          "velocity_m_s": 0.087704
+        },
+        {
+          "time_s": 24.689894,
+          "velocity_m_s": 0.106357
+        },
+        {
+          "time_s": 25.264078,
+          "velocity_m_s": 0.12889
+        },
+        {
+          "time_s": 25.838261,
+          "velocity_m_s": 0.156071
+        },
+        {
+          "time_s": 26.412445,
+          "velocity_m_s": 0.188798
+        },
+        {
+          "time_s": 26.986628,
+          "velocity_m_s": 0.228117
+        },
+        {
+          "time_s": 27.560812,
+          "velocity_m_s": 0.275232
+        },
+        {
+          "time_s": 28.134995,
+          "velocity_m_s": 0.33151
+        },
+        {
+          "time_s": 28.709179,
+          "velocity_m_s": 0.398474
+        },
+        {
+          "time_s": 29.283363,
+          "velocity_m_s": 0.477788
+        },
+        {
+          "time_s": 29.857546,
+          "velocity_m_s": 0.571214
+        },
+        {
+          "time_s": 30.43173,
+          "velocity_m_s": 0.680536
+        },
+        {
+          "time_s": 31.005913,
+          "velocity_m_s": 0.807458
+        },
+        {
+          "time_s": 31.580097,
+          "velocity_m_s": 0.953438
+        },
+        {
+          "time_s": 32.154281,
+          "velocity_m_s": 1.119486
+        },
+        {
+          "time_s": 32.728464,
+          "velocity_m_s": 1.305904
+        },
+        {
+          "time_s": 33.302648,
+          "velocity_m_s": 1.511985
+        },
+        {
+          "time_s": 33.876831,
+          "velocity_m_s": 1.735712
+        },
+        {
+          "time_s": 34.451015,
+          "velocity_m_s": 1.97348
+        },
+        {
+          "time_s": 35.025198,
+          "velocity_m_s": 2.219913
+        },
+        {
+          "time_s": 35.599382,
+          "velocity_m_s": 2.467844
+        },
+        {
+          "time_s": 36.173566,
+          "velocity_m_s": 2.708507
+        },
+        {
+          "time_s": 36.747749,
+          "velocity_m_s": 2.931983
+        },
+        {
+          "time_s": 37.321933,
+          "velocity_m_s": 3.127886
+        },
+        {
+          "time_s": 37.896116,
+          "velocity_m_s": 3.286229
+        },
+        {
+          "time_s": 38.4703,
+          "velocity_m_s": 3.39837
+        },
+        {
+          "time_s": 39.044483,
+          "velocity_m_s": 3.457893
+        },
+        {
+          "time_s": 39.365958,
+          "velocity_m_s": 3.466803
+        },
+        {
+          "time_s": 39.618667,
+          "velocity_m_s": 3.461294
+        },
+        {
+          "time_s": 40.192851,
+          "velocity_m_s": 3.40837
+        },
+        {
+          "time_s": 40.767034,
+          "velocity_m_s": 3.302244
+        },
+        {
+          "time_s": 41.341218,
+          "velocity_m_s": 3.149015
+        },
+        {
+          "time_s": 41.915401,
+          "velocity_m_s": 2.957102
+        },
+        {
+          "time_s": 42.489585,
+          "velocity_m_s": 2.73638
+        },
+        {
+          "time_s": 43.063769,
+          "velocity_m_s": 2.497236
+        },
+        {
+          "time_s": 43.637952,
+          "velocity_m_s": 2.249685
+        },
+        {
+          "time_s": 44.212136,
+          "velocity_m_s": 2.002661
+        },
+        {
+          "time_s": 44.786319,
+          "velocity_m_s": 1.763536
+        },
+        {
+          "time_s": 45.360503,
+          "velocity_m_s": 1.537904
+        },
+        {
+          "time_s": 45.934686,
+          "velocity_m_s": 1.329574
+        },
+        {
+          "time_s": 46.50887,
+          "velocity_m_s": 1.140741
+        },
+        {
+          "time_s": 47.083054,
+          "velocity_m_s": 0.972253
+        },
+        {
+          "time_s": 47.657237,
+          "velocity_m_s": 0.823911
+        },
+        {
+          "time_s": 48.231421,
+          "velocity_m_s": 0.694777
+        },
+        {
+          "time_s": 48.805604,
+          "velocity_m_s": 0.583434
+        },
+        {
+          "time_s": 49.379788,
+          "velocity_m_s": 0.488198
+        },
+        {
+          "time_s": 49.953972,
+          "velocity_m_s": 0.407288
+        },
+        {
+          "time_s": 50.528155,
+          "velocity_m_s": 0.338934
+        },
+        {
+          "time_s": 51.102339,
+          "velocity_m_s": 0.281461
+        },
+        {
+          "time_s": 51.676522,
+          "velocity_m_s": 0.233323
+        },
+        {
+          "time_s": 52.250706,
+          "velocity_m_s": 0.193137
+        },
+        {
+          "time_s": 52.824889,
+          "velocity_m_s": 0.159679
+        },
+        {
+          "time_s": 53.399073,
+          "velocity_m_s": 0.131884
+        },
+        {
+          "time_s": 53.973257,
+          "velocity_m_s": 0.108837
+        },
+        {
+          "time_s": 54.54744,
+          "velocity_m_s": 0.089756
+        },
+        {
+          "time_s": 55.121624,
+          "velocity_m_s": 0.073978
+        },
+        {
+          "time_s": 55.695807,
+          "velocity_m_s": 0.060946
+        },
+        {
+          "time_s": 56.269991,
+          "velocity_m_s": 0.050189
+        },
+        {
+          "time_s": 56.844174,
+          "velocity_m_s": 0.041318
+        },
+        {
+          "time_s": 57.418358,
+          "velocity_m_s": 0.034006
+        },
+        {
+          "time_s": 57.992542,
+          "velocity_m_s": 0.027982
+        },
+        {
+          "time_s": 58.566725,
+          "velocity_m_s": 0.023021
+        },
+        {
+          "time_s": 59.140909,
+          "velocity_m_s": 0.018937
+        },
+        {
+          "time_s": 59.715092,
+          "velocity_m_s": 0.015576
+        },
+        {
+          "time_s": 60.289276,
+          "velocity_m_s": 0.01281
+        },
+        {
+          "time_s": 60.86346,
+          "velocity_m_s": 0.010534
+        },
+        {
+          "time_s": 61.437643,
+          "velocity_m_s": 0.008662
+        },
+        {
+          "time_s": 62.011827,
+          "velocity_m_s": 0.007122
+        },
+        {
+          "time_s": 62.58601,
+          "velocity_m_s": 0.005856
+        },
+        {
+          "time_s": 63.160194,
+          "velocity_m_s": 0.004815
+        },
+        {
+          "time_s": 63.734377,
+          "velocity_m_s": 0.003958
+        },
+        {
+          "time_s": 64.308561,
+          "velocity_m_s": 0.003254
+        },
+        {
+          "time_s": 64.882745,
+          "velocity_m_s": 0.002675
+        },
+        {
+          "time_s": 65.456928,
+          "velocity_m_s": 0.002199
+        },
+        {
+          "time_s": 66.031112,
+          "velocity_m_s": 0.001808
+        },
+        {
+          "time_s": 66.605295,
+          "velocity_m_s": 0.001486
+        },
+        {
+          "time_s": 67.179479,
+          "velocity_m_s": 0.001222
+        },
+        {
+          "time_s": 67.753662,
+          "velocity_m_s": 0.001004
+        },
+        {
+          "time_s": 68.327846,
+          "velocity_m_s": 0.000826
+        },
+        {
+          "time_s": 68.90203,
+          "velocity_m_s": 0.000679
+        },
+        {
+          "time_s": 69.476213,
+          "velocity_m_s": 0.000558
+        },
+        {
+          "time_s": 70.050397,
+          "velocity_m_s": 0.000459
+        },
+        {
+          "time_s": 70.62458,
+          "velocity_m_s": 0.000377
+        },
+        {
+          "time_s": 71.198764,
+          "velocity_m_s": 0.00031
+        },
+        {
+          "time_s": 71.772948,
+          "velocity_m_s": 0.000255
+        },
+        {
+          "time_s": 72.347131,
+          "velocity_m_s": 0.000209
+        },
+        {
+          "time_s": 72.921315,
+          "velocity_m_s": 0.000172
+        },
+        {
+          "time_s": 73.495498,
+          "velocity_m_s": 0.000142
+        },
+        {
+          "time_s": 74.069682,
+          "velocity_m_s": 0.000116
+        },
+        {
+          "time_s": 74.643865,
+          "velocity_m_s": 9.6e-05
+        },
+        {
+          "time_s": 75.218049,
+          "velocity_m_s": 7.9e-05
+        },
+        {
+          "time_s": 75.792233,
+          "velocity_m_s": 6.5e-05
+        },
+        {
+          "time_s": 76.366416,
+          "velocity_m_s": 5.3e-05
+        },
+        {
+          "time_s": 76.9406,
+          "velocity_m_s": 4.4e-05
+        },
+        {
+          "time_s": 77.514783,
+          "velocity_m_s": 3.6e-05
+        },
+        {
+          "time_s": 78.088967,
+          "velocity_m_s": 3e-05
+        },
+        {
+          "time_s": 78.663151,
+          "velocity_m_s": 2.4e-05
+        },
+        {
+          "time_s": 79.237334,
+          "velocity_m_s": 2e-05
+        },
+        {
+          "time_s": 79.811518,
+          "velocity_m_s": 1.6e-05
+        },
+        {
+          "time_s": 80.385701,
+          "velocity_m_s": 1.3e-05
+        },
+        {
+          "time_s": 80.959885,
+          "velocity_m_s": 1.1e-05
+        },
+        {
+          "time_s": 81.534068,
+          "velocity_m_s": 9e-06
+        },
+        {
+          "time_s": 82.108252,
+          "velocity_m_s": 7e-06
+        },
+        {
+          "time_s": 82.682436,
+          "velocity_m_s": 6e-06
+        },
+        {
+          "time_s": 83.256619,
+          "velocity_m_s": 5e-06
+        },
+        {
+          "time_s": 83.830803,
+          "velocity_m_s": 4e-06
+        },
+        {
+          "time_s": 84.404986,
+          "velocity_m_s": 3e-06
+        },
+        {
+          "time_s": 84.97917,
+          "velocity_m_s": 3e-06
+        },
+        {
+          "time_s": 85.553353,
+          "velocity_m_s": 2e-06
+        },
+        {
+          "time_s": 86.127537,
+          "velocity_m_s": 2e-06
+        },
+        {
+          "time_s": 86.701721,
+          "velocity_m_s": 2e-06
+        },
+        {
+          "time_s": 87.275904,
+          "velocity_m_s": 1e-06
+        },
+        {
+          "time_s": 87.850088,
+          "velocity_m_s": 1e-06
+        },
+        {
+          "time_s": 88.424271,
+          "velocity_m_s": 1e-06
+        },
+        {
+          "time_s": 88.998455,
+          "velocity_m_s": 1e-06
+        },
+        {
+          "time_s": 89.572639,
+          "velocity_m_s": 1e-06
+        },
+        {
+          "time_s": 90.146822,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 90.721006,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 91.295189,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 91.869373,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 92.443556,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 93.01774,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 93.591924,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 94.166107,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 94.740291,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 95.314474,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 95.888658,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 96.462842,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 97.037025,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 97.611209,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 98.185392,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 98.759576,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 99.333759,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 99.907943,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 100.482127,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 101.05631,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 101.630494,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 102.204677,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 102.778861,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 103.353044,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 103.927228,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 104.501412,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 105.075595,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 105.649779,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 106.223962,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 106.798146,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 107.37233,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 107.946513,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 108.520697,
+          "velocity_m_s": 0.0
+        }
+      ]
+    },
+    "uncertainty": {
+      "representation": "structural_and_input",
+      "quantified_prediction_interval": false,
+      "scalar_wave_source": "VAW_211_equations_3_13_to_3_15",
+      "time_series_closure": "VAW_204_first_order_solitary_wave_profile",
+      "dominant_structural_assumptions": [
+        "free_radial_three_dimensional_spreading",
+        "constant_representative_water_depth",
+        "straight_impact_to_dam_path",
+        "no_reflection_refraction_or_shoaling",
+        "solitary_wave_closure_for_dam_front_time_series"
+      ]
+    },
+    "applicability": {
+      "status": "in_domain",
+      "intended_use": "screening_scenario_generation_and_p3_boundary",
+      "domain_checks": {
+        "relative_radial_distance": {
+          "value": 20.0,
+          "minimum": 5.0,
+          "maximum": 30.0,
+          "in_domain": true
+        },
+        "wave_propagation_angle_deg": {
+          "value": 0.0,
+          "minimum": -90.0,
+          "maximum": 90.0,
+          "in_domain": true
+        },
+        "beyond_near_field_maximum": {
+          "value": 20.0,
+          "minimum_exclusive": 5.63409274,
+          "in_domain": true
+        },
+        "nonbreaking_solitary_closure": {
+          "value": 0.169264545,
+          "maximum": 0.78,
+          "in_domain": true
+        },
+        "wave_type_classification_unambiguous": {
+          "value": 1,
+          "expected": 1,
+          "in_domain": true
+        }
+      },
+      "not_validated_for": [
+        "variable_bathymetry",
+        "shoreline_reflection_and_interference",
+        "dam_face_runup",
+        "wave_breaking_and_bore_front",
+        "site_calibrated_hazard_prediction"
+      ]
+    },
+    "provenance": {
+      "module_class": "glof_pipeline.physics_modules.HellerHagerP2RadialPropagationModule",
+      "code_version": "66f0231ee49c6e6c7ed26e58455c00eb99575a93",
+      "scenario_id": "PALCACOCHA_TOY_001",
+      "run_id": "20261130T153155Z_8df138b6",
+      "seed": 42,
+      "input_hash_sha256": "bd48e4bddfa90097cc8f5f374828330efbbf9227edf19443d04484a9e22aba35",
+      "upstream_modules": {
+        "P0": {
+          "module_id": "P0_TOY_TRIGGER_V0_1",
+          "module_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "module_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "module_version": "0.1",
+          "status": "succeeded"
+        }
+      },
+      "label_semantics": "reduced_order_propagation_with_parametric_waveform_not_hazard_truth",
+      "evidence": [
+        {
+          "source_id": "VAW_211",
+          "source_type": "official_technical_monograph",
+          "uri": "https://ethz.ch/content/dam/ethz/special-interest/baug/vaw/vaw-dam/documents/das-institut/mitteilungen/2000-2009/211.pdf",
+          "supports": "3D radial decay, period, amplitude, celerity, and domain"
+        },
+        {
+          "source_id": "VAW_204",
+          "source_type": "doctoral_monograph",
+          "uri": "https://ethz.ch/content/dam/ethz/special-interest/baug/vaw/vaw-dam/documents/das-institut/mitteilungen/2000-2009/204.pdf",
+          "supports": "First-order solitary-wave sech-squared profile"
+        },
+        {
+          "source_id": "HELLER_SPINNEKEN_2015",
+          "source_type": "peer_reviewed_primary_study",
+          "uri": "https://doi.org/10.1016/j.coastaleng.2015.06.006",
+          "supports": "Water-body geometry controls 2D and 3D wave decay"
+        },
+        {
+          "source_id": "MCKINNEY2018",
+          "source_type": "peer_reviewed_primary_counterevidence",
+          "uri": "https://doi.org/10.5194/nhess-18-1373-2018",
+          "supports": "Bathymetry, topography, and 3D effects at Lake Palcacocha"
+        }
+      ]
+    },
+    "warnings": [
+      "P2 uses idealized free radial spreading and does not resolve lake bathymetry.",
+      "The VAW 211 2D-to-3D transformation is theoretically derived and lacks direct validation in the manual.",
+      "The sech-squared time series is a solitary-wave closure, not a simulated free-surface record.",
+      "Reflections, refraction, shoaling, run-up, and multi-wave interference are omitted.",
+      "The wave-type classification is based on 2D tests because a reliable 3D classification is unavailable."
+    ],
+    "started_at": "2026-11-30T15:31:55.093Z",
+    "completed_at": "2026-11-30T15:31:55.094Z",
+    "runtime_ms": 0.901
+  },
+  "P3": {
+    "stage": "P3",
+    "module_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+    "module_version": "0.1",
+    "status": "succeeded",
+    "inputs_used": {
+      "dam_front_water_level_ts": [
+        {
+          "time_s": 0.0,
+          "level_increment_m": 4.9e-05,
+          "water_level_elevation_m": 4562.000049
+        },
+        {
+          "time_s": 0.574184,
+          "level_increment_m": 6e-05,
+          "water_level_elevation_m": 4562.00006
+        },
+        {
+          "time_s": 1.148367,
+          "level_increment_m": 7.3e-05,
+          "water_level_elevation_m": 4562.000073
+        },
+        {
+          "time_s": 1.722551,
+          "level_increment_m": 8.9e-05,
+          "water_level_elevation_m": 4562.000089
+        },
+        {
+          "time_s": 2.296734,
+          "level_increment_m": 0.000108,
+          "water_level_elevation_m": 4562.000108
+        },
+        {
+          "time_s": 2.870918,
+          "level_increment_m": 0.000132,
+          "water_level_elevation_m": 4562.000132
+        },
+        {
+          "time_s": 3.445101,
+          "level_increment_m": 0.00016,
+          "water_level_elevation_m": 4562.00016
+        },
+        {
+          "time_s": 4.019285,
+          "level_increment_m": 0.000195,
+          "water_level_elevation_m": 4562.000195
+        },
+        {
+          "time_s": 4.593469,
+          "level_increment_m": 0.000237,
+          "water_level_elevation_m": 4562.000237
+        },
+        {
+          "time_s": 5.167652,
+          "level_increment_m": 0.000289,
+          "water_level_elevation_m": 4562.000289
+        },
+        {
+          "time_s": 5.741836,
+          "level_increment_m": 0.000351,
+          "water_level_elevation_m": 4562.000351
+        },
+        {
+          "time_s": 6.316019,
+          "level_increment_m": 0.000427,
+          "water_level_elevation_m": 4562.000427
+        },
+        {
+          "time_s": 6.890203,
+          "level_increment_m": 0.00052,
+          "water_level_elevation_m": 4562.00052
+        },
+        {
+          "time_s": 7.464387,
+          "level_increment_m": 0.000632,
+          "water_level_elevation_m": 4562.000632
+        },
+        {
+          "time_s": 8.03857,
+          "level_increment_m": 0.000769,
+          "water_level_elevation_m": 4562.000769
+        },
+        {
+          "time_s": 8.612754,
+          "level_increment_m": 0.000936,
+          "water_level_elevation_m": 4562.000936
+        },
+        {
+          "time_s": 9.186937,
+          "level_increment_m": 0.001138,
+          "water_level_elevation_m": 4562.001138
+        },
+        {
+          "time_s": 9.761121,
+          "level_increment_m": 0.001384,
+          "water_level_elevation_m": 4562.001384
+        },
+        {
+          "time_s": 10.335304,
+          "level_increment_m": 0.001684,
+          "water_level_elevation_m": 4562.001684
+        },
+        {
+          "time_s": 10.909488,
+          "level_increment_m": 0.002049,
+          "water_level_elevation_m": 4562.002049
+        },
+        {
+          "time_s": 11.483672,
+          "level_increment_m": 0.002492,
+          "water_level_elevation_m": 4562.002492
+        },
+        {
+          "time_s": 12.057855,
+          "level_increment_m": 0.003032,
+          "water_level_elevation_m": 4562.003032
+        },
+        {
+          "time_s": 12.632039,
+          "level_increment_m": 0.003688,
+          "water_level_elevation_m": 4562.003688
+        },
+        {
+          "time_s": 13.206222,
+          "level_increment_m": 0.004486,
+          "water_level_elevation_m": 4562.004486
+        },
+        {
+          "time_s": 13.780406,
+          "level_increment_m": 0.005457,
+          "water_level_elevation_m": 4562.005457
+        },
+        {
+          "time_s": 14.35459,
+          "level_increment_m": 0.006638,
+          "water_level_elevation_m": 4562.006638
+        },
+        {
+          "time_s": 14.928773,
+          "level_increment_m": 0.008074,
+          "water_level_elevation_m": 4562.008074
+        },
+        {
+          "time_s": 15.502957,
+          "level_increment_m": 0.009821,
+          "water_level_elevation_m": 4562.009821
+        },
+        {
+          "time_s": 16.07714,
+          "level_increment_m": 0.011946,
+          "water_level_elevation_m": 4562.011946
+        },
+        {
+          "time_s": 16.651324,
+          "level_increment_m": 0.014529,
+          "water_level_elevation_m": 4562.014529
+        },
+        {
+          "time_s": 17.225507,
+          "level_increment_m": 0.017672,
+          "water_level_elevation_m": 4562.017672
+        },
+        {
+          "time_s": 17.799691,
+          "level_increment_m": 0.021493,
+          "water_level_elevation_m": 4562.021493
+        },
+        {
+          "time_s": 18.373875,
+          "level_increment_m": 0.026139,
+          "water_level_elevation_m": 4562.026139
+        },
+        {
+          "time_s": 18.948058,
+          "level_increment_m": 0.031787,
+          "water_level_elevation_m": 4562.031787
+        },
+        {
+          "time_s": 19.522242,
+          "level_increment_m": 0.038653,
+          "water_level_elevation_m": 4562.038653
+        },
+        {
+          "time_s": 20.096425,
+          "level_increment_m": 0.046998,
+          "water_level_elevation_m": 4562.046998
+        },
+        {
+          "time_s": 20.670609,
+          "level_increment_m": 0.057139,
+          "water_level_elevation_m": 4562.057139
+        },
+        {
+          "time_s": 21.244792,
+          "level_increment_m": 0.069458,
+          "water_level_elevation_m": 4562.069458
+        },
+        {
+          "time_s": 21.818976,
+          "level_increment_m": 0.08442,
+          "water_level_elevation_m": 4562.08442
+        },
+        {
+          "time_s": 22.39316,
+          "level_increment_m": 0.102586,
+          "water_level_elevation_m": 4562.102586
+        },
+        {
+          "time_s": 22.967343,
+          "level_increment_m": 0.124631,
+          "water_level_elevation_m": 4562.124631
+        },
+        {
+          "time_s": 23.541527,
+          "level_increment_m": 0.151371,
+          "water_level_elevation_m": 4562.151371
+        },
+        {
+          "time_s": 24.11571,
+          "level_increment_m": 0.183785,
+          "water_level_elevation_m": 4562.183785
+        },
+        {
+          "time_s": 24.689894,
+          "level_increment_m": 0.223046,
+          "water_level_elevation_m": 4562.223046
+        },
+        {
+          "time_s": 25.264078,
+          "level_increment_m": 0.270557,
+          "water_level_elevation_m": 4562.270557
+        },
+        {
+          "time_s": 25.838261,
+          "level_increment_m": 0.327986,
+          "water_level_elevation_m": 4562.327986
+        },
+        {
+          "time_s": 26.412445,
+          "level_increment_m": 0.397309,
+          "water_level_elevation_m": 4562.397309
+        },
+        {
+          "time_s": 26.986628,
+          "level_increment_m": 0.480849,
+          "water_level_elevation_m": 4562.480849
+        },
+        {
+          "time_s": 27.560812,
+          "level_increment_m": 0.581318,
+          "water_level_elevation_m": 4562.581318
+        },
+        {
+          "time_s": 28.134995,
+          "level_increment_m": 0.70185,
+          "water_level_elevation_m": 4562.70185
+        },
+        {
+          "time_s": 28.709179,
+          "level_increment_m": 0.846021,
+          "water_level_elevation_m": 4562.846021
+        },
+        {
+          "time_s": 29.283363,
+          "level_increment_m": 1.017845,
+          "water_level_elevation_m": 4563.017845
+        },
+        {
+          "time_s": 29.857546,
+          "level_increment_m": 1.221735,
+          "water_level_elevation_m": 4563.221735
+        },
+        {
+          "time_s": 30.43173,
+          "level_increment_m": 1.462398,
+          "water_level_elevation_m": 4563.462398
+        },
+        {
+          "time_s": 31.005913,
+          "level_increment_m": 1.744654,
+          "water_level_elevation_m": 4563.744654
+        },
+        {
+          "time_s": 31.580097,
+          "level_increment_m": 2.073148,
+          "water_level_elevation_m": 4564.073148
+        },
+        {
+          "time_s": 32.154281,
+          "level_increment_m": 2.451908,
+          "water_level_elevation_m": 4564.451908
+        },
+        {
+          "time_s": 32.728464,
+          "level_increment_m": 2.883749,
+          "water_level_elevation_m": 4564.883749
+        },
+        {
+          "time_s": 33.302648,
+          "level_increment_m": 3.369494,
+          "water_level_elevation_m": 4565.369494
+        },
+        {
+          "time_s": 33.876831,
+          "level_increment_m": 3.907035,
+          "water_level_elevation_m": 4565.907035
+        },
+        {
+          "time_s": 34.451015,
+          "level_increment_m": 4.490307,
+          "water_level_elevation_m": 4566.490307
+        },
+        {
+          "time_s": 35.025198,
+          "level_increment_m": 5.108308,
+          "water_level_elevation_m": 4567.108308
+        },
+        {
+          "time_s": 35.599382,
+          "level_increment_m": 5.744376,
+          "water_level_elevation_m": 4567.744376
+        },
+        {
+          "time_s": 36.173566,
+          "level_increment_m": 6.376001,
+          "water_level_elevation_m": 4568.376001
+        },
+        {
+          "time_s": 36.747749,
+          "level_increment_m": 6.97547,
+          "water_level_elevation_m": 4568.97547
+        },
+        {
+          "time_s": 37.321933,
+          "level_increment_m": 7.51156,
+          "water_level_elevation_m": 4569.51156
+        },
+        {
+          "time_s": 37.896116,
+          "level_increment_m": 7.952297,
+          "water_level_elevation_m": 4569.952297
+        },
+        {
+          "time_s": 38.4703,
+          "level_increment_m": 8.268543,
+          "water_level_elevation_m": 4570.268543
+        },
+        {
+          "time_s": 39.044483,
+          "level_increment_m": 8.437806,
+          "water_level_elevation_m": 4570.437806
+        },
+        {
+          "time_s": 39.365958,
+          "level_increment_m": 8.463227,
+          "water_level_elevation_m": 4570.463227
+        },
+        {
+          "time_s": 39.618667,
+          "level_increment_m": 8.447506,
+          "water_level_elevation_m": 4570.447506
+        },
+        {
+          "time_s": 40.192851,
+          "level_increment_m": 8.296911,
+          "water_level_elevation_m": 4570.296911
+        },
+        {
+          "time_s": 40.767034,
+          "level_increment_m": 7.997251,
+          "water_level_elevation_m": 4569.997251
+        },
+        {
+          "time_s": 41.341218,
+          "level_increment_m": 7.569983,
+          "water_level_elevation_m": 4569.569983
+        },
+        {
+          "time_s": 41.915401,
+          "level_increment_m": 7.043649,
+          "water_level_elevation_m": 4569.043649
+        },
+        {
+          "time_s": 42.489585,
+          "level_increment_m": 6.45008,
+          "water_level_elevation_m": 4568.45008
+        },
+        {
+          "time_s": 43.063769,
+          "level_increment_m": 5.820756,
+          "water_level_elevation_m": 4567.820756
+        },
+        {
+          "time_s": 43.637952,
+          "level_increment_m": 5.183921,
+          "water_level_elevation_m": 4567.183921
+        },
+        {
+          "time_s": 44.212136,
+          "level_increment_m": 4.562762,
+          "water_level_elevation_m": 4566.562762
+        },
+        {
+          "time_s": 44.786319,
+          "level_increment_m": 3.974645,
+          "water_level_elevation_m": 4565.974645
+        },
+        {
+          "time_s": 45.360503,
+          "level_increment_m": 3.431219,
+          "water_level_elevation_m": 4565.431219
+        },
+        {
+          "time_s": 45.934686,
+          "level_increment_m": 2.939092,
+          "water_level_elevation_m": 4564.939092
+        },
+        {
+          "time_s": 46.50887,
+          "level_increment_m": 2.50079,
+          "water_level_elevation_m": 4564.50079
+        },
+        {
+          "time_s": 47.083054,
+          "level_increment_m": 2.11579,
+          "water_level_elevation_m": 4564.11579
+        },
+        {
+          "time_s": 47.657237,
+          "level_increment_m": 1.781471,
+          "water_level_elevation_m": 4563.781471
+        },
+        {
+          "time_s": 48.231421,
+          "level_increment_m": 1.493914,
+          "water_level_elevation_m": 4563.493914
+        },
+        {
+          "time_s": 48.805604,
+          "level_increment_m": 1.248524,
+          "water_level_elevation_m": 4563.248524
+        },
+        {
+          "time_s": 49.379788,
+          "level_increment_m": 1.040483,
+          "water_level_elevation_m": 4563.040483
+        },
+        {
+          "time_s": 49.953972,
+          "level_increment_m": 0.865057,
+          "water_level_elevation_m": 4562.865057
+        },
+        {
+          "time_s": 50.528155,
+          "level_increment_m": 0.717795,
+          "water_level_elevation_m": 4562.717795
+        },
+        {
+          "time_s": 51.102339,
+          "level_increment_m": 0.594629,
+          "water_level_elevation_m": 4562.594629
+        },
+        {
+          "time_s": 51.676522,
+          "level_increment_m": 0.491931,
+          "water_level_elevation_m": 4562.491931
+        },
+        {
+          "time_s": 52.250706,
+          "level_increment_m": 0.406515,
+          "water_level_elevation_m": 4562.406515
+        },
+        {
+          "time_s": 52.824889,
+          "level_increment_m": 0.335619,
+          "water_level_elevation_m": 4562.335619
+        },
+        {
+          "time_s": 53.399073,
+          "level_increment_m": 0.276876,
+          "water_level_elevation_m": 4562.276876
+        },
+        {
+          "time_s": 53.973257,
+          "level_increment_m": 0.228271,
+          "water_level_elevation_m": 4562.228271
+        },
+        {
+          "time_s": 54.54744,
+          "level_increment_m": 0.1881,
+          "water_level_elevation_m": 4562.1881
+        },
+        {
+          "time_s": 55.121624,
+          "level_increment_m": 0.154933,
+          "water_level_elevation_m": 4562.154933
+        },
+        {
+          "time_s": 55.695807,
+          "level_increment_m": 0.127568,
+          "water_level_elevation_m": 4562.127568
+        },
+        {
+          "time_s": 56.269991,
+          "level_increment_m": 0.105007,
+          "water_level_elevation_m": 4562.105007
+        },
+        {
+          "time_s": 56.844174,
+          "level_increment_m": 0.086415,
+          "water_level_elevation_m": 4562.086415
+        },
+        {
+          "time_s": 57.418358,
+          "level_increment_m": 0.071101,
+          "water_level_elevation_m": 4562.071101
+        },
+        {
+          "time_s": 57.992542,
+          "level_increment_m": 0.058491,
+          "water_level_elevation_m": 4562.058491
+        },
+        {
+          "time_s": 58.566725,
+          "level_increment_m": 0.048111,
+          "water_level_elevation_m": 4562.048111
+        },
+        {
+          "time_s": 59.140909,
+          "level_increment_m": 0.039569,
+          "water_level_elevation_m": 4562.039569
+        },
+        {
+          "time_s": 59.715092,
+          "level_increment_m": 0.03254,
+          "water_level_elevation_m": 4562.03254
+        },
+        {
+          "time_s": 60.289276,
+          "level_increment_m": 0.026758,
+          "water_level_elevation_m": 4562.026758
+        },
+        {
+          "time_s": 60.86346,
+          "level_increment_m": 0.022003,
+          "water_level_elevation_m": 4562.022003
+        },
+        {
+          "time_s": 61.437643,
+          "level_increment_m": 0.018091,
+          "water_level_elevation_m": 4562.018091
+        },
+        {
+          "time_s": 62.011827,
+          "level_increment_m": 0.014874,
+          "water_level_elevation_m": 4562.014874
+        },
+        {
+          "time_s": 62.58601,
+          "level_increment_m": 0.012229,
+          "water_level_elevation_m": 4562.012229
+        },
+        {
+          "time_s": 63.160194,
+          "level_increment_m": 0.010054,
+          "water_level_elevation_m": 4562.010054
+        },
+        {
+          "time_s": 63.734377,
+          "level_increment_m": 0.008266,
+          "water_level_elevation_m": 4562.008266
+        },
+        {
+          "time_s": 64.308561,
+          "level_increment_m": 0.006795,
+          "water_level_elevation_m": 4562.006795
+        },
+        {
+          "time_s": 64.882745,
+          "level_increment_m": 0.005586,
+          "water_level_elevation_m": 4562.005586
+        },
+        {
+          "time_s": 65.456928,
+          "level_increment_m": 0.004592,
+          "water_level_elevation_m": 4562.004592
+        },
+        {
+          "time_s": 66.031112,
+          "level_increment_m": 0.003775,
+          "water_level_elevation_m": 4562.003775
+        },
+        {
+          "time_s": 66.605295,
+          "level_increment_m": 0.003103,
+          "water_level_elevation_m": 4562.003103
+        },
+        {
+          "time_s": 67.179479,
+          "level_increment_m": 0.002551,
+          "water_level_elevation_m": 4562.002551
+        },
+        {
+          "time_s": 67.753662,
+          "level_increment_m": 0.002097,
+          "water_level_elevation_m": 4562.002097
+        },
+        {
+          "time_s": 68.327846,
+          "level_increment_m": 0.001724,
+          "water_level_elevation_m": 4562.001724
+        },
+        {
+          "time_s": 68.90203,
+          "level_increment_m": 0.001417,
+          "water_level_elevation_m": 4562.001417
+        },
+        {
+          "time_s": 69.476213,
+          "level_increment_m": 0.001165,
+          "water_level_elevation_m": 4562.001165
+        },
+        {
+          "time_s": 70.050397,
+          "level_increment_m": 0.000958,
+          "water_level_elevation_m": 4562.000958
+        },
+        {
+          "time_s": 70.62458,
+          "level_increment_m": 0.000787,
+          "water_level_elevation_m": 4562.000787
+        },
+        {
+          "time_s": 71.198764,
+          "level_increment_m": 0.000647,
+          "water_level_elevation_m": 4562.000647
+        },
+        {
+          "time_s": 71.772948,
+          "level_increment_m": 0.000532,
+          "water_level_elevation_m": 4562.000532
+        },
+        {
+          "time_s": 72.347131,
+          "level_increment_m": 0.000437,
+          "water_level_elevation_m": 4562.000437
+        },
+        {
+          "time_s": 72.921315,
+          "level_increment_m": 0.00036,
+          "water_level_elevation_m": 4562.00036
+        },
+        {
+          "time_s": 73.495498,
+          "level_increment_m": 0.000296,
+          "water_level_elevation_m": 4562.000296
+        },
+        {
+          "time_s": 74.069682,
+          "level_increment_m": 0.000243,
+          "water_level_elevation_m": 4562.000243
+        },
+        {
+          "time_s": 74.643865,
+          "level_increment_m": 0.0002,
+          "water_level_elevation_m": 4562.0002
+        },
+        {
+          "time_s": 75.218049,
+          "level_increment_m": 0.000164,
+          "water_level_elevation_m": 4562.000164
+        },
+        {
+          "time_s": 75.792233,
+          "level_increment_m": 0.000135,
+          "water_level_elevation_m": 4562.000135
+        },
+        {
+          "time_s": 76.366416,
+          "level_increment_m": 0.000111,
+          "water_level_elevation_m": 4562.000111
+        },
+        {
+          "time_s": 76.9406,
+          "level_increment_m": 9.1e-05,
+          "water_level_elevation_m": 4562.000091
+        },
+        {
+          "time_s": 77.514783,
+          "level_increment_m": 7.5e-05,
+          "water_level_elevation_m": 4562.000075
+        },
+        {
+          "time_s": 78.088967,
+          "level_increment_m": 6.2e-05,
+          "water_level_elevation_m": 4562.000062
+        },
+        {
+          "time_s": 78.663151,
+          "level_increment_m": 5.1e-05,
+          "water_level_elevation_m": 4562.000051
+        },
+        {
+          "time_s": 79.237334,
+          "level_increment_m": 4.2e-05,
+          "water_level_elevation_m": 4562.000042
+        },
+        {
+          "time_s": 79.811518,
+          "level_increment_m": 3.4e-05,
+          "water_level_elevation_m": 4562.000034
+        },
+        {
+          "time_s": 80.385701,
+          "level_increment_m": 2.8e-05,
+          "water_level_elevation_m": 4562.000028
+        },
+        {
+          "time_s": 80.959885,
+          "level_increment_m": 2.3e-05,
+          "water_level_elevation_m": 4562.000023
+        },
+        {
+          "time_s": 81.534068,
+          "level_increment_m": 1.9e-05,
+          "water_level_elevation_m": 4562.000019
+        },
+        {
+          "time_s": 82.108252,
+          "level_increment_m": 1.6e-05,
+          "water_level_elevation_m": 4562.000016
+        },
+        {
+          "time_s": 82.682436,
+          "level_increment_m": 1.3e-05,
+          "water_level_elevation_m": 4562.000013
+        },
+        {
+          "time_s": 83.256619,
+          "level_increment_m": 1.1e-05,
+          "water_level_elevation_m": 4562.000011
+        },
+        {
+          "time_s": 83.830803,
+          "level_increment_m": 9e-06,
+          "water_level_elevation_m": 4562.000009
+        },
+        {
+          "time_s": 84.404986,
+          "level_increment_m": 7e-06,
+          "water_level_elevation_m": 4562.000007
+        },
+        {
+          "time_s": 84.97917,
+          "level_increment_m": 6e-06,
+          "water_level_elevation_m": 4562.000006
+        },
+        {
+          "time_s": 85.553353,
+          "level_increment_m": 5e-06,
+          "water_level_elevation_m": 4562.000005
+        },
+        {
+          "time_s": 86.127537,
+          "level_increment_m": 4e-06,
+          "water_level_elevation_m": 4562.000004
+        },
+        {
+          "time_s": 86.701721,
+          "level_increment_m": 3e-06,
+          "water_level_elevation_m": 4562.000003
+        },
+        {
+          "time_s": 87.275904,
+          "level_increment_m": 3e-06,
+          "water_level_elevation_m": 4562.000003
+        },
+        {
+          "time_s": 87.850088,
+          "level_increment_m": 2e-06,
+          "water_level_elevation_m": 4562.000002
+        },
+        {
+          "time_s": 88.424271,
+          "level_increment_m": 2e-06,
+          "water_level_elevation_m": 4562.000002
+        },
+        {
+          "time_s": 88.998455,
+          "level_increment_m": 1e-06,
+          "water_level_elevation_m": 4562.000001
+        },
+        {
+          "time_s": 89.572639,
+          "level_increment_m": 1e-06,
+          "water_level_elevation_m": 4562.000001
+        },
+        {
+          "time_s": 90.146822,
+          "level_increment_m": 1e-06,
+          "water_level_elevation_m": 4562.000001
+        },
+        {
+          "time_s": 90.721006,
+          "level_increment_m": 1e-06,
+          "water_level_elevation_m": 4562.000001
+        },
+        {
+          "time_s": 91.295189,
+          "level_increment_m": 1e-06,
+          "water_level_elevation_m": 4562.000001
+        },
+        {
+          "time_s": 91.869373,
+          "level_increment_m": 1e-06,
+          "water_level_elevation_m": 4562.000001
+        },
+        {
+          "time_s": 92.443556,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 93.01774,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 93.591924,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 94.166107,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 94.740291,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 95.314474,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 95.888658,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 96.462842,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 97.037025,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 97.611209,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 98.185392,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 98.759576,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 99.333759,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 99.907943,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 100.482127,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 101.05631,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 101.630494,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 102.204677,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 102.778861,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 103.353044,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 103.927228,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 104.501412,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 105.075595,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 105.649779,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 106.223962,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 106.798146,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 107.37233,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 107.946513,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        },
+        {
+          "time_s": 108.520697,
+          "level_increment_m": 0.0,
+          "water_level_elevation_m": 4562.0
+        }
+      ],
+      "dam_front_velocity_ts": [
+        {
+          "time_s": 0.0,
+          "velocity_m_s": 2.4e-05
+        },
+        {
+          "time_s": 0.574184,
+          "velocity_m_s": 2.9e-05
+        },
+        {
+          "time_s": 1.148367,
+          "velocity_m_s": 3.5e-05
+        },
+        {
+          "time_s": 1.722551,
+          "velocity_m_s": 4.3e-05
+        },
+        {
+          "time_s": 2.296734,
+          "velocity_m_s": 5.2e-05
+        },
+        {
+          "time_s": 2.870918,
+          "velocity_m_s": 6.3e-05
+        },
+        {
+          "time_s": 3.445101,
+          "velocity_m_s": 7.7e-05
+        },
+        {
+          "time_s": 4.019285,
+          "velocity_m_s": 9.3e-05
+        },
+        {
+          "time_s": 4.593469,
+          "velocity_m_s": 0.000114
+        },
+        {
+          "time_s": 5.167652,
+          "velocity_m_s": 0.000138
+        },
+        {
+          "time_s": 5.741836,
+          "velocity_m_s": 0.000168
+        },
+        {
+          "time_s": 6.316019,
+          "velocity_m_s": 0.000205
+        },
+        {
+          "time_s": 6.890203,
+          "velocity_m_s": 0.000249
+        },
+        {
+          "time_s": 7.464387,
+          "velocity_m_s": 0.000303
+        },
+        {
+          "time_s": 8.03857,
+          "velocity_m_s": 0.000368
+        },
+        {
+          "time_s": 8.612754,
+          "velocity_m_s": 0.000448
+        },
+        {
+          "time_s": 9.186937,
+          "velocity_m_s": 0.000545
+        },
+        {
+          "time_s": 9.761121,
+          "velocity_m_s": 0.000663
+        },
+        {
+          "time_s": 10.335304,
+          "velocity_m_s": 0.000807
+        },
+        {
+          "time_s": 10.909488,
+          "velocity_m_s": 0.000981
+        },
+        {
+          "time_s": 11.483672,
+          "velocity_m_s": 0.001194
+        },
+        {
+          "time_s": 12.057855,
+          "velocity_m_s": 0.001452
+        },
+        {
+          "time_s": 12.632039,
+          "velocity_m_s": 0.001766
+        },
+        {
+          "time_s": 13.206222,
+          "velocity_m_s": 0.002148
+        },
+        {
+          "time_s": 13.780406,
+          "velocity_m_s": 0.002613
+        },
+        {
+          "time_s": 14.35459,
+          "velocity_m_s": 0.003179
+        },
+        {
+          "time_s": 14.928773,
+          "velocity_m_s": 0.003867
+        },
+        {
+          "time_s": 15.502957,
+          "velocity_m_s": 0.004703
+        },
+        {
+          "time_s": 16.07714,
+          "velocity_m_s": 0.00572
+        },
+        {
+          "time_s": 16.651324,
+          "velocity_m_s": 0.006957
+        },
+        {
+          "time_s": 17.225507,
+          "velocity_m_s": 0.008461
+        },
+        {
+          "time_s": 17.799691,
+          "velocity_m_s": 0.01029
+        },
+        {
+          "time_s": 18.373875,
+          "velocity_m_s": 0.012513
+        },
+        {
+          "time_s": 18.948058,
+          "velocity_m_s": 0.015215
+        },
+        {
+          "time_s": 19.522242,
+          "velocity_m_s": 0.018499
+        },
+        {
+          "time_s": 20.096425,
+          "velocity_m_s": 0.022489
+        },
+        {
+          "time_s": 20.670609,
+          "velocity_m_s": 0.027336
+        },
+        {
+          "time_s": 21.244792,
+          "velocity_m_s": 0.033222
+        },
+        {
+          "time_s": 21.818976,
+          "velocity_m_s": 0.040366
+        },
+        {
+          "time_s": 22.39316,
+          "velocity_m_s": 0.049035
+        },
+        {
+          "time_s": 22.967343,
+          "velocity_m_s": 0.059546
+        },
+        {
+          "time_s": 23.541527,
+          "velocity_m_s": 0.072283
+        },
+        {
+          "time_s": 24.11571,
+          "velocity_m_s": 0.087704
+        },
+        {
+          "time_s": 24.689894,
+          "velocity_m_s": 0.106357
+        },
+        {
+          "time_s": 25.264078,
+          "velocity_m_s": 0.12889
+        },
+        {
+          "time_s": 25.838261,
+          "velocity_m_s": 0.156071
+        },
+        {
+          "time_s": 26.412445,
+          "velocity_m_s": 0.188798
+        },
+        {
+          "time_s": 26.986628,
+          "velocity_m_s": 0.228117
+        },
+        {
+          "time_s": 27.560812,
+          "velocity_m_s": 0.275232
+        },
+        {
+          "time_s": 28.134995,
+          "velocity_m_s": 0.33151
+        },
+        {
+          "time_s": 28.709179,
+          "velocity_m_s": 0.398474
+        },
+        {
+          "time_s": 29.283363,
+          "velocity_m_s": 0.477788
+        },
+        {
+          "time_s": 29.857546,
+          "velocity_m_s": 0.571214
+        },
+        {
+          "time_s": 30.43173,
+          "velocity_m_s": 0.680536
+        },
+        {
+          "time_s": 31.005913,
+          "velocity_m_s": 0.807458
+        },
+        {
+          "time_s": 31.580097,
+          "velocity_m_s": 0.953438
+        },
+        {
+          "time_s": 32.154281,
+          "velocity_m_s": 1.119486
+        },
+        {
+          "time_s": 32.728464,
+          "velocity_m_s": 1.305904
+        },
+        {
+          "time_s": 33.302648,
+          "velocity_m_s": 1.511985
+        },
+        {
+          "time_s": 33.876831,
+          "velocity_m_s": 1.735712
+        },
+        {
+          "time_s": 34.451015,
+          "velocity_m_s": 1.97348
+        },
+        {
+          "time_s": 35.025198,
+          "velocity_m_s": 2.219913
+        },
+        {
+          "time_s": 35.599382,
+          "velocity_m_s": 2.467844
+        },
+        {
+          "time_s": 36.173566,
+          "velocity_m_s": 2.708507
+        },
+        {
+          "time_s": 36.747749,
+          "velocity_m_s": 2.931983
+        },
+        {
+          "time_s": 37.321933,
+          "velocity_m_s": 3.127886
+        },
+        {
+          "time_s": 37.896116,
+          "velocity_m_s": 3.286229
+        },
+        {
+          "time_s": 38.4703,
+          "velocity_m_s": 3.39837
+        },
+        {
+          "time_s": 39.044483,
+          "velocity_m_s": 3.457893
+        },
+        {
+          "time_s": 39.365958,
+          "velocity_m_s": 3.466803
+        },
+        {
+          "time_s": 39.618667,
+          "velocity_m_s": 3.461294
+        },
+        {
+          "time_s": 40.192851,
+          "velocity_m_s": 3.40837
+        },
+        {
+          "time_s": 40.767034,
+          "velocity_m_s": 3.302244
+        },
+        {
+          "time_s": 41.341218,
+          "velocity_m_s": 3.149015
+        },
+        {
+          "time_s": 41.915401,
+          "velocity_m_s": 2.957102
+        },
+        {
+          "time_s": 42.489585,
+          "velocity_m_s": 2.73638
+        },
+        {
+          "time_s": 43.063769,
+          "velocity_m_s": 2.497236
+        },
+        {
+          "time_s": 43.637952,
+          "velocity_m_s": 2.249685
+        },
+        {
+          "time_s": 44.212136,
+          "velocity_m_s": 2.002661
+        },
+        {
+          "time_s": 44.786319,
+          "velocity_m_s": 1.763536
+        },
+        {
+          "time_s": 45.360503,
+          "velocity_m_s": 1.537904
+        },
+        {
+          "time_s": 45.934686,
+          "velocity_m_s": 1.329574
+        },
+        {
+          "time_s": 46.50887,
+          "velocity_m_s": 1.140741
+        },
+        {
+          "time_s": 47.083054,
+          "velocity_m_s": 0.972253
+        },
+        {
+          "time_s": 47.657237,
+          "velocity_m_s": 0.823911
+        },
+        {
+          "time_s": 48.231421,
+          "velocity_m_s": 0.694777
+        },
+        {
+          "time_s": 48.805604,
+          "velocity_m_s": 0.583434
+        },
+        {
+          "time_s": 49.379788,
+          "velocity_m_s": 0.488198
+        },
+        {
+          "time_s": 49.953972,
+          "velocity_m_s": 0.407288
+        },
+        {
+          "time_s": 50.528155,
+          "velocity_m_s": 0.338934
+        },
+        {
+          "time_s": 51.102339,
+          "velocity_m_s": 0.281461
+        },
+        {
+          "time_s": 51.676522,
+          "velocity_m_s": 0.233323
+        },
+        {
+          "time_s": 52.250706,
+          "velocity_m_s": 0.193137
+        },
+        {
+          "time_s": 52.824889,
+          "velocity_m_s": 0.159679
+        },
+        {
+          "time_s": 53.399073,
+          "velocity_m_s": 0.131884
+        },
+        {
+          "time_s": 53.973257,
+          "velocity_m_s": 0.108837
+        },
+        {
+          "time_s": 54.54744,
+          "velocity_m_s": 0.089756
+        },
+        {
+          "time_s": 55.121624,
+          "velocity_m_s": 0.073978
+        },
+        {
+          "time_s": 55.695807,
+          "velocity_m_s": 0.060946
+        },
+        {
+          "time_s": 56.269991,
+          "velocity_m_s": 0.050189
+        },
+        {
+          "time_s": 56.844174,
+          "velocity_m_s": 0.041318
+        },
+        {
+          "time_s": 57.418358,
+          "velocity_m_s": 0.034006
+        },
+        {
+          "time_s": 57.992542,
+          "velocity_m_s": 0.027982
+        },
+        {
+          "time_s": 58.566725,
+          "velocity_m_s": 0.023021
+        },
+        {
+          "time_s": 59.140909,
+          "velocity_m_s": 0.018937
+        },
+        {
+          "time_s": 59.715092,
+          "velocity_m_s": 0.015576
+        },
+        {
+          "time_s": 60.289276,
+          "velocity_m_s": 0.01281
+        },
+        {
+          "time_s": 60.86346,
+          "velocity_m_s": 0.010534
+        },
+        {
+          "time_s": 61.437643,
+          "velocity_m_s": 0.008662
+        },
+        {
+          "time_s": 62.011827,
+          "velocity_m_s": 0.007122
+        },
+        {
+          "time_s": 62.58601,
+          "velocity_m_s": 0.005856
+        },
+        {
+          "time_s": 63.160194,
+          "velocity_m_s": 0.004815
+        },
+        {
+          "time_s": 63.734377,
+          "velocity_m_s": 0.003958
+        },
+        {
+          "time_s": 64.308561,
+          "velocity_m_s": 0.003254
+        },
+        {
+          "time_s": 64.882745,
+          "velocity_m_s": 0.002675
+        },
+        {
+          "time_s": 65.456928,
+          "velocity_m_s": 0.002199
+        },
+        {
+          "time_s": 66.031112,
+          "velocity_m_s": 0.001808
+        },
+        {
+          "time_s": 66.605295,
+          "velocity_m_s": 0.001486
+        },
+        {
+          "time_s": 67.179479,
+          "velocity_m_s": 0.001222
+        },
+        {
+          "time_s": 67.753662,
+          "velocity_m_s": 0.001004
+        },
+        {
+          "time_s": 68.327846,
+          "velocity_m_s": 0.000826
+        },
+        {
+          "time_s": 68.90203,
+          "velocity_m_s": 0.000679
+        },
+        {
+          "time_s": 69.476213,
+          "velocity_m_s": 0.000558
+        },
+        {
+          "time_s": 70.050397,
+          "velocity_m_s": 0.000459
+        },
+        {
+          "time_s": 70.62458,
+          "velocity_m_s": 0.000377
+        },
+        {
+          "time_s": 71.198764,
+          "velocity_m_s": 0.00031
+        },
+        {
+          "time_s": 71.772948,
+          "velocity_m_s": 0.000255
+        },
+        {
+          "time_s": 72.347131,
+          "velocity_m_s": 0.000209
+        },
+        {
+          "time_s": 72.921315,
+          "velocity_m_s": 0.000172
+        },
+        {
+          "time_s": 73.495498,
+          "velocity_m_s": 0.000142
+        },
+        {
+          "time_s": 74.069682,
+          "velocity_m_s": 0.000116
+        },
+        {
+          "time_s": 74.643865,
+          "velocity_m_s": 9.6e-05
+        },
+        {
+          "time_s": 75.218049,
+          "velocity_m_s": 7.9e-05
+        },
+        {
+          "time_s": 75.792233,
+          "velocity_m_s": 6.5e-05
+        },
+        {
+          "time_s": 76.366416,
+          "velocity_m_s": 5.3e-05
+        },
+        {
+          "time_s": 76.9406,
+          "velocity_m_s": 4.4e-05
+        },
+        {
+          "time_s": 77.514783,
+          "velocity_m_s": 3.6e-05
+        },
+        {
+          "time_s": 78.088967,
+          "velocity_m_s": 3e-05
+        },
+        {
+          "time_s": 78.663151,
+          "velocity_m_s": 2.4e-05
+        },
+        {
+          "time_s": 79.237334,
+          "velocity_m_s": 2e-05
+        },
+        {
+          "time_s": 79.811518,
+          "velocity_m_s": 1.6e-05
+        },
+        {
+          "time_s": 80.385701,
+          "velocity_m_s": 1.3e-05
+        },
+        {
+          "time_s": 80.959885,
+          "velocity_m_s": 1.1e-05
+        },
+        {
+          "time_s": 81.534068,
+          "velocity_m_s": 9e-06
+        },
+        {
+          "time_s": 82.108252,
+          "velocity_m_s": 7e-06
+        },
+        {
+          "time_s": 82.682436,
+          "velocity_m_s": 6e-06
+        },
+        {
+          "time_s": 83.256619,
+          "velocity_m_s": 5e-06
+        },
+        {
+          "time_s": 83.830803,
+          "velocity_m_s": 4e-06
+        },
+        {
+          "time_s": 84.404986,
+          "velocity_m_s": 3e-06
+        },
+        {
+          "time_s": 84.97917,
+          "velocity_m_s": 3e-06
+        },
+        {
+          "time_s": 85.553353,
+          "velocity_m_s": 2e-06
+        },
+        {
+          "time_s": 86.127537,
+          "velocity_m_s": 2e-06
+        },
+        {
+          "time_s": 86.701721,
+          "velocity_m_s": 2e-06
+        },
+        {
+          "time_s": 87.275904,
+          "velocity_m_s": 1e-06
+        },
+        {
+          "time_s": 87.850088,
+          "velocity_m_s": 1e-06
+        },
+        {
+          "time_s": 88.424271,
+          "velocity_m_s": 1e-06
+        },
+        {
+          "time_s": 88.998455,
+          "velocity_m_s": 1e-06
+        },
+        {
+          "time_s": 89.572639,
+          "velocity_m_s": 1e-06
+        },
+        {
+          "time_s": 90.146822,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 90.721006,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 91.295189,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 91.869373,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 92.443556,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 93.01774,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 93.591924,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 94.166107,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 94.740291,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 95.314474,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 95.888658,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 96.462842,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 97.037025,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 97.611209,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 98.185392,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 98.759576,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 99.333759,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 99.907943,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 100.482127,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 101.05631,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 101.630494,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 102.204677,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 102.778861,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 103.353044,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 103.927228,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 104.501412,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 105.075595,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 105.649779,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 106.223962,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 106.798146,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 107.37233,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 107.946513,
+          "velocity_m_s": 0.0
+        },
+        {
+          "time_s": 108.520697,
+          "velocity_m_s": 0.0
+        }
+      ],
+      "dam_crest_elevation_m": 4570.0,
+      "effective_weir_length_m": 25.0,
+      "weir_coefficient_si": 1.45,
+      "include_velocity_head": true,
+      "free_flow_assumed": true
+    },
+    "outputs": {
+      "overtopping_state": "pulse_overtopping",
+      "overtopping_discharge_ts": [
+        {
+          "time_s": 0.0,
+          "water_level_elevation_m": 4562.000049,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 0.574184,
+          "water_level_elevation_m": 4562.00006,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 1.148367,
+          "water_level_elevation_m": 4562.000073,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 1.722551,
+          "water_level_elevation_m": 4562.000089,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 2.296734,
+          "water_level_elevation_m": 4562.000108,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 2.870918,
+          "water_level_elevation_m": 4562.000132,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 3.445101,
+          "water_level_elevation_m": 4562.00016,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 4.019285,
+          "water_level_elevation_m": 4562.000195,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 4.593469,
+          "water_level_elevation_m": 4562.000237,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 5.167652,
+          "water_level_elevation_m": 4562.000289,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 5.741836,
+          "water_level_elevation_m": 4562.000351,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 6.316019,
+          "water_level_elevation_m": 4562.000427,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 6.890203,
+          "water_level_elevation_m": 4562.00052,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 7.464387,
+          "water_level_elevation_m": 4562.000632,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 8.03857,
+          "water_level_elevation_m": 4562.000769,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 8.612754,
+          "water_level_elevation_m": 4562.000936,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 9.186937,
+          "water_level_elevation_m": 4562.001138,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 9.761121,
+          "water_level_elevation_m": 4562.001384,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 10.335304,
+          "water_level_elevation_m": 4562.001684,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 10.909488,
+          "water_level_elevation_m": 4562.002049,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 11.483672,
+          "water_level_elevation_m": 4562.002492,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 12.057855,
+          "water_level_elevation_m": 4562.003032,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 12.632039,
+          "water_level_elevation_m": 4562.003688,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 13.206222,
+          "water_level_elevation_m": 4562.004486,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 13.780406,
+          "water_level_elevation_m": 4562.005457,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 14.35459,
+          "water_level_elevation_m": 4562.006638,
+          "velocity_head_m": 1e-06,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 14.928773,
+          "water_level_elevation_m": 4562.008074,
+          "velocity_head_m": 1e-06,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 15.502957,
+          "water_level_elevation_m": 4562.009821,
+          "velocity_head_m": 1e-06,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 16.07714,
+          "water_level_elevation_m": 4562.011946,
+          "velocity_head_m": 2e-06,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 16.651324,
+          "water_level_elevation_m": 4562.014529,
+          "velocity_head_m": 2e-06,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 17.225507,
+          "water_level_elevation_m": 4562.017672,
+          "velocity_head_m": 4e-06,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 17.799691,
+          "water_level_elevation_m": 4562.021493,
+          "velocity_head_m": 5e-06,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 18.373875,
+          "water_level_elevation_m": 4562.026139,
+          "velocity_head_m": 8e-06,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 18.948058,
+          "water_level_elevation_m": 4562.031787,
+          "velocity_head_m": 1.2e-05,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 19.522242,
+          "water_level_elevation_m": 4562.038653,
+          "velocity_head_m": 1.7e-05,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 20.096425,
+          "water_level_elevation_m": 4562.046998,
+          "velocity_head_m": 2.6e-05,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 20.670609,
+          "water_level_elevation_m": 4562.057139,
+          "velocity_head_m": 3.8e-05,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 21.244792,
+          "water_level_elevation_m": 4562.069458,
+          "velocity_head_m": 5.6e-05,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 21.818976,
+          "water_level_elevation_m": 4562.08442,
+          "velocity_head_m": 8.3e-05,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 22.39316,
+          "water_level_elevation_m": 4562.102586,
+          "velocity_head_m": 0.000123,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 22.967343,
+          "water_level_elevation_m": 4562.124631,
+          "velocity_head_m": 0.000181,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 23.541527,
+          "water_level_elevation_m": 4562.151371,
+          "velocity_head_m": 0.000266,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 24.11571,
+          "water_level_elevation_m": 4562.183785,
+          "velocity_head_m": 0.000392,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 24.689894,
+          "water_level_elevation_m": 4562.223046,
+          "velocity_head_m": 0.000577,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 25.264078,
+          "water_level_elevation_m": 4562.270557,
+          "velocity_head_m": 0.000847,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 25.838261,
+          "water_level_elevation_m": 4562.327986,
+          "velocity_head_m": 0.001242,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 26.412445,
+          "water_level_elevation_m": 4562.397309,
+          "velocity_head_m": 0.001817,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 26.986628,
+          "water_level_elevation_m": 4562.480849,
+          "velocity_head_m": 0.002653,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 27.560812,
+          "water_level_elevation_m": 4562.581318,
+          "velocity_head_m": 0.003862,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 28.134995,
+          "water_level_elevation_m": 4562.70185,
+          "velocity_head_m": 0.005603,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 28.709179,
+          "water_level_elevation_m": 4562.846021,
+          "velocity_head_m": 0.008096,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 29.283363,
+          "water_level_elevation_m": 4563.017845,
+          "velocity_head_m": 0.011639,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 29.857546,
+          "water_level_elevation_m": 4563.221735,
+          "velocity_head_m": 0.016636,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 30.43173,
+          "water_level_elevation_m": 4563.462398,
+          "velocity_head_m": 0.023613,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 31.005913,
+          "water_level_elevation_m": 4563.744654,
+          "velocity_head_m": 0.033242,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 31.580097,
+          "water_level_elevation_m": 4564.073148,
+          "velocity_head_m": 0.046348,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 32.154281,
+          "water_level_elevation_m": 4564.451908,
+          "velocity_head_m": 0.063898,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 32.728464,
+          "water_level_elevation_m": 4564.883749,
+          "velocity_head_m": 0.08695,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 33.302648,
+          "water_level_elevation_m": 4565.369494,
+          "velocity_head_m": 0.116559,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 33.876831,
+          "water_level_elevation_m": 4565.907035,
+          "velocity_head_m": 0.153605,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 34.451015,
+          "water_level_elevation_m": 4566.490307,
+          "velocity_head_m": 0.198571,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 35.025198,
+          "water_level_elevation_m": 4567.108308,
+          "velocity_head_m": 0.251259,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 35.599382,
+          "water_level_elevation_m": 4567.744376,
+          "velocity_head_m": 0.310517,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 36.173566,
+          "water_level_elevation_m": 4568.376001,
+          "velocity_head_m": 0.374032,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 36.747749,
+          "water_level_elevation_m": 4568.97547,
+          "velocity_head_m": 0.438301,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 37.321933,
+          "water_level_elevation_m": 4569.51156,
+          "velocity_head_m": 0.498828,
+          "energy_head_above_crest_m": 0.010388,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.038382
+        },
+        {
+          "time_s": 37.896116,
+          "water_level_elevation_m": 4569.952297,
+          "velocity_head_m": 0.550611,
+          "energy_head_above_crest_m": 0.502908,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 12.928287
+        },
+        {
+          "time_s": 38.4703,
+          "water_level_elevation_m": 4570.268543,
+          "velocity_head_m": 0.588831,
+          "energy_head_above_crest_m": 0.857374,
+          "overtopping_depth_m": 0.268543,
+          "discharge_m3_s": 28.778189
+        },
+        {
+          "time_s": 39.044483,
+          "water_level_elevation_m": 4570.437806,
+          "velocity_head_m": 0.609639,
+          "energy_head_above_crest_m": 1.047445,
+          "overtopping_depth_m": 0.437806,
+          "discharge_m3_s": 38.86016
+        },
+        {
+          "time_s": 39.365958,
+          "water_level_elevation_m": 4570.463227,
+          "velocity_head_m": 0.612784,
+          "energy_head_above_crest_m": 1.076011,
+          "overtopping_depth_m": 0.463227,
+          "discharge_m3_s": 40.46069
+        },
+        {
+          "time_s": 39.618667,
+          "water_level_elevation_m": 4570.447506,
+          "velocity_head_m": 0.610838,
+          "energy_head_above_crest_m": 1.058344,
+          "overtopping_depth_m": 0.447506,
+          "discharge_m3_s": 39.468309
+        },
+        {
+          "time_s": 40.192851,
+          "water_level_elevation_m": 4570.296911,
+          "velocity_head_m": 0.592301,
+          "energy_head_above_crest_m": 0.889212,
+          "overtopping_depth_m": 0.296911,
+          "discharge_m3_s": 30.395991
+        },
+        {
+          "time_s": 40.767034,
+          "water_level_elevation_m": 4569.997251,
+          "velocity_head_m": 0.555991,
+          "energy_head_above_crest_m": 0.553242,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 14.916968
+        },
+        {
+          "time_s": 41.341218,
+          "water_level_elevation_m": 4569.569983,
+          "velocity_head_m": 0.50559,
+          "energy_head_above_crest_m": 0.075573,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.753115
+        },
+        {
+          "time_s": 41.915401,
+          "water_level_elevation_m": 4569.043649,
+          "velocity_head_m": 0.445843,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 42.489585,
+          "water_level_elevation_m": 4568.45008,
+          "velocity_head_m": 0.38177,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 43.063769,
+          "water_level_elevation_m": 4567.820756,
+          "velocity_head_m": 0.317957,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 43.637952,
+          "water_level_elevation_m": 4567.183921,
+          "velocity_head_m": 0.258043,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 44.212136,
+          "water_level_elevation_m": 4566.562762,
+          "velocity_head_m": 0.204486,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 44.786319,
+          "water_level_elevation_m": 4565.974645,
+          "velocity_head_m": 0.158569,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 45.360503,
+          "water_level_elevation_m": 4565.431219,
+          "velocity_head_m": 0.120589,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 45.934686,
+          "water_level_elevation_m": 4564.939092,
+          "velocity_head_m": 0.090131,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 46.50887,
+          "water_level_elevation_m": 4564.50079,
+          "velocity_head_m": 0.066347,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 47.083054,
+          "water_level_elevation_m": 4564.11579,
+          "velocity_head_m": 0.048196,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 47.657237,
+          "water_level_elevation_m": 4563.781471,
+          "velocity_head_m": 0.034611,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 48.231421,
+          "water_level_elevation_m": 4563.493914,
+          "velocity_head_m": 0.024612,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 48.805604,
+          "water_level_elevation_m": 4563.248524,
+          "velocity_head_m": 0.017355,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 49.379788,
+          "water_level_elevation_m": 4563.040483,
+          "velocity_head_m": 0.012152,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 49.953972,
+          "water_level_elevation_m": 4562.865057,
+          "velocity_head_m": 0.008458,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 50.528155,
+          "water_level_elevation_m": 4562.717795,
+          "velocity_head_m": 0.005857,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 51.102339,
+          "water_level_elevation_m": 4562.594629,
+          "velocity_head_m": 0.004039,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 51.676522,
+          "water_level_elevation_m": 4562.491931,
+          "velocity_head_m": 0.002776,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 52.250706,
+          "water_level_elevation_m": 4562.406515,
+          "velocity_head_m": 0.001902,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 52.824889,
+          "water_level_elevation_m": 4562.335619,
+          "velocity_head_m": 0.0013,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 53.399073,
+          "water_level_elevation_m": 4562.276876,
+          "velocity_head_m": 0.000887,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 53.973257,
+          "water_level_elevation_m": 4562.228271,
+          "velocity_head_m": 0.000604,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 54.54744,
+          "water_level_elevation_m": 4562.1881,
+          "velocity_head_m": 0.000411,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 55.121624,
+          "water_level_elevation_m": 4562.154933,
+          "velocity_head_m": 0.000279,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 55.695807,
+          "water_level_elevation_m": 4562.127568,
+          "velocity_head_m": 0.000189,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 56.269991,
+          "water_level_elevation_m": 4562.105007,
+          "velocity_head_m": 0.000128,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 56.844174,
+          "water_level_elevation_m": 4562.086415,
+          "velocity_head_m": 8.7e-05,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 57.418358,
+          "water_level_elevation_m": 4562.071101,
+          "velocity_head_m": 5.9e-05,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 57.992542,
+          "water_level_elevation_m": 4562.058491,
+          "velocity_head_m": 4e-05,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 58.566725,
+          "water_level_elevation_m": 4562.048111,
+          "velocity_head_m": 2.7e-05,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 59.140909,
+          "water_level_elevation_m": 4562.039569,
+          "velocity_head_m": 1.8e-05,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 59.715092,
+          "water_level_elevation_m": 4562.03254,
+          "velocity_head_m": 1.2e-05,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 60.289276,
+          "water_level_elevation_m": 4562.026758,
+          "velocity_head_m": 8e-06,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 60.86346,
+          "water_level_elevation_m": 4562.022003,
+          "velocity_head_m": 6e-06,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 61.437643,
+          "water_level_elevation_m": 4562.018091,
+          "velocity_head_m": 4e-06,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 62.011827,
+          "water_level_elevation_m": 4562.014874,
+          "velocity_head_m": 3e-06,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 62.58601,
+          "water_level_elevation_m": 4562.012229,
+          "velocity_head_m": 2e-06,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 63.160194,
+          "water_level_elevation_m": 4562.010054,
+          "velocity_head_m": 1e-06,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 63.734377,
+          "water_level_elevation_m": 4562.008266,
+          "velocity_head_m": 1e-06,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 64.308561,
+          "water_level_elevation_m": 4562.006795,
+          "velocity_head_m": 1e-06,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 64.882745,
+          "water_level_elevation_m": 4562.005586,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 65.456928,
+          "water_level_elevation_m": 4562.004592,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 66.031112,
+          "water_level_elevation_m": 4562.003775,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 66.605295,
+          "water_level_elevation_m": 4562.003103,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 67.179479,
+          "water_level_elevation_m": 4562.002551,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 67.753662,
+          "water_level_elevation_m": 4562.002097,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 68.327846,
+          "water_level_elevation_m": 4562.001724,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 68.90203,
+          "water_level_elevation_m": 4562.001417,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 69.476213,
+          "water_level_elevation_m": 4562.001165,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 70.050397,
+          "water_level_elevation_m": 4562.000958,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 70.62458,
+          "water_level_elevation_m": 4562.000787,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 71.198764,
+          "water_level_elevation_m": 4562.000647,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 71.772948,
+          "water_level_elevation_m": 4562.000532,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 72.347131,
+          "water_level_elevation_m": 4562.000437,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 72.921315,
+          "water_level_elevation_m": 4562.00036,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 73.495498,
+          "water_level_elevation_m": 4562.000296,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 74.069682,
+          "water_level_elevation_m": 4562.000243,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 74.643865,
+          "water_level_elevation_m": 4562.0002,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 75.218049,
+          "water_level_elevation_m": 4562.000164,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 75.792233,
+          "water_level_elevation_m": 4562.000135,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 76.366416,
+          "water_level_elevation_m": 4562.000111,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 76.9406,
+          "water_level_elevation_m": 4562.000091,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 77.514783,
+          "water_level_elevation_m": 4562.000075,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 78.088967,
+          "water_level_elevation_m": 4562.000062,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 78.663151,
+          "water_level_elevation_m": 4562.000051,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 79.237334,
+          "water_level_elevation_m": 4562.000042,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 79.811518,
+          "water_level_elevation_m": 4562.000034,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 80.385701,
+          "water_level_elevation_m": 4562.000028,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 80.959885,
+          "water_level_elevation_m": 4562.000023,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 81.534068,
+          "water_level_elevation_m": 4562.000019,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 82.108252,
+          "water_level_elevation_m": 4562.000016,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 82.682436,
+          "water_level_elevation_m": 4562.000013,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 83.256619,
+          "water_level_elevation_m": 4562.000011,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 83.830803,
+          "water_level_elevation_m": 4562.000009,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 84.404986,
+          "water_level_elevation_m": 4562.000007,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 84.97917,
+          "water_level_elevation_m": 4562.000006,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 85.553353,
+          "water_level_elevation_m": 4562.000005,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 86.127537,
+          "water_level_elevation_m": 4562.000004,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 86.701721,
+          "water_level_elevation_m": 4562.000003,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 87.275904,
+          "water_level_elevation_m": 4562.000003,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 87.850088,
+          "water_level_elevation_m": 4562.000002,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 88.424271,
+          "water_level_elevation_m": 4562.000002,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 88.998455,
+          "water_level_elevation_m": 4562.000001,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 89.572639,
+          "water_level_elevation_m": 4562.000001,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 90.146822,
+          "water_level_elevation_m": 4562.000001,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 90.721006,
+          "water_level_elevation_m": 4562.000001,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 91.295189,
+          "water_level_elevation_m": 4562.000001,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 91.869373,
+          "water_level_elevation_m": 4562.000001,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 92.443556,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 93.01774,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 93.591924,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 94.166107,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 94.740291,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 95.314474,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 95.888658,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 96.462842,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 97.037025,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 97.611209,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 98.185392,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 98.759576,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 99.333759,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 99.907943,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 100.482127,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 101.05631,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 101.630494,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 102.204677,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 102.778861,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 103.353044,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 103.927228,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 104.501412,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 105.075595,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 105.649779,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 106.223962,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 106.798146,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 107.37233,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 107.946513,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        },
+        {
+          "time_s": 108.520697,
+          "water_level_elevation_m": 4562.0,
+          "velocity_head_m": 0.0,
+          "energy_head_above_crest_m": 0.0,
+          "overtopping_depth_m": 0.0,
+          "discharge_m3_s": 0.0
+        }
+      ],
+      "overtopping_peak_discharge_m3_s": 40.46069,
+      "overtopping_volume_m3": 95.756269,
+      "overtopping_duration_s": 4.103322,
+      "overtopping_start_time_s": 37.311935,
+      "overtopping_end_time_s": 41.415257,
+      "overtopping_max_depth_m": 0.463227,
+      "maximum_energy_head_above_crest_m": 1.076011
+    },
+    "uncertainty": {
+      "representation": "structural_and_parameter",
+      "weir_coefficient_si": 1.45,
+      "reference_coefficient_range_si": [
+        1.38,
+        1.71
+      ],
+      "coefficient_in_reference_range": true,
+      "quantified_output_interval": false,
+      "dominant_structural_assumptions": [
+        "quasi_steady_rating_curve",
+        "free_unsubmerged_flow",
+        "fixed_crest_geometry"
+      ]
+    },
+    "applicability": {
+      "status": "conditional",
+      "intended_use": "screening_and_scenario_generation",
+      "conditions": [
+        "broad_crested_overflow_representation",
+        "free_unsubmerged_outflow",
+        "effective_overflow_length_known",
+        "dam_front_water_level_and_velocity_time_series_available"
+      ],
+      "not_validated_for": [
+        "strongly_three_dimensional_runup",
+        "vertical_acceleration_dominated_crest_flow",
+        "submerged_tailwater_control",
+        "erosion_breach_feedback"
+      ]
+    },
+    "provenance": {
+      "module_class": "glof_pipeline.physics_modules.BroadCrestedWeirP3Module",
+      "code_version": "66f0231ee49c6e6c7ed26e58455c00eb99575a93",
+      "scenario_id": "PALCACOCHA_TOY_001",
+      "run_id": "20261130T153155Z_8df138b6",
+      "seed": 42,
+      "input_hash_sha256": "135505b1435f4239f35ff2e13b502c60029afbe07afc6654f134a550b14f15f7",
+      "upstream_modules": {
+        "P0": {
+          "module_id": "P0_TOY_TRIGGER_V0_1",
+          "module_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "module_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "module_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "module_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "module_version": "0.1",
+          "status": "succeeded"
+        }
+      },
+      "label_semantics": "reduced_order_physics_estimate_not_validated_hazard_truth",
+      "evidence": [
+        {
+          "source_id": "USACE_HEC_RAS_WEIR",
+          "source_type": "official_technical_reference",
+          "uri": "https://www.hec.usace.army.mil/confluence/rasdocs/ras1dtechref/6.5/modeling-bridges/hydraulic-computations-through-the-bridge/high-flow-computations",
+          "supports": "Q = C L H^(3/2), SI coefficient range, energy-head definition"
+        },
+        {
+          "source_id": "MCKINNEY2018",
+          "source_type": "peer_reviewed_primary_study",
+          "uri": "https://doi.org/10.5194/nhess-18-1373-2018",
+          "supports": "Impulse-wave process phases and transient-model limitations"
+        }
+      ]
+    },
+    "warnings": [
+      "Free, unsubmerged weir flow is assumed because no downstream tailwater series is available.",
+      "The instantaneous rating curve is a quasi-steady approximation for a transient impulse wave.",
+      "No erosion-driven change in crest elevation or effective overflow length is represented.",
+      "The effective weir length is a scenario parameter and is not the crest thickness in the flow direction."
+    ],
+    "started_at": "2026-11-30T15:31:55.097Z",
+    "completed_at": "2026-11-30T15:31:55.099Z",
+    "runtime_ms": 0.976
+  },
+  "derived_display_metrics": {
+    "wave_height_retention_ratio": 0.36644638041404254,
+    "attenuation_curve": [
+      {
+        "distance_m": 281.704637,
+        "wave_height_m": 24.617844
+      },
+      {
+        "distance_m": 285.779203,
+        "wave_height_m": 24.383288
+      },
+      {
+        "distance_m": 289.85377,
+        "wave_height_m": 24.15424
+      },
+      {
+        "distance_m": 293.928336,
+        "wave_height_m": 23.930497
+      },
+      {
+        "distance_m": 298.002903,
+        "wave_height_m": 23.711864
+      },
+      {
+        "distance_m": 302.077469,
+        "wave_height_m": 23.498157
+      },
+      {
+        "distance_m": 306.152036,
+        "wave_height_m": 23.289201
+      },
+      {
+        "distance_m": 310.226602,
+        "wave_height_m": 23.084829
+      },
+      {
+        "distance_m": 314.301168,
+        "wave_height_m": 22.884882
+      },
+      {
+        "distance_m": 318.375735,
+        "wave_height_m": 22.68921
+      },
+      {
+        "distance_m": 322.450301,
+        "wave_height_m": 22.497667
+      },
+      {
+        "distance_m": 326.524868,
+        "wave_height_m": 22.310117
+      },
+      {
+        "distance_m": 330.599434,
+        "wave_height_m": 22.126426
+      },
+      {
+        "distance_m": 334.674001,
+        "wave_height_m": 21.946471
+      },
+      {
+        "distance_m": 338.748567,
+        "wave_height_m": 21.770131
+      },
+      {
+        "distance_m": 342.823133,
+        "wave_height_m": 21.59729
+      },
+      {
+        "distance_m": 346.8977,
+        "wave_height_m": 21.42784
+      },
+      {
+        "distance_m": 350.972266,
+        "wave_height_m": 21.261675
+      },
+      {
+        "distance_m": 355.046833,
+        "wave_height_m": 21.098695
+      },
+      {
+        "distance_m": 359.121399,
+        "wave_height_m": 20.938802
+      },
+      {
+        "distance_m": 363.195966,
+        "wave_height_m": 20.781904
+      },
+      {
+        "distance_m": 367.270532,
+        "wave_height_m": 20.627913
+      },
+      {
+        "distance_m": 371.345098,
+        "wave_height_m": 20.476743
+      },
+      {
+        "distance_m": 375.419665,
+        "wave_height_m": 20.328313
+      },
+      {
+        "distance_m": 379.494231,
+        "wave_height_m": 20.182543
+      },
+      {
+        "distance_m": 383.568798,
+        "wave_height_m": 20.039359
+      },
+      {
+        "distance_m": 387.643364,
+        "wave_height_m": 19.898688
+      },
+      {
+        "distance_m": 391.717931,
+        "wave_height_m": 19.76046
+      },
+      {
+        "distance_m": 395.792497,
+        "wave_height_m": 19.624607
+      },
+      {
+        "distance_m": 399.867064,
+        "wave_height_m": 19.491066
+      },
+      {
+        "distance_m": 403.94163,
+        "wave_height_m": 19.359774
+      },
+      {
+        "distance_m": 408.016196,
+        "wave_height_m": 19.23067
+      },
+      {
+        "distance_m": 412.090763,
+        "wave_height_m": 19.103697
+      },
+      {
+        "distance_m": 416.165329,
+        "wave_height_m": 18.9788
+      },
+      {
+        "distance_m": 420.239896,
+        "wave_height_m": 18.855924
+      },
+      {
+        "distance_m": 424.314462,
+        "wave_height_m": 18.735019
+      },
+      {
+        "distance_m": 428.389029,
+        "wave_height_m": 18.616032
+      },
+      {
+        "distance_m": 432.463595,
+        "wave_height_m": 18.498917
+      },
+      {
+        "distance_m": 436.538161,
+        "wave_height_m": 18.383627
+      },
+      {
+        "distance_m": 440.612728,
+        "wave_height_m": 18.270117
+      },
+      {
+        "distance_m": 444.687294,
+        "wave_height_m": 18.158342
+      },
+      {
+        "distance_m": 448.761861,
+        "wave_height_m": 18.048262
+      },
+      {
+        "distance_m": 452.836427,
+        "wave_height_m": 17.939835
+      },
+      {
+        "distance_m": 456.910994,
+        "wave_height_m": 17.833022
+      },
+      {
+        "distance_m": 460.98556,
+        "wave_height_m": 17.727785
+      },
+      {
+        "distance_m": 465.060126,
+        "wave_height_m": 17.624086
+      },
+      {
+        "distance_m": 469.134693,
+        "wave_height_m": 17.521891
+      },
+      {
+        "distance_m": 473.209259,
+        "wave_height_m": 17.421165
+      },
+      {
+        "distance_m": 477.283826,
+        "wave_height_m": 17.321874
+      },
+      {
+        "distance_m": 481.358392,
+        "wave_height_m": 17.223985
+      },
+      {
+        "distance_m": 485.432959,
+        "wave_height_m": 17.127468
+      },
+      {
+        "distance_m": 489.507525,
+        "wave_height_m": 17.032292
+      },
+      {
+        "distance_m": 493.582091,
+        "wave_height_m": 16.938427
+      },
+      {
+        "distance_m": 497.656658,
+        "wave_height_m": 16.845845
+      },
+      {
+        "distance_m": 501.731224,
+        "wave_height_m": 16.754518
+      },
+      {
+        "distance_m": 505.805791,
+        "wave_height_m": 16.664418
+      },
+      {
+        "distance_m": 509.880357,
+        "wave_height_m": 16.57552
+      },
+      {
+        "distance_m": 513.954924,
+        "wave_height_m": 16.487798
+      },
+      {
+        "distance_m": 518.02949,
+        "wave_height_m": 16.401228
+      },
+      {
+        "distance_m": 522.104056,
+        "wave_height_m": 16.315785
+      },
+      {
+        "distance_m": 526.178623,
+        "wave_height_m": 16.231446
+      },
+      {
+        "distance_m": 530.253189,
+        "wave_height_m": 16.148189
+      },
+      {
+        "distance_m": 534.327756,
+        "wave_height_m": 16.065991
+      },
+      {
+        "distance_m": 538.402322,
+        "wave_height_m": 15.984832
+      },
+      {
+        "distance_m": 542.476889,
+        "wave_height_m": 15.904689
+      },
+      {
+        "distance_m": 546.551455,
+        "wave_height_m": 15.825544
+      },
+      {
+        "distance_m": 550.626021,
+        "wave_height_m": 15.747376
+      },
+      {
+        "distance_m": 554.700588,
+        "wave_height_m": 15.670166
+      },
+      {
+        "distance_m": 558.775154,
+        "wave_height_m": 15.593896
+      },
+      {
+        "distance_m": 562.849721,
+        "wave_height_m": 15.518547
+      },
+      {
+        "distance_m": 566.924287,
+        "wave_height_m": 15.444101
+      },
+      {
+        "distance_m": 570.998854,
+        "wave_height_m": 15.370542
+      },
+      {
+        "distance_m": 575.07342,
+        "wave_height_m": 15.297853
+      },
+      {
+        "distance_m": 579.147986,
+        "wave_height_m": 15.226017
+      },
+      {
+        "distance_m": 583.222553,
+        "wave_height_m": 15.155019
+      },
+      {
+        "distance_m": 587.297119,
+        "wave_height_m": 15.084842
+      },
+      {
+        "distance_m": 591.371686,
+        "wave_height_m": 15.015472
+      },
+      {
+        "distance_m": 595.446252,
+        "wave_height_m": 14.946895
+      },
+      {
+        "distance_m": 599.520819,
+        "wave_height_m": 14.879095
+      },
+      {
+        "distance_m": 603.595385,
+        "wave_height_m": 14.812058
+      },
+      {
+        "distance_m": 607.669952,
+        "wave_height_m": 14.745772
+      },
+      {
+        "distance_m": 611.744518,
+        "wave_height_m": 14.680222
+      },
+      {
+        "distance_m": 615.819084,
+        "wave_height_m": 14.615396
+      },
+      {
+        "distance_m": 619.893651,
+        "wave_height_m": 14.551281
+      },
+      {
+        "distance_m": 623.968217,
+        "wave_height_m": 14.487864
+      },
+      {
+        "distance_m": 628.042784,
+        "wave_height_m": 14.425134
+      },
+      {
+        "distance_m": 632.11735,
+        "wave_height_m": 14.363079
+      },
+      {
+        "distance_m": 636.191917,
+        "wave_height_m": 14.301686
+      },
+      {
+        "distance_m": 640.266483,
+        "wave_height_m": 14.240946
+      },
+      {
+        "distance_m": 644.341049,
+        "wave_height_m": 14.180846
+      },
+      {
+        "distance_m": 648.415616,
+        "wave_height_m": 14.121377
+      },
+      {
+        "distance_m": 652.490182,
+        "wave_height_m": 14.062527
+      },
+      {
+        "distance_m": 656.564749,
+        "wave_height_m": 14.004286
+      },
+      {
+        "distance_m": 660.639315,
+        "wave_height_m": 13.946645
+      },
+      {
+        "distance_m": 664.713882,
+        "wave_height_m": 13.889593
+      },
+      {
+        "distance_m": 668.788448,
+        "wave_height_m": 13.833121
+      },
+      {
+        "distance_m": 672.863014,
+        "wave_height_m": 13.77722
+      },
+      {
+        "distance_m": 676.937581,
+        "wave_height_m": 13.721879
+      },
+      {
+        "distance_m": 681.012147,
+        "wave_height_m": 13.667092
+      },
+      {
+        "distance_m": 685.086714,
+        "wave_height_m": 13.612848
+      },
+      {
+        "distance_m": 689.16128,
+        "wave_height_m": 13.559139
+      },
+      {
+        "distance_m": 693.235847,
+        "wave_height_m": 13.505956
+      },
+      {
+        "distance_m": 697.310413,
+        "wave_height_m": 13.453292
+      },
+      {
+        "distance_m": 701.384979,
+        "wave_height_m": 13.401139
+      },
+      {
+        "distance_m": 705.459546,
+        "wave_height_m": 13.349488
+      },
+      {
+        "distance_m": 709.534112,
+        "wave_height_m": 13.298332
+      },
+      {
+        "distance_m": 713.608679,
+        "wave_height_m": 13.247663
+      },
+      {
+        "distance_m": 717.683245,
+        "wave_height_m": 13.197474
+      },
+      {
+        "distance_m": 721.757812,
+        "wave_height_m": 13.147758
+      },
+      {
+        "distance_m": 725.832378,
+        "wave_height_m": 13.098507
+      },
+      {
+        "distance_m": 729.906944,
+        "wave_height_m": 13.049715
+      },
+      {
+        "distance_m": 733.981511,
+        "wave_height_m": 13.001375
+      },
+      {
+        "distance_m": 738.056077,
+        "wave_height_m": 12.95348
+      },
+      {
+        "distance_m": 742.130644,
+        "wave_height_m": 12.906023
+      },
+      {
+        "distance_m": 746.20521,
+        "wave_height_m": 12.858999
+      },
+      {
+        "distance_m": 750.279777,
+        "wave_height_m": 12.812401
+      },
+      {
+        "distance_m": 754.354343,
+        "wave_height_m": 12.766223
+      },
+      {
+        "distance_m": 758.428909,
+        "wave_height_m": 12.720458
+      },
+      {
+        "distance_m": 762.503476,
+        "wave_height_m": 12.675102
+      },
+      {
+        "distance_m": 766.578042,
+        "wave_height_m": 12.630148
+      },
+      {
+        "distance_m": 770.652609,
+        "wave_height_m": 12.58559
+      },
+      {
+        "distance_m": 774.727175,
+        "wave_height_m": 12.541423
+      },
+      {
+        "distance_m": 778.801742,
+        "wave_height_m": 12.497642
+      },
+      {
+        "distance_m": 782.876308,
+        "wave_height_m": 12.454241
+      },
+      {
+        "distance_m": 786.950874,
+        "wave_height_m": 12.411214
+      },
+      {
+        "distance_m": 791.025441,
+        "wave_height_m": 12.368557
+      },
+      {
+        "distance_m": 795.100007,
+        "wave_height_m": 12.326265
+      },
+      {
+        "distance_m": 799.174574,
+        "wave_height_m": 12.284333
+      },
+      {
+        "distance_m": 803.24914,
+        "wave_height_m": 12.242755
+      },
+      {
+        "distance_m": 807.323707,
+        "wave_height_m": 12.201528
+      },
+      {
+        "distance_m": 811.398273,
+        "wave_height_m": 12.160646
+      },
+      {
+        "distance_m": 815.47284,
+        "wave_height_m": 12.120104
+      },
+      {
+        "distance_m": 819.547406,
+        "wave_height_m": 12.079899
+      },
+      {
+        "distance_m": 823.621972,
+        "wave_height_m": 12.040025
+      },
+      {
+        "distance_m": 827.696539,
+        "wave_height_m": 12.000479
+      },
+      {
+        "distance_m": 831.771105,
+        "wave_height_m": 11.961256
+      },
+      {
+        "distance_m": 835.845672,
+        "wave_height_m": 11.922352
+      },
+      {
+        "distance_m": 839.920238,
+        "wave_height_m": 11.883763
+      },
+      {
+        "distance_m": 843.994805,
+        "wave_height_m": 11.845485
+      },
+      {
+        "distance_m": 848.069371,
+        "wave_height_m": 11.807513
+      },
+      {
+        "distance_m": 852.143937,
+        "wave_height_m": 11.769844
+      },
+      {
+        "distance_m": 856.218504,
+        "wave_height_m": 11.732474
+      },
+      {
+        "distance_m": 860.29307,
+        "wave_height_m": 11.6954
+      },
+      {
+        "distance_m": 864.367637,
+        "wave_height_m": 11.658617
+      },
+      {
+        "distance_m": 868.442203,
+        "wave_height_m": 11.622121
+      },
+      {
+        "distance_m": 872.51677,
+        "wave_height_m": 11.58591
+      },
+      {
+        "distance_m": 876.591336,
+        "wave_height_m": 11.54998
+      },
+      {
+        "distance_m": 880.665902,
+        "wave_height_m": 11.514327
+      },
+      {
+        "distance_m": 884.740469,
+        "wave_height_m": 11.478948
+      },
+      {
+        "distance_m": 888.815035,
+        "wave_height_m": 11.443839
+      },
+      {
+        "distance_m": 892.889602,
+        "wave_height_m": 11.408998
+      },
+      {
+        "distance_m": 896.964168,
+        "wave_height_m": 11.374421
+      },
+      {
+        "distance_m": 901.038735,
+        "wave_height_m": 11.340104
+      },
+      {
+        "distance_m": 905.113301,
+        "wave_height_m": 11.306045
+      },
+      {
+        "distance_m": 909.187867,
+        "wave_height_m": 11.272241
+      },
+      {
+        "distance_m": 913.262434,
+        "wave_height_m": 11.238688
+      },
+      {
+        "distance_m": 917.337,
+        "wave_height_m": 11.205384
+      },
+      {
+        "distance_m": 921.411567,
+        "wave_height_m": 11.172325
+      },
+      {
+        "distance_m": 925.486133,
+        "wave_height_m": 11.13951
+      },
+      {
+        "distance_m": 929.5607,
+        "wave_height_m": 11.106934
+      },
+      {
+        "distance_m": 933.635266,
+        "wave_height_m": 11.074595
+      },
+      {
+        "distance_m": 937.709832,
+        "wave_height_m": 11.042491
+      },
+      {
+        "distance_m": 941.784399,
+        "wave_height_m": 11.010618
+      },
+      {
+        "distance_m": 945.858965,
+        "wave_height_m": 10.978974
+      },
+      {
+        "distance_m": 949.933532,
+        "wave_height_m": 10.947557
+      },
+      {
+        "distance_m": 954.008098,
+        "wave_height_m": 10.916363
+      },
+      {
+        "distance_m": 958.082665,
+        "wave_height_m": 10.885391
+      },
+      {
+        "distance_m": 962.157231,
+        "wave_height_m": 10.854637
+      },
+      {
+        "distance_m": 966.231797,
+        "wave_height_m": 10.8241
+      },
+      {
+        "distance_m": 970.306364,
+        "wave_height_m": 10.793777
+      },
+      {
+        "distance_m": 974.38093,
+        "wave_height_m": 10.763665
+      },
+      {
+        "distance_m": 978.455497,
+        "wave_height_m": 10.733762
+      },
+      {
+        "distance_m": 982.530063,
+        "wave_height_m": 10.704066
+      },
+      {
+        "distance_m": 986.60463,
+        "wave_height_m": 10.674575
+      },
+      {
+        "distance_m": 990.679196,
+        "wave_height_m": 10.645286
+      },
+      {
+        "distance_m": 994.753763,
+        "wave_height_m": 10.616197
+      },
+      {
+        "distance_m": 998.828329,
+        "wave_height_m": 10.587306
+      },
+      {
+        "distance_m": 1002.902895,
+        "wave_height_m": 10.55861
+      },
+      {
+        "distance_m": 1006.977462,
+        "wave_height_m": 10.530109
+      },
+      {
+        "distance_m": 1011.052028,
+        "wave_height_m": 10.501798
+      },
+      {
+        "distance_m": 1015.126595,
+        "wave_height_m": 10.473678
+      },
+      {
+        "distance_m": 1019.201161,
+        "wave_height_m": 10.445745
+      },
+      {
+        "distance_m": 1023.275728,
+        "wave_height_m": 10.417997
+      },
+      {
+        "distance_m": 1027.350294,
+        "wave_height_m": 10.390433
+      },
+      {
+        "distance_m": 1031.42486,
+        "wave_height_m": 10.363051
+      },
+      {
+        "distance_m": 1035.499427,
+        "wave_height_m": 10.335848
+      },
+      {
+        "distance_m": 1039.573993,
+        "wave_height_m": 10.308823
+      },
+      {
+        "distance_m": 1043.64856,
+        "wave_height_m": 10.281974
+      },
+      {
+        "distance_m": 1047.723126,
+        "wave_height_m": 10.255299
+      },
+      {
+        "distance_m": 1051.797693,
+        "wave_height_m": 10.228797
+      },
+      {
+        "distance_m": 1055.872259,
+        "wave_height_m": 10.202465
+      },
+      {
+        "distance_m": 1059.946825,
+        "wave_height_m": 10.176301
+      },
+      {
+        "distance_m": 1064.021392,
+        "wave_height_m": 10.150305
+      },
+      {
+        "distance_m": 1068.095958,
+        "wave_height_m": 10.124475
+      },
+      {
+        "distance_m": 1072.170525,
+        "wave_height_m": 10.098808
+      },
+      {
+        "distance_m": 1076.245091,
+        "wave_height_m": 10.073303
+      },
+      {
+        "distance_m": 1080.319658,
+        "wave_height_m": 10.047958
+      },
+      {
+        "distance_m": 1084.394224,
+        "wave_height_m": 10.022773
+      },
+      {
+        "distance_m": 1088.46879,
+        "wave_height_m": 9.997744
+      },
+      {
+        "distance_m": 1092.543357,
+        "wave_height_m": 9.972872
+      },
+      {
+        "distance_m": 1096.617923,
+        "wave_height_m": 9.948153
+      },
+      {
+        "distance_m": 1100.69249,
+        "wave_height_m": 9.923587
+      },
+      {
+        "distance_m": 1104.767056,
+        "wave_height_m": 9.899172
+      },
+      {
+        "distance_m": 1108.841623,
+        "wave_height_m": 9.874907
+      },
+      {
+        "distance_m": 1112.916189,
+        "wave_height_m": 9.85079
+      },
+      {
+        "distance_m": 1116.990755,
+        "wave_height_m": 9.826819
+      },
+      {
+        "distance_m": 1121.065322,
+        "wave_height_m": 9.802994
+      },
+      {
+        "distance_m": 1125.139888,
+        "wave_height_m": 9.779313
+      },
+      {
+        "distance_m": 1129.214455,
+        "wave_height_m": 9.755774
+      },
+      {
+        "distance_m": 1133.289021,
+        "wave_height_m": 9.732376
+      },
+      {
+        "distance_m": 1137.363588,
+        "wave_height_m": 9.709119
+      },
+      {
+        "distance_m": 1141.438154,
+        "wave_height_m": 9.685999
+      },
+      {
+        "distance_m": 1145.51272,
+        "wave_height_m": 9.663017
+      },
+      {
+        "distance_m": 1149.587287,
+        "wave_height_m": 9.64017
+      },
+      {
+        "distance_m": 1153.661853,
+        "wave_height_m": 9.617459
+      },
+      {
+        "distance_m": 1157.73642,
+        "wave_height_m": 9.59488
+      },
+      {
+        "distance_m": 1161.810986,
+        "wave_height_m": 9.572434
+      },
+      {
+        "distance_m": 1165.885553,
+        "wave_height_m": 9.550118
+      },
+      {
+        "distance_m": 1169.960119,
+        "wave_height_m": 9.527932
+      },
+      {
+        "distance_m": 1174.034685,
+        "wave_height_m": 9.505874
+      },
+      {
+        "distance_m": 1178.109252,
+        "wave_height_m": 9.483944
+      },
+      {
+        "distance_m": 1182.183818,
+        "wave_height_m": 9.462139
+      },
+      {
+        "distance_m": 1186.258385,
+        "wave_height_m": 9.44046
+      },
+      {
+        "distance_m": 1190.332951,
+        "wave_height_m": 9.418904
+      },
+      {
+        "distance_m": 1194.407518,
+        "wave_height_m": 9.397471
+      },
+      {
+        "distance_m": 1198.482084,
+        "wave_height_m": 9.376159
+      },
+      {
+        "distance_m": 1202.556651,
+        "wave_height_m": 9.354968
+      },
+      {
+        "distance_m": 1206.631217,
+        "wave_height_m": 9.333896
+      },
+      {
+        "distance_m": 1210.705783,
+        "wave_height_m": 9.312943
+      },
+      {
+        "distance_m": 1214.78035,
+        "wave_height_m": 9.292106
+      },
+      {
+        "distance_m": 1218.854916,
+        "wave_height_m": 9.271386
+      },
+      {
+        "distance_m": 1222.929483,
+        "wave_height_m": 9.250781
+      },
+      {
+        "distance_m": 1227.004049,
+        "wave_height_m": 9.23029
+      },
+      {
+        "distance_m": 1231.078616,
+        "wave_height_m": 9.209912
+      },
+      {
+        "distance_m": 1235.153182,
+        "wave_height_m": 9.189646
+      },
+      {
+        "distance_m": 1239.227748,
+        "wave_height_m": 9.169492
+      },
+      {
+        "distance_m": 1243.302315,
+        "wave_height_m": 9.149447
+      },
+      {
+        "distance_m": 1247.376881,
+        "wave_height_m": 9.129512
+      },
+      {
+        "distance_m": 1251.451448,
+        "wave_height_m": 9.109685
+      },
+      {
+        "distance_m": 1255.526014,
+        "wave_height_m": 9.089965
+      },
+      {
+        "distance_m": 1259.600581,
+        "wave_height_m": 9.070351
+      },
+      {
+        "distance_m": 1263.675147,
+        "wave_height_m": 9.050843
+      },
+      {
+        "distance_m": 1267.749713,
+        "wave_height_m": 9.03144
+      },
+      {
+        "distance_m": 1271.82428,
+        "wave_height_m": 9.01214
+      },
+      {
+        "distance_m": 1275.898846,
+        "wave_height_m": 8.992943
+      },
+      {
+        "distance_m": 1279.973413,
+        "wave_height_m": 8.973848
+      },
+      {
+        "distance_m": 1284.047979,
+        "wave_height_m": 8.954854
+      },
+      {
+        "distance_m": 1288.122546,
+        "wave_height_m": 8.93596
+      },
+      {
+        "distance_m": 1292.197112,
+        "wave_height_m": 8.917166
+      },
+      {
+        "distance_m": 1296.271678,
+        "wave_height_m": 8.89847
+      },
+      {
+        "distance_m": 1300.346245,
+        "wave_height_m": 8.879871
+      },
+      {
+        "distance_m": 1304.420811,
+        "wave_height_m": 8.86137
+      },
+      {
+        "distance_m": 1308.495378,
+        "wave_height_m": 8.842965
+      },
+      {
+        "distance_m": 1312.569944,
+        "wave_height_m": 8.824655
+      },
+      {
+        "distance_m": 1316.644511,
+        "wave_height_m": 8.806439
+      },
+      {
+        "distance_m": 1320.719077,
+        "wave_height_m": 8.788317
+      },
+      {
+        "distance_m": 1324.793643,
+        "wave_height_m": 8.770288
+      },
+      {
+        "distance_m": 1328.86821,
+        "wave_height_m": 8.752351
+      },
+      {
+        "distance_m": 1332.942776,
+        "wave_height_m": 8.734506
+      },
+      {
+        "distance_m": 1337.017343,
+        "wave_height_m": 8.716751
+      },
+      {
+        "distance_m": 1341.091909,
+        "wave_height_m": 8.699087
+      },
+      {
+        "distance_m": 1345.166476,
+        "wave_height_m": 8.681511
+      },
+      {
+        "distance_m": 1349.241042,
+        "wave_height_m": 8.664024
+      },
+      {
+        "distance_m": 1353.315608,
+        "wave_height_m": 8.646625
+      },
+      {
+        "distance_m": 1357.390175,
+        "wave_height_m": 8.629313
+      },
+      {
+        "distance_m": 1361.464741,
+        "wave_height_m": 8.612087
+      },
+      {
+        "distance_m": 1365.539308,
+        "wave_height_m": 8.594947
+      },
+      {
+        "distance_m": 1369.613874,
+        "wave_height_m": 8.577892
+      },
+      {
+        "distance_m": 1373.688441,
+        "wave_height_m": 8.560922
+      },
+      {
+        "distance_m": 1377.763007,
+        "wave_height_m": 8.544035
+      },
+      {
+        "distance_m": 1381.837573,
+        "wave_height_m": 8.527231
+      },
+      {
+        "distance_m": 1385.91214,
+        "wave_height_m": 8.510509
+      },
+      {
+        "distance_m": 1389.986706,
+        "wave_height_m": 8.49387
+      },
+      {
+        "distance_m": 1394.061273,
+        "wave_height_m": 8.477311
+      },
+      {
+        "distance_m": 1398.135839,
+        "wave_height_m": 8.460833
+      },
+      {
+        "distance_m": 1402.210406,
+        "wave_height_m": 8.444434
+      },
+      {
+        "distance_m": 1406.284972,
+        "wave_height_m": 8.428115
+      },
+      {
+        "distance_m": 1410.359539,
+        "wave_height_m": 8.411875
+      },
+      {
+        "distance_m": 1414.434105,
+        "wave_height_m": 8.395712
+      },
+      {
+        "distance_m": 1418.508671,
+        "wave_height_m": 8.379627
+      },
+      {
+        "distance_m": 1422.583238,
+        "wave_height_m": 8.363619
+      },
+      {
+        "distance_m": 1426.657804,
+        "wave_height_m": 8.347687
+      },
+      {
+        "distance_m": 1430.732371,
+        "wave_height_m": 8.33183
+      },
+      {
+        "distance_m": 1434.806937,
+        "wave_height_m": 8.316049
+      },
+      {
+        "distance_m": 1438.881504,
+        "wave_height_m": 8.300342
+      },
+      {
+        "distance_m": 1442.95607,
+        "wave_height_m": 8.284709
+      },
+      {
+        "distance_m": 1447.030636,
+        "wave_height_m": 8.26915
+      },
+      {
+        "distance_m": 1451.105203,
+        "wave_height_m": 8.253663
+      },
+      {
+        "distance_m": 1455.179769,
+        "wave_height_m": 8.238249
+      },
+      {
+        "distance_m": 1459.254336,
+        "wave_height_m": 8.222907
+      },
+      {
+        "distance_m": 1463.328902,
+        "wave_height_m": 8.207635
+      },
+      {
+        "distance_m": 1467.403469,
+        "wave_height_m": 8.192435
+      },
+      {
+        "distance_m": 1471.478035,
+        "wave_height_m": 8.177304
+      },
+      {
+        "distance_m": 1475.552601,
+        "wave_height_m": 8.162244
+      },
+      {
+        "distance_m": 1479.627168,
+        "wave_height_m": 8.147252
+      },
+      {
+        "distance_m": 1483.701734,
+        "wave_height_m": 8.132329
+      },
+      {
+        "distance_m": 1487.776301,
+        "wave_height_m": 8.117474
+      },
+      {
+        "distance_m": 1491.850867,
+        "wave_height_m": 8.102687
+      },
+      {
+        "distance_m": 1495.925434,
+        "wave_height_m": 8.087967
+      },
+      {
+        "distance_m": 1500.0,
+        "wave_height_m": 8.073314
+      }
+    ]
+  }
+}

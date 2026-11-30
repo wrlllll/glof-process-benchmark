@@ -33,7 +33,12 @@ initial_wave_height,P1,初始涌浪波高,initial wave height,H_0,float,m,output
 initial_wave_period,P1,初始涌浪周期,initial wave period,T_0,float,s,output,simulated,conditional,greater_than_0,near_entry,initial_wave,model_and_input_uncertainty,传播模块接口
 initial_wave_type,P1,初始涌浪类型,initial wave type,C_wave,enum,none,output,simulated_or_rule_based,optional,[stokes|cnoidal|solitary|bore|impulsive|unknown],near_entry,initial_wave,categorical_confidence,分类规则需记录适用域
 initial_wave_energy,P1,初始涌浪能量,initial wave energy,E_0,float,J,output,simulated_or_derived,optional,greater_than_or_equal_to_0,near_entry,initial_wave,propagated_uncertainty,用于模型间对照
+propagation_distance,P2,冲击点至坝前传播距离,impact-to-dam propagation distance,r,float,m,input,observed_derived_or_assumed,required,greater_than_0,impact_to_dam,static,interval_or_distribution,首版按直线路径且必须说明几何来源
+propagation_angle,P2,波浪传播方向角,wave propagation angle,gamma,float,degree,input,derived_or_assumed,required,between_minus_90_and_90,impact_to_dam,static,interval,相对入湖主方向定义
 dam_front_arrival_time,P2,波浪到坝时间,wave arrival time at dam,t_a,float,s,output,simulated,required,greater_than_or_equal_to_0,dam_front,event,model_and_input_uncertainty,相对触发时刻
+dam_front_wave_height,P2,坝前波高,dam-front wave height,H_d,float,m,output,simulated,required,greater_than_or_equal_to_0,dam_front,event,model_and_input_uncertainty,与最大增水振幅区分
+dam_front_wave_period,P2,坝前波周期,dam-front wave period,T_d,float,s,output,simulated,required,greater_than_0,dam_front,event,model_and_input_uncertainty,经验传播关系输出
+dam_front_wave_celerity,P2,坝前波速,dam-front wave celerity,c_d,float,m_per_s,output,derived_from_simulation,required,greater_than_0,dam_front,event,propagated_uncertainty,solitary-wave近似
 dam_front_water_level_ts,P2,坝前水位过程线,dam front water level time series,eta_d,time_series,m,output,simulated,required,finite,dam_front,time_varying,ensemble_or_interval,首选传给P3的接口
 dam_front_velocity_ts,P2,坝前流速过程线,dam front velocity time series,u_d,time_series,m_per_s,output,simulated,conditional,finite,dam_front,time_varying,ensemble_or_interval,需说明深度平均或局部值
 dam_front_max_level_increment,P2,坝前最大增水,maximum dam-front level rise,delta_eta_max,float,m,output,derived_from_simulation,required,greater_than_or_equal_to_0,dam_front,event,propagated_uncertainty,诊断量

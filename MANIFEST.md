@@ -57,3 +57,13 @@
 | 2026-11-30 23:30 | data-analytics:visualize-data + direct implementation | visualization/render_p1_effect.py | visualization | P1近场效果、空间边界与适用域可视化脚本 |
 | 2026-11-30 23:30 | generated visualization | visualization/outputs/p1_effect_overview_v0.1.png | visualization | P1合成示例效果面板 |
 | 2026-11-30 23:30 | generated visualization | visualization/outputs/p1_effect_summary_v0.1.json | data | P1效果面板底层定量数据与语义 |
+| 2026-11-30 23:50 | deep-research three-way-scan | literature/P2_method_three_way_scan_v0.1.md | research | P2候选方法、几何反证与实现选择 |
+| 2026-11-30 23:50 | direct implementation | artifacts/s1/scenario_schema_v0.1.json | implementation | 增加传播距离与方向场景字段 |
+| 2026-11-30 23:50 | direct implementation | artifacts/s1/process_variables_v0.1.csv | implementation | 增加P2传播与坝前波参数，变量扩展至59项 |
+| 2026-11-30 23:50 | direct implementation | src/glof_pipeline/physics_modules.py | implementation | VAW 211 P2径向传播与时序闭合适配器 |
+| 2026-11-30 23:50 | direct implementation | tests/test_s3_p2_propagation.py | validation | P2公式、域、反事实、失败传播与接口测试 |
+| 2026-11-30 23:50 | direct implementation | scripts/run_s3_p1_p2_p3_demo.py | implementation | P1—P2—P3连续驱动演示 |
+| 2026-11-30 23:50 | research synthesis | artifacts/s3/P2_radial_propagation_adapter_v0.1.md | research/implementation | P2公式、闭合、有效域、结果与限制说明 |
+| 2026-11-30 23:55 | data-analytics:visualize-data + direct implementation | visualization/render_p1_p2_p3_effect.py | visualization | P1衰减、坝前过程线与P3漫顶联动脚本 |
+| 2026-11-30 23:55 | generated visualization | visualization/outputs/p1_p2_p3_effect_overview_v0.1.png | visualization | P1—P2—P3联动效果面板 |
+| 2026-11-30 23:55 | generated visualization | visualization/outputs/p1_p2_p3_effect_summary_v0.1.json | data | 联动面板底层定量数据、闭合与语义 |

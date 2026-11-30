@@ -1,6 +1,6 @@
 schema_version: "0.1"
-created_at: "2026-11-30T23:00:00+08:00"
-scope: "S3 reduced-order P1 and P3 physical adapters"
+created_at: "2026-11-30T23:45:00+08:00"
+scope: "S3 reduced-order P1, P2, and P3 physical adapters"
 
 models:
   - model_id: P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1
@@ -57,6 +57,64 @@ models:
         type: peer_reviewed_primary_counterevidence
         doi: 10.1002/2016JF003891
     label_semantics: empirical_near_field_estimate_not_validated_hazard_truth
+
+  - model_id: P2_HELLER_HAGER_3D_RADIAL_V0_1
+    stage: P2
+    status: implemented
+    method_class: empirical_three_dimensional_radial_propagation
+    equations:
+      dam_front_wave_height: "H = (3/2) * P^(4/5) * cos^2(2*gamma/3) * (r/h)^(-2/3) * h"
+      dam_front_amplitude: "a = (4/5) * H"
+      dam_front_period: "T = 15 * (H/h)^(1/4) * sqrt(h/g)"
+      local_celerity: "c = sqrt(g * (h + a))"
+      arrival_time: "t_a = r / sqrt(g * (h + (a_M + a)/2))"
+      waveform: "eta(t) = a * sech^2(sqrt(3a/(4h^3)) * c * (t - t_a))"
+    inputs:
+      - impulse_product_parameter
+      - near_field_amplitude_m
+      - maximum_wave_location_from_impact_m
+      - impact_water_depth_m
+      - impact_to_dam_distance_m
+      - wave_propagation_angle_deg
+      - lake_surface_elevation_m
+    outputs:
+      - dam_front_wave_height_m
+      - dam_front_wave_amplitude_m
+      - dam_front_wave_period_s
+      - dam_front_wave_celerity_m_s
+      - dam_front_arrival_time_s
+      - dam_front_water_level_ts
+      - dam_front_velocity_ts
+    reference_domain:
+      relative_radial_distance: [5.0, 30.0]
+      wave_propagation_angle_deg: [-90.0, 90.0]
+      propagation_zone: "r/h > x_M/h"
+      solitary_nonbreaking_amplitude_ratio: "a/h <= 0.78"
+    assumptions:
+      - free_radial_three_dimensional_spreading
+      - constant_representative_water_depth
+      - straight_impact_to_dam_path
+      - solitary_wave_time_series_closure
+    excluded_processes:
+      - variable_bathymetry
+      - reflection_and_refraction
+      - shoaling_and_runup
+      - multi_wave_interference
+      - wave_breaking_and_bore_front
+    evidence:
+      - source_id: VAW_211
+        type: official_technical_monograph
+        uri: https://ethz.ch/content/dam/ethz/special-interest/baug/vaw/vaw-dam/documents/das-institut/mitteilungen/2000-2009/211.pdf
+      - source_id: VAW_204
+        type: doctoral_monograph
+        uri: https://ethz.ch/content/dam/ethz/special-interest/baug/vaw/vaw-dam/documents/das-institut/mitteilungen/2000-2009/204.pdf
+      - source_id: HELLER_SPINNEKEN_2015
+        type: peer_reviewed_primary_study
+        doi: 10.1016/j.coastaleng.2015.06.006
+      - source_id: MCKINNEY2018
+        type: peer_reviewed_primary_counterevidence
+        doi: 10.5194/nhess-18-1373-2018
+    label_semantics: reduced_order_propagation_with_parametric_waveform_not_hazard_truth
 
   - model_id: P3_BROAD_CRESTED_WEIR_V0_1
     stage: P3
