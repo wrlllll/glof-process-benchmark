@@ -2,19 +2,22 @@
 
 ## 本轮完成范围
 
-当前已把 P1、P2 和 P3 从软件结构测试函数替换为有文献依据、带适用域声明的低成本物理适配器：P1 使用 Heller–Hager impulse product parameter 估计冲击区近场最大波，P2 使用 VAW 211 三维径向关系计算跨湖衰减并以 solitary-wave 形式闭合坝前时序，P3 使用宽顶堰关系计算漫顶。P0 和 P4 仍保留 S2 toy 实现，因此当前成果仍是一个 **mixed-fidelity 流程验证**，不是完整的物理过程链，也不能直接生成危险性真值。
+当前已把 P1—P4 从软件结构测试函数替换为有文献依据、带适用域声明的低成本适配器：P1 估计冲击区近场最大波，P2 计算跨湖径向衰减并闭合坝前时序，P3 计算漫顶，P4 以超临界剪应力关系筛选累积侵蚀。P0 作为外部场景边界接收入湖参数，因此 P0—P4 已形成首个可执行的弱耦合闭环。该成果仍是 **reduced-order mixed-evidence screening chain**，不是场址高保真物理真值。
 
 实现文件：
 
 - `src/glof_pipeline/physics_modules.py`
 - `scripts/run_s3_p1_p2_p3_demo.py`
+- `scripts/run_s3_p1_p2_p3_p4_demo.py`
 - `scripts/run_s3_p1_p3_demo.py`
 - `scripts/run_s3_p3_demo.py`
 - `tests/test_s3_p1_impulse.py`
 - `tests/test_s3_p2_propagation.py`
+- `tests/test_s3_p4_erosion.py`
 - `tests/test_s3_p3_overtopping.py`
 - `artifacts/s3/P1_impulse_adapter_v0.1.md`
 - `artifacts/s3/P2_radial_propagation_adapter_v0.1.md`
+- `artifacts/s3/P4_excess_shear_erosion_adapter_v0.1.md`
 - `artifacts/s3/model_registry_delta_v0.1.yaml`
 - `artifacts/s3/p3_sensitivity_plan.md`
 - `artifacts/s3/p3_sensitivity_results_v0.1.csv`
@@ -64,6 +67,12 @@ USACE HEC-RAS 技术参考给出同一形式，并说明自由出流宽顶堰的
 
 本实现采用 `C=1.45 m^0.5/s` 作为未标定的矩形宽顶堰起始值，并在结果中保留系数、参考范围与是否越界。该默认值只是起始参数，不构成对具体冰碛坝的标定。
 
+## P4 方法冻结
+
+P4 采用超临界剪应力侵蚀关系 `E=Kd·max(τ−τc,0)`，以 P3 的时变坝顶水深计算水流剪应力，并由坝料粒径、密度、内摩擦角、孔隙比和不均匀系数估计 `τc` 与 `Kd`。模块同时计算固定坝顶下界和单向坝顶降低反馈上界，输出累积侵蚀深度结构区间。
+
+当累积侵蚀深度达到初始超高时，只标记失稳筛选阈值跨越。由于切沟横向扩展、溯源侵蚀、坝坡坍塌、湖面下降和溃口水力没有求解，发生有效侵蚀时 `breach_formed` 保持 `null`，也不输出未经统计校准的数字概率。公式、单位、证据与反证详见 `artifacts/s3/P4_excess_shear_erosion_adapter_v0.1.md` 和 `literature/P4_method_three_way_scan_v0.1.md`。
+
 ## 关键语义修正
 
 `L` 不能直接等同于原场景中的 `crest_width_m`。后者通常容易被理解为坝顶顺水流方向的顶宽，而堰流公式中的 `L` 是沿坝轴方向实际发生溢流的有效宽度。因此新模块要求调用方显式传入 `effective_weir_length_m`，避免单位正确但物理方向错误。
@@ -96,7 +105,7 @@ USACE HEC-RAS 技术参考给出同一形式，并说明自由出流宽顶堰的
 
 ## 自动验证
 
-`python -m unittest discover -s tests -v` 当前共 27 项测试全部通过，其中 P1 新增 6 项、P2 新增 7 项、P3 及其敏感性分析新增 10 项。P1 重点验证：
+`python -m unittest discover -s tests -v` 当前共 34 项测试全部通过，其中 P1 新增 6 项、P2 新增 7 项、P3 及其敏感性分析新增 10 项、P4 新增 7 项。P1 重点验证：
 
 1. 公式结果与手算一致；
 2. 八项有效域均被显式检查；
@@ -124,17 +133,30 @@ P3 基础验证包括：
 5. 替换 P3 后 P0—P4 接口保持不变；
 6. 增加坝顶高程/干舷不会增加漫顶体积。
 
+P4 基础验证包括：
+
+1. 材料关系、临界剪应力和侵蚀率与公式一致；
+2. 无漫顶时显式返回零侵蚀；
+3. 缺失材料输入时失败，不静默补值；
+4. 埋冰坝体标记为域外；
+5. 延长同强度加载不会降低侵蚀量；
+6. 阈值跨越也不伪造完整溃口或数字概率；
+7. P1—P4 可连续运行并保留逐阶段 provenance。
+
 演示命令：
 
 ```powershell
 python scripts/run_s3_p1_p3_demo.py
 python scripts/run_s3_p1_p2_p3_demo.py
+python scripts/run_s3_p1_p2_p3_p4_demo.py
 python scripts/run_s3_p3_demo.py
 ```
 
 当前 P1—P2—P3 合成演示中，冲量积参数为 1.049355，P1 近场最大波高为 28.869255 m；在假定 `r=1000 m`、`γ=0°` 时，P2 坝前波高为 10.579034 m、最大增水为 8.463227 m、到达时间为 39.365958 s；P3 峰值流量为 40.46069 m³/s、漫顶体积为 95.756269 m³。传播几何和其他场址输入仍是合成假设，因此不能解释为 Palcacocha 的真实预测。
 
 旧的 P1+P3 演示保留为接口回归基线，其中 toy P2 会得到 P3 峰值 935.44793 m³/s、体积 12732.01679 m³。它与当前结果的巨大差异正说明 P2 方法选择会直接改变下游标签，而不是证明任一数值已经完成场址校准。
+
+当前 P1—P4 演示继续把上述 P3 过程线传入 P4，得到临界剪应力 22.191108 Pa、最大剪应力区间 352.695207–352.743276 Pa 和累积侵蚀深度区间 0.000186330–0.000186364 m。侵蚀状态为 `local_erosion`，8 m 失稳阈值未达到，`breach_formed` 与 `erosion_probability` 均为 `null`。坝料参数来自实验类比假设，因此该结果不是 Palcacocha 安全性结论。
 
 ## P3 参数包络
 
@@ -156,14 +178,16 @@ python scripts/run_s3_p3_sensitivity.py
 - 纳入标准：能直接支持公式、变量语义、过程阶段或适用域判断的官方文档和原始研究；
 - 排除：仅作二手概述且不能核对方法定义的网页。
 
+P4 另于 2026-11-30 检索 Environmental Earth Sciences、NHESS、JGR Earth Surface 和 JFM，筛选过程、候选方法与反证记录在 `literature/P4_method_three_way_scan_v0.1.md`。
+
 ## 下一步
 
-S3-P1、S3-P2 和 S3-P3 v0.1 已完成，但 S3 尚未整体完成。下一顺序为：
+S3-P1—P4 v0.1 已完成，低成本弱耦合闭环已经建立。下一顺序为：
 
-1. 对 P1—P2 的幅值衰减、到达时间和时序闭合做包络与高保真反证测试；
-2. 处理 P4 侵蚀响应，以等级、区间或概率表达结构不确定性；
-3. P1—P4 均替换并通过全过程一致性检查后，再声明“真实弱耦合闭环”；
-4. 随后再进入三维可视化和批量场景生成。
+1. 以湖面降低为第一组全过程反事实，检查 P2—P4 的方向一致性和状态转换；
+2. 对 P1—P4 的关键输入与结构闭合做参数包络和高保真反证；
+3. 建立 P0—P4 同步时序可视化及帧级 provenance；
+4. 完成上述检查后再进入批量场景生成和 Benchmark 任务冻结。
 
 ## AI 使用声明
 

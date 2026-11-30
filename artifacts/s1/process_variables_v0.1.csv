@@ -14,6 +14,9 @@ dam_material_class,P0,坝体材料类别,dam material class,C_mat,enum,none,inpu
 dam_grain_size_d50,P0,坝料中值粒径,median grain size,d50,float,m,input,observed_or_assumed,optional,greater_than_0,dam_body,static,interval_or_distribution,不可无来源跨案例迁移
 dam_cohesion,P0,坝料黏聚力,dam material cohesion,c,float,Pa,input,observed_calibrated_or_assumed,optional,greater_than_or_equal_to_0,dam_body,static,interval_or_distribution,P4高不确定参数
 dam_internal_friction_angle,P0,坝料内摩擦角,internal friction angle,phi,float,degree,input,observed_calibrated_or_assumed,optional,between_0_and_90,dam_body,static,interval_or_distribution,P4参数
+dam_void_ratio,P0,坝料孔隙比,dam material void ratio,e,float,none,input,observed_calibrated_or_assumed,conditional,greater_than_0,dam_body,static,interval_or_distribution,超临界剪应力侵蚀系数输入
+dam_uniformity_coefficient,P0,坝料不均匀系数,uniformity coefficient,Cu,float,none,input,observed_calibrated_or_assumed,conditional,greater_than_or_equal_to_1,dam_body,static,interval_or_distribution,定义为d60除以d10
+dam_saturated_density,P0,坝料饱和密度,saturated dam material density,rho_s,float,kg_per_m3,input,observed_calibrated_or_assumed,conditional,greater_than_water_density,dam_body,static,interval_or_distribution,临界剪应力输入
 buried_ice_presence,P0,坝内埋冰状态,buried ice presence,C_ice,enum,none,input,observed_or_assumed,optional,[present|absent|unknown],dam_body,static,categorical_confidence,影响侵蚀与稳定性
 trigger_type,P0,触发类型,trigger type,T_trig,enum,none,input,observed_or_assumed,required,[ice_avalanche|rock_avalanche|landslide|rock_ice_avalanche|mixed|unknown],source_area,event,categorical_confidence,首版聚焦崩滑体入湖
 source_volume,P0,源区体积,source volume,V_s,float,m3,input,derived_or_assumed,required,greater_than_0,source_area,event,interval_or_distribution,优先敏感参数
@@ -52,6 +55,11 @@ overtopping_max_depth,P3,坝顶最大过流水深,maximum overtopping depth,h_o_
 overtopping_max_velocity,P3,坝坡最大流速,maximum overtopping velocity,u_o_max,float,m_per_s,output,simulated_or_derived,optional,greater_than_or_equal_to_0,dam_slope,event,model_and_input_uncertainty,侵蚀输入
 erosion_state,P4,坝坡侵蚀状态,erosion state,C_e,enum,none,output,simulated_rule_based_or_expert_label,required,[none|local_erosion|sustained_erosion|breach_formed|not_evaluated],dam_body,event,categorical_or_probability,首版可输出等级或概率
 erosion_probability,P4,持续侵蚀概率,probability of sustained erosion,p_e,float,probability,output,simulated_or_rule_based,optional,between_0_and_1,dam_body,event,probability_with_method,不得伪装为观测真值
+erosion_critical_shear_stress,P4,临界侵蚀剪应力,critical erosive shear stress,tau_c,float,Pa,intermediate,derived_or_calibrated,conditional,greater_than_or_equal_to_0,dam_crest,event,interval_or_distribution,首版由d50密度与内摩擦角估计
+erosion_coefficient,P4,坝料侵蚀系数,coefficient of erodibility,Kd,float,mm3_per_N_s,intermediate,derived_or_calibrated,conditional,greater_than_0,dam_body,event,interval_or_distribution,现场试验优先于经验关系
+cumulative_erosion_depth_interval,P4,累积侵蚀深度区间,cumulative erosion depth interval,d_e_interval,interval,m,output,simulated,required,lower_and_upper_nonnegative,dam_crest,event,structural_interval,下界固定坝顶上界单向降低反馈
+failure_threshold_status,P4,失稳阈值状态,instability threshold status,C_f,enum,none,output,rule_based,required,[not_reached|bracketed_uncertain|screening_threshold_exceeded|not_evaluated],dam_body,event,categorical_confidence,阈值跨越不等于完整溃口形成
+erosion_response_ts,P4,侵蚀响应过程线,erosion response time series,E_ts,time_series,m_and_Pa,output,simulated,conditional,finite,dam_crest,time_varying,structural_interval,保存剪应力与上下界累积侵蚀深度
 maximum_erosion_depth,P4,最大侵蚀深度,maximum erosion depth,d_e_max,float,m,output,simulated,optional,greater_than_or_equal_to_0,dam_body,event,ensemble_or_interval,高保真复核变量
 eroded_volume,P4,侵蚀体积,eroded volume,V_er,float,m3,output,simulated,optional,greater_than_or_equal_to_0,dam_body,event,ensemble_or_interval,需保存时间窗口
 breach_formed,P4,是否形成溃口,breach formed,C_b,boolean,none,output,simulated_or_rule_based,required,[true|false|null],dam_body,event,probability_or_confidence,与漫顶状态分离

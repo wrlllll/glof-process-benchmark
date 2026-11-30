@@ -4,16 +4,17 @@
 
 ## 当前状态
 
-- 当前阶段：S1、S2、S3-P1、S3-P2 和 S3-P3 v0.1 已完成，S3 继续推进；
-- 已完成：研究计划、核心论文精读、59 个过程变量、状态约束、模型注册表、场景 Schema和最小软件闭环；
+- 当前阶段：S1、S2 和 S3-P1—P4 v0.1 已完成，进入全过程反事实与可视化；
+- 已完成：研究计划、核心论文精读、67 个过程变量、状态约束、模型注册表、场景 Schema和低成本弱耦合闭环；
 - 自动校验：合法场景通过，5 类非法场景均被正确拒绝；
-- 软件验证：P0—P4 全部可运行，27 项自动测试通过；
+- 软件验证：P0—P4 全部可运行，34 项自动测试通过；
 - 已接入首个有文献依据的低成本物理模块：P3 宽顶堰漫顶适配器；
 - P3 参数包络与速度水头消融已完成，10 次运行和 7 项检查全部通过；
 - 已接入 P1 Heller–Hager 近场初始涌浪适配器，并完成八项有效域检查；
 - 已接入 P2 VAW 211 三维径向传播适配器，并完成五项有效域检查及坝前时序闭合；
-- P1—P2—P3 已连续驱动；P0/P4 仍为 toy，尚未形成完整物理闭环；
-- 下一任务：为 P4 接入避免确定性伪标签的侵蚀响应方法。
+- 已接入 P4 超临界剪应力累积侵蚀筛选器，以结构区间和阈值状态替代确定性溃口伪标签；
+- P0 作为场景输入边界，P1—P4 已连续驱动；该闭环仍是降阶筛选链，不是场址高保真危险性真值；
+- 下一任务：完成湖面降低反事实，再把 P0—P4 映射到可追溯时序可视化。
 
 ## 快速入口
 
@@ -59,6 +60,10 @@
 - [S3-P2 方法、域与验证](artifacts/s3/P2_radial_propagation_adapter_v0.1.md)
 - [P1—P2—P3 联动演示](scripts/run_s3_p1_p2_p3_demo.py)
 - [S3-P2 自动测试](tests/test_s3_p2_propagation.py)
+- [P4 方法三段式扫描](literature/P4_method_three_way_scan_v0.1.md)
+- [S3-P4 方法、域与验证](artifacts/s3/P4_excess_shear_erosion_adapter_v0.1.md)
+- [P1—P4 连续演示](scripts/run_s3_p1_p2_p3_p4_demo.py)
+- [S3-P4 自动测试](tests/test_s3_p4_erosion.py)
 - [P1 效果可视化面板](visualization/outputs/p1_effect_overview_v0.1.png)
 - [P1 可视化底层数据](visualization/outputs/p1_effect_summary_v0.1.json)
 - [P1—P2—P3 联动面板](visualization/outputs/p1_p2_p3_effect_overview_v0.1.png)
@@ -96,6 +101,7 @@ python scripts/run_s3_p3_demo.py
 python scripts/run_s3_p3_sensitivity.py
 python scripts/run_s3_p1_p3_demo.py
 python scripts/run_s3_p1_p2_p3_demo.py
+python scripts/run_s3_p1_p2_p3_p4_demo.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```
@@ -113,6 +119,6 @@ python visualization/render_p1_p2_p3_effect.py
 
 S3 当前继续完成：
 
-1. 接入 P4 侵蚀响应并避免确定性伪标签；
-2. 对 P1—P2 的衰减、到达时间和时序闭合做参数包络及高保真反证；
-3. 完成弱耦合 P0—P4 真实闭环后，再进入批量情景库。
+1. 构造湖面降低反事实，检查 P2—P4 的方向一致性与阈值变化；
+2. 对 P1—P4 的关键参数做包络及高保真反证；
+3. 建立全过程时序可视化与帧级 provenance 后，再进入批量情景库。

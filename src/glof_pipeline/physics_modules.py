@@ -34,6 +34,11 @@ VAW_204_REFERENCE = (
 HELLER_SPINNEKEN_2015_REFERENCE = (
     "https://doi.org/10.1016/j.coastaleng.2015.06.006"
 )
+ZHOU_2026_MORAINE_EROSION_REFERENCE = (
+    "https://doi.org/10.1007/s12665-026-12951-z"
+)
+CHANG_ZHANG_2010_REFERENCE = "https://doi.org/10.5194/nhess-10-933-2010"
+BALMFORTH_2008_REFERENCE = "https://doi.org/10.1029/2007JF000756"
 
 
 class HellerHagerP1Module(BaseProcessModule):
@@ -804,4 +809,429 @@ class BroadCrestedWeirP3Module(BaseProcessModule):
             ],
         }
         return outputs, uncertainty, applicability, warnings
+
+
+class ExcessShearErosionP4Module(BaseProcessModule):
+    """Screen cumulative crest erosion without asserting deterministic breach.
+
+    The adapter follows the excess-shear erosion law used by Zhou et al. (2026)
+    for surge-wave overtopping of non-ice-cored moraine dams.  It brackets
+    structural feedback with a fixed-crest lower path and a one-way
+    crest-lowering upper path.  Crossing the freeboard threshold indicates
+    possible hydraulic instability, not a simulated final breach.
+    """
+
+    stage = "P4"
+    module_id = "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1"
+    label_semantics = "erosion_depth_interval_and_instability_screen_not_breach_truth"
+    evidence = [
+        {
+            "source_id": "ZHOU2026_MORAINE_EROSION",
+            "source_type": "peer_reviewed_primary_flume_study",
+            "uri": ZHOU_2026_MORAINE_EROSION_REFERENCE,
+            "supports": "Excess-shear erosion law, surge-wave velocity relation, and cumulative failure threshold",
+        },
+        {
+            "source_id": "CHANG_ZHANG2010",
+            "source_type": "peer_reviewed_primary_model_and_field_study",
+            "uri": CHANG_ZHANG_2010_REFERENCE,
+            "supports": "Material-based erodibility and critical-shear relations with units",
+        },
+        {
+            "source_id": "BALMFORTH2008",
+            "source_type": "peer_reviewed_primary_counterevidence",
+            "uri": BALMFORTH_2008_REFERENCE,
+            "supports": "A single overtopping wave generally does not establish moraine-dam breach",
+        },
+    ]
+
+    GRAVITY_M_S2 = 9.81
+    FIELD_MANNING_DENOMINATOR = 12.0
+    SURGE_VELOCITY_FACTOR = 2.23
+    MM3_PER_M2_TO_M = 1.0e-9
+
+    def collect_inputs(self, context: PipelineContext) -> dict[str, Any]:
+        dam = context.scenario["environment"]["dam"]
+        lake = context.scenario["environment"]["lake"]
+        return {
+            "overtopping_state": context.require_output("P3", "overtopping_state"),
+            "overtopping_discharge_ts": context.require_output(
+                "P3", "overtopping_discharge_ts"
+            ),
+            "dam_crest_elevation_m": dam["crest_elevation_m"],
+            "dam_freeboard_m": dam["freeboard_m"],
+            "dam_material_class": dam.get("material_class"),
+            "buried_ice_presence": dam.get("buried_ice_presence", "unknown"),
+            "grain_size_d50_m": dam.get("grain_size_d50_m"),
+            "saturated_density_kg_m3": dam.get("saturated_density_kg_m3"),
+            "internal_friction_angle_deg": dam.get(
+                "internal_friction_angle_deg"
+            ),
+            "void_ratio": dam.get("void_ratio"),
+            "uniformity_coefficient": dam.get("uniformity_coefficient"),
+            "material_source_type": dam.get("material_source_type", "unknown"),
+            "material_source_id": dam.get("material_source_id"),
+            "water_density_kg_m3": lake.get("water_density_kg_m3", 1000.0),
+        }
+
+    @staticmethod
+    def _finite(value: Any, name: str) -> float:
+        if value is None:
+            raise ModuleExecutionError(f"Missing required P4 material input: {name}.")
+        rendered = float(value)
+        if not math.isfinite(rendered):
+            raise ModuleExecutionError(f"{name} must be finite.")
+        return rendered
+
+    @classmethod
+    def _hydraulic_response(
+        cls,
+        depth_m: float,
+        *,
+        water_density_kg_m3: float,
+        manning_n: float,
+        critical_shear_stress_pa: float,
+        erodibility_coefficient_mm3_n_s: float,
+    ) -> tuple[float, float, float]:
+        if depth_m <= 0.0:
+            return 0.0, 0.0, 0.0
+        velocity = cls.SURGE_VELOCITY_FACTOR * math.sqrt(
+            cls.GRAVITY_M_S2 * depth_m
+        )
+        shear_stress = (
+            water_density_kg_m3
+            * cls.GRAVITY_M_S2
+            * manning_n**2
+            * velocity**2
+            / depth_m ** (1.0 / 3.0)
+        )
+        excess_shear = max(0.0, shear_stress - critical_shear_stress_pa)
+        erosion_rate = (
+            erodibility_coefficient_mm3_n_s
+            * excess_shear
+            * cls.MM3_PER_M2_TO_M
+        )
+        return shear_stress, excess_shear, erosion_rate
+
+    def _no_overtopping_result(self):
+        outputs = {
+            "erosion_state": "none",
+            "erosion_response_level": "no_hydraulic_loading",
+            "erosion_depth_interval_m": [0.0, 0.0],
+            "maximum_bed_shear_stress_interval_pa": [0.0, 0.0],
+            "failure_threshold_status": "not_reached",
+            "failure_threshold_depth_m": 0.0,
+            "breach_formed": False,
+            "erosion_probability": None,
+            "erosion_response_ts": [],
+            "label_confidence": "conditional",
+        }
+        uncertainty = {
+            "representation": "structural_interval",
+            "probability_estimated": False,
+            "reason": "No overtopping hydraulic load in the supplied P3 event.",
+        }
+        applicability = {
+            "status": "not_applicable",
+            "reason": "No overtopping occurred; material erosion parameters were not needed.",
+        }
+        warnings = [
+            "No overtopping erosion was evaluated because the P3 event contained no overtopping."
+        ]
+        return outputs, uncertainty, applicability, warnings
+
+    def run_model(self, inputs, context):
+        if inputs["overtopping_state"] == "no_overtopping":
+            return self._no_overtopping_result()
+
+        series = inputs["overtopping_discharge_ts"]
+        if not isinstance(series, list) or len(series) < 2:
+            raise ModuleExecutionError(
+                "overtopping_discharge_ts must contain at least two samples."
+            )
+
+        crest = self._finite(
+            inputs["dam_crest_elevation_m"], "dam_crest_elevation_m"
+        )
+        freeboard = self._finite(inputs["dam_freeboard_m"], "dam_freeboard_m")
+        d50 = self._finite(inputs["grain_size_d50_m"], "grain_size_d50_m")
+        soil_density = self._finite(
+            inputs["saturated_density_kg_m3"], "saturated_density_kg_m3"
+        )
+        friction_angle = self._finite(
+            inputs["internal_friction_angle_deg"],
+            "internal_friction_angle_deg",
+        )
+        void_ratio = self._finite(inputs["void_ratio"], "void_ratio")
+        uniformity = self._finite(
+            inputs["uniformity_coefficient"], "uniformity_coefficient"
+        )
+        water_density = self._finite(
+            inputs["water_density_kg_m3"], "water_density_kg_m3"
+        )
+
+        if freeboard < 0.0:
+            raise ModuleExecutionError("dam_freeboard_m cannot be negative.")
+        for name, value in {
+            "grain_size_d50_m": d50,
+            "saturated_density_kg_m3": soil_density,
+            "void_ratio": void_ratio,
+            "uniformity_coefficient": uniformity,
+            "water_density_kg_m3": water_density,
+        }.items():
+            if value <= 0.0:
+                raise ModuleExecutionError(f"{name} must be positive.")
+        if not 0.0 < friction_angle < 90.0:
+            raise ModuleExecutionError(
+                "internal_friction_angle_deg must be between 0 and 90."
+            )
+
+        domain_checks = {
+            "noncohesive_material": {
+                "value": inputs["dam_material_class"],
+                "expected": "noncohesive",
+                "in_domain": inputs["dam_material_class"] == "noncohesive",
+            },
+            "no_buried_ice": {
+                "value": inputs["buried_ice_presence"],
+                "expected": "absent",
+                "in_domain": inputs["buried_ice_presence"] == "absent",
+            },
+            "soil_denser_than_water": {
+                "value": soil_density,
+                "minimum_exclusive": water_density,
+                "in_domain": soil_density > water_density,
+            },
+            "uniformity_coefficient": {
+                "value": uniformity,
+                "minimum": 1.0,
+                "in_domain": uniformity >= 1.0,
+            },
+        }
+        all_in_domain = all(check["in_domain"] for check in domain_checks.values())
+        if not all_in_domain:
+            failed = [
+                name for name, check in domain_checks.items() if not check["in_domain"]
+            ]
+            outputs = {
+                "erosion_state": "not_evaluated",
+                "erosion_response_level": "outside_model_domain",
+                "erosion_depth_interval_m": None,
+                "failure_threshold_status": "not_evaluated",
+                "breach_formed": None,
+                "erosion_probability": None,
+                "label_confidence": "insufficient",
+            }
+            uncertainty = {
+                "representation": "not_evaluated",
+                "probability_estimated": False,
+                "unknown_or_unsupported_mechanisms": failed,
+            }
+            applicability = {
+                "status": "out_of_domain",
+                "domain_checks": domain_checks,
+                "not_validated_for": [
+                    "cohesive_material",
+                    "ice_cored_moraine",
+                    "soil_density_not_exceeding_water_density",
+                ],
+            }
+            warnings = [
+                "P4 was not evaluated outside its noncohesive, non-ice-cored material domain.",
+                "Out-of-domain P4 conditions: " + ", ".join(failed),
+            ]
+            return outputs, uncertainty, applicability, warnings
+
+        manning_n = d50 ** (1.0 / 6.0) / self.FIELD_MANNING_DENOMINATOR
+        critical_shear = (
+            (2.0 / 3.0)
+            * self.GRAVITY_M_S2
+            * d50
+            * (soil_density - water_density)
+            * math.tan(math.radians(friction_angle))
+        )
+        erodibility = 20075.0 * void_ratio**4.77 * uniformity ** (-0.76)
+
+        normalized: list[dict[str, float]] = []
+        previous_time: float | None = None
+        for point in series:
+            time_s = self._finite(point.get("time_s"), "overtopping time_s")
+            if previous_time is not None and time_s <= previous_time:
+                raise ModuleExecutionError(
+                    "overtopping_discharge_ts time_s values must be strictly increasing."
+                )
+            previous_time = time_s
+            water_level = self._finite(
+                point.get("water_level_elevation_m"),
+                "water_level_elevation_m",
+            )
+            normalized.append(
+                {
+                    "time_s": time_s,
+                    "signed_overtopping_depth_m": water_level - crest,
+                }
+            )
+
+        lower_depth = 0.0
+        upper_depth = 0.0
+        effective_erosion_duration = 0.0
+        response_series: list[dict[str, float]] = []
+        maximum_lower_shear = 0.0
+        maximum_upper_shear = 0.0
+
+        def response(depth: float) -> tuple[float, float, float]:
+            return self._hydraulic_response(
+                depth,
+                water_density_kg_m3=water_density,
+                manning_n=manning_n,
+                critical_shear_stress_pa=critical_shear,
+                erodibility_coefficient_mm3_n_s=erodibility,
+            )
+
+        first_signed = normalized[0]["signed_overtopping_depth_m"]
+        first_lower = response(max(0.0, first_signed))
+        first_upper = response(max(0.0, first_signed + upper_depth))
+        response_series.append(
+            {
+                "time_s": round(normalized[0]["time_s"], 6),
+                "signed_overtopping_depth_m": round(first_signed, 9),
+                "bed_shear_stress_lower_pa": round(first_lower[0], 6),
+                "bed_shear_stress_upper_pa": round(first_upper[0], 6),
+                "cumulative_erosion_lower_m": 0.0,
+                "cumulative_erosion_upper_m": 0.0,
+            }
+        )
+
+        for left, right in zip(normalized, normalized[1:]):
+            delta_t = right["time_s"] - left["time_s"]
+            left_lower = response(
+                max(0.0, left["signed_overtopping_depth_m"])
+            )
+            right_lower = response(
+                max(0.0, right["signed_overtopping_depth_m"])
+            )
+            lower_increment = 0.5 * delta_t * (left_lower[2] + right_lower[2])
+            lower_depth += lower_increment
+
+            left_upper_depth = max(
+                0.0, left["signed_overtopping_depth_m"] + upper_depth
+            )
+            left_upper = response(left_upper_depth)
+            predicted_upper_depth = upper_depth + left_upper[2] * delta_t
+            right_upper_depth = max(
+                0.0,
+                right["signed_overtopping_depth_m"] + predicted_upper_depth,
+            )
+            right_upper = response(right_upper_depth)
+            upper_increment = 0.5 * delta_t * (left_upper[2] + right_upper[2])
+            upper_depth += upper_increment
+
+            if left_upper[1] > 0.0 or right_upper[1] > 0.0:
+                effective_erosion_duration += delta_t
+            maximum_lower_shear = max(
+                maximum_lower_shear, left_lower[0], right_lower[0]
+            )
+            maximum_upper_shear = max(
+                maximum_upper_shear, left_upper[0], right_upper[0]
+            )
+            response_series.append(
+                {
+                    "time_s": round(right["time_s"], 6),
+                    "signed_overtopping_depth_m": round(
+                        right["signed_overtopping_depth_m"], 9
+                    ),
+                    "bed_shear_stress_lower_pa": round(right_lower[0], 6),
+                    "bed_shear_stress_upper_pa": round(right_upper[0], 6),
+                    "cumulative_erosion_lower_m": round(lower_depth, 12),
+                    "cumulative_erosion_upper_m": round(upper_depth, 12),
+                }
+            )
+
+        if lower_depth >= freeboard:
+            threshold_status = "screening_threshold_exceeded"
+        elif upper_depth >= freeboard:
+            threshold_status = "bracketed_uncertain"
+        else:
+            threshold_status = "not_reached"
+
+        if upper_depth <= 0.0:
+            erosion_state = "none"
+            response_level = "below_critical_shear"
+        elif threshold_status == "not_reached":
+            erosion_state = "local_erosion"
+            response_level = "effective_erosion_below_instability_threshold"
+        else:
+            erosion_state = "sustained_erosion"
+            response_level = "instability_threshold_reached_or_bracketed"
+
+        outputs = {
+            "erosion_state": erosion_state,
+            "erosion_response_level": response_level,
+            "erosion_depth_interval_m": [
+                round(lower_depth, 9),
+                round(upper_depth, 9),
+            ],
+            "maximum_bed_shear_stress_interval_pa": [
+                round(maximum_lower_shear, 6),
+                round(maximum_upper_shear, 6),
+            ],
+            "critical_shear_stress_pa": round(critical_shear, 6),
+            "erodibility_coefficient_mm3_n_s": round(erodibility, 6),
+            "manning_roughness_s_m_one_third": round(manning_n, 9),
+            "effective_erosion_duration_s": round(
+                effective_erosion_duration, 6
+            ),
+            "failure_threshold_status": threshold_status,
+            "failure_threshold_depth_m": round(freeboard, 6),
+            "breach_formed": None,
+            "erosion_probability": None,
+            "erosion_response_ts": response_series,
+            "label_confidence": "low",
+        }
+        uncertainty = {
+            "representation": "structural_interval",
+            "probability_estimated": False,
+            "lower_bound_semantics": "fixed_initial_crest_no_erosion_feedback",
+            "upper_bound_semantics": "one_way_crest_lowering_feedback_without_breach_hydraulics",
+            "material_source_type": inputs["material_source_type"],
+            "material_source_id": inputs["material_source_id"],
+            "dominant_unresolved_processes": [
+                "reflected_multi_wave_loading",
+                "lateral_gully_widening",
+                "headcut_migration_and_slope_collapse",
+                "lake_drawdown_and_breach_discharge_feedback",
+                "depth_varying_material_erodibility",
+            ],
+        }
+        applicability = {
+            "status": "in_domain",
+            "intended_use": "erosion_screening_and_benchmark_scenario_labels",
+            "domain_checks": domain_checks,
+            "conditions": [
+                "noncohesive_moraine_material",
+                "no_buried_ice",
+                "surge_overtopping_depth_time_series_available",
+                "field_scale_manning_denominator_12",
+            ],
+            "not_validated_for": [
+                "cohesive_or_ice_cored_dams",
+                "final_breach_geometry_or_outflow_hydrograph",
+                "deterministic_breach_probability",
+                "site_calibrated_hazard_prediction",
+            ],
+        }
+        warnings = [
+            "The erosion interval is a screening bracket, not a calibrated confidence interval.",
+            "Breach formation is deliberately left null because lateral widening, headcut migration, and breach hydraulics are not simulated.",
+            "The current P2 event omits reflected waves, although experiments show that repeated overtopping can control moraine-dam failure.",
+            "Material relations transferred from landslide-dam and flume studies require site-specific verification.",
+        ]
+        return outputs, uncertainty, applicability, warnings
+
+    def result_status(self, outputs, uncertainty, applicability):
+        if applicability.get("status") == "out_of_domain":
+            return StageStatus.OUT_OF_DOMAIN
+        if applicability.get("status") == "not_applicable":
+            return StageStatus.NOT_APPLICABLE
+        return StageStatus.SUCCEEDED
 

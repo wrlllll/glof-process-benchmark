@@ -145,6 +145,16 @@
             "impact_to_dam_distance_m": {"type": "number", "exclusiveMinimum": 0},
             "wave_propagation_angle_deg": {"type": "number", "minimum": -90, "maximum": 90},
             "downstream_slope_deg": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 90},
+            "grain_size_d50_m": {"type": "number", "exclusiveMinimum": 0},
+            "saturated_density_kg_m3": {"type": "number", "exclusiveMinimum": 0},
+            "internal_friction_angle_deg": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 90},
+            "void_ratio": {"type": "number", "exclusiveMinimum": 0},
+            "uniformity_coefficient": {"type": "number", "minimum": 1},
+            "material_source_type": {
+              "type": "string",
+              "enum": ["observed", "derived", "assumed", "simulated", "calibrated", "expert_label"]
+            },
+            "material_source_id": {"type": ["string", "null"]},
             "material_class": {
               "type": "string",
               "enum": ["noncohesive", "mixed", "cohesive", "ice_cored", "unknown"]

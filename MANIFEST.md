@@ -67,3 +67,12 @@
 | 2026-11-30 23:55 | data-analytics:visualize-data + direct implementation | visualization/render_p1_p2_p3_effect.py | visualization | P1衰减、坝前过程线与P3漫顶联动脚本 |
 | 2026-11-30 23:55 | generated visualization | visualization/outputs/p1_p2_p3_effect_overview_v0.1.png | visualization | P1—P2—P3联动效果面板 |
 | 2026-11-30 23:55 | generated visualization | visualization/outputs/p1_p2_p3_effect_summary_v0.1.json | data | 联动面板底层定量数据、闭合与语义 |
+| 2026-11-30 23:58 | deep-research three-way-scan | literature/P4_method_three_way_scan_v0.1.md | research | P4侵蚀方法、参数来源、反证与实现选择 |
+| 2026-11-30 23:58 | direct implementation | artifacts/s1/scenario_schema_v0.1.json | implementation | 增加P4坝料抗蚀输入字段 |
+| 2026-11-30 23:58 | direct implementation | artifacts/s1/process_variables_v0.1.csv | implementation | 增加P4抗蚀参数、侵蚀区间与阈值状态，变量扩展至67项 |
+| 2026-11-30 23:58 | direct implementation | src/glof_pipeline/physics_modules.py | implementation | P4超临界剪应力累积侵蚀筛选器 |
+| 2026-11-30 23:58 | direct implementation | tests/test_s3_p4_erosion.py | validation | P4公式、域、方向性、阈值语义与全链测试 |
+| 2026-11-30 23:58 | direct implementation | scripts/run_s3_p1_p2_p3_p4_demo.py | implementation | P1—P4低成本弱耦合闭环演示 |
+| 2026-11-30 23:58 | research synthesis | artifacts/s3/P4_excess_shear_erosion_adapter_v0.1.md | research/implementation | P4公式、单位、区间、结果与限制说明 |
+| 2026-11-30 23:58 | experiment synthesis | artifacts/s3/findings.md | findings | P4侵蚀筛选结果与后续反事实含义 |
+| 2026-11-30 23:58 | experiment tracking | refine-logs/EXPERIMENT_LOG.md | tracking | P4适配器与P1—P4闭环实验日志 |

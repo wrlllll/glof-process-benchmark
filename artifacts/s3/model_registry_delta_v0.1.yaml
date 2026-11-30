@@ -1,6 +1,6 @@
 schema_version: "0.1"
 created_at: "2026-11-30T23:45:00+08:00"
-scope: "S3 reduced-order P1, P2, and P3 physical adapters"
+scope: "S3 reduced-order P1, P2, P3, and P4 physical/screening adapters"
 
 models:
   - model_id: P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1
@@ -169,4 +169,71 @@ models:
         type: peer_reviewed_primary_study
         doi: 10.1016/j.enggeo.2022.106763
     label_semantics: reduced_order_physics_estimate_not_validated_hazard_truth
+
+  - model_id: P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1
+    stage: P4
+    status: implemented
+    method_class: excess_shear_cumulative_erosion_screen
+    equations:
+      erosion_rate: "E = Kd * max(tau - tau_c, 0)"
+      bed_shear: "tau = rho_w * g * n^2 * v^2 / R^(1/3)"
+      surge_velocity: "v = 2.23 * sqrt(g * DeltaH)"
+      manning_roughness: "n = d50^(1/6) / 12"
+      erodibility: "Kd = 20075 * e^4.77 * Cu^(-0.76)"
+      critical_shear: "tau_c = (2/3) * g * d50 * (rho_s-rho_w) * tan(phi)"
+      screening_threshold: "cumulative_erosion_depth >= initial_freeboard"
+    inputs:
+      - overtopping_state
+      - overtopping_discharge_ts
+      - dam_crest_elevation_m
+      - dam_freeboard_m
+      - dam_material_class
+      - buried_ice_presence
+      - grain_size_d50_m
+      - saturated_density_kg_m3
+      - internal_friction_angle_deg
+      - void_ratio
+      - uniformity_coefficient
+      - water_density_kg_m3
+    outputs:
+      - erosion_state
+      - erosion_depth_interval_m
+      - maximum_bed_shear_stress_interval_pa
+      - critical_shear_stress_pa
+      - erodibility_coefficient_mm3_n_s
+      - failure_threshold_status
+      - breach_formed
+      - erosion_response_ts
+    interval_semantics:
+      lower: fixed_initial_crest_no_erosion_feedback
+      upper: one_way_crest_lowering_feedback_without_breach_hydraulics
+      probability_estimated: false
+    reference_domain:
+      material_class: noncohesive
+      buried_ice_presence: absent
+      soil_density_condition: rho_s_greater_than_rho_w
+      intended_use: screening_and_benchmark_scenario_labels
+    assumptions:
+      - wide_shallow_crest_flow
+      - field_scale_manning_denominator_12
+      - material_properties_uniform_with_depth
+      - one_way_or_no_crest_lowering_feedback
+    excluded_processes:
+      - reflected_multi_wave_loading
+      - cohesive_or_ice_cored_failure
+      - lateral_gully_widening
+      - headcut_migration_and_slope_collapse
+      - lake_drawdown_and_breach_outflow_feedback
+      - final_breach_geometry_and_hydrograph
+    evidence:
+      - source_id: ZHOU2026_MORAINE_EROSION
+        type: peer_reviewed_primary_flume_study
+        doi: 10.1007/s12665-026-12951-z
+      - source_id: CHANG_ZHANG2010
+        type: peer_reviewed_primary_model_and_field_study
+        doi: 10.5194/nhess-10-933-2010
+      - source_id: BALMFORTH2008
+        type: peer_reviewed_primary_counterevidence
+        doi: 10.1029/2007JF000756
+    label_semantics: erosion_depth_interval_and_instability_screen_not_breach_truth
 

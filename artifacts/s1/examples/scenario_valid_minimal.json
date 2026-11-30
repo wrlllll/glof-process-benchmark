@@ -28,8 +28,15 @@
       "impact_to_dam_distance_m": 1000.0,
       "wave_propagation_angle_deg": 0.0,
       "downstream_slope_deg": 20.0,
-      "material_class": "unknown",
-      "buried_ice_presence": "unknown"
+      "material_class": "noncohesive",
+      "buried_ice_presence": "absent",
+      "grain_size_d50_m": 0.00557,
+      "saturated_density_kg_m3": 1870.0,
+      "internal_friction_angle_deg": 35.0,
+      "void_ratio": 0.7,
+      "uniformity_coefficient": 27.77,
+      "material_source_type": "assumed",
+      "material_source_id": "ZHOU2026_LAB_ANALOGUE_NOT_SITE_OBSERVATION"
     }
   },
   "trigger": {

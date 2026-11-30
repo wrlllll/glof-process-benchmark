@@ -6,14 +6,15 @@
 
 - S1 过程知识与数据规范已完成；
 - S2 最小软件闭环已完成，P0—P4 可以一条命令运行；
-- 已建立 P0—P4 的 59 个过程变量、10 条状态约束和 7 个候选/参考模型；
+- 已建立 P0—P4 的 67 个过程变量、10 条状态约束和 7 个候选/参考模型；
 - 已建立场景 JSON Schema、合法示例和 5 类非法场景测试；
 - 已实现模块替换、上游失败传播、逐阶段 provenance 和统一时间快照；
 - S3-P3 v0.1 已完成：接入有文献依据的宽顶堰漫顶适配器，显式记录公式、适用域和不确定性；
 - S3-P1 v0.1 已完成：接入 Heller–Hager 近场初始涌浪适配器和八项有效域检查；
 - S3-P2 v0.1 已完成：接入 VAW 211 三维径向传播关系及可替换的坝前时序闭合；
-- P1—P2—P3 已由物理适配器连续驱动，P0/P4 仍为 toy，当前仍是 mixed-fidelity 流程；
-- 当前自动测试 27/27 通过，下一步是 P4 概率/区间型侵蚀响应。
+- S3-P4 v0.1 已完成：接入超临界剪应力累积侵蚀筛选器，以结构区间表达侵蚀深度且不伪造溃口概率；
+- P0 作为场景边界，P1—P4 已连续驱动形成首个低成本弱耦合闭环；
+- 当前自动测试 34/34 通过，下一步是湖面降低反事实与全过程可视化。
 
 ## 入口
 
@@ -25,6 +26,7 @@
 - [S3 低成本物理适配器总览](artifacts/s3/README.md)
 - [S3-P1 初始涌浪适配器](artifacts/s3/P1_impulse_adapter_v0.1.md)
 - [S3-P2 径向传播适配器](artifacts/s3/P2_radial_propagation_adapter_v0.1.md)
+- [S3-P4 累积侵蚀筛选器](artifacts/s3/P4_excess_shear_erosion_adapter_v0.1.md)
 - [P1 效果可视化](visualization/outputs/p1_effect_overview_v0.1.png)
 - [P1—P2—P3 联动面板](visualization/outputs/p1_p2_p3_effect_overview_v0.1.png)
 - [核心论文精读与过程矩阵](outputs/研究内容1_核心论文精读与过程矩阵_v0.1.md)
@@ -44,6 +46,7 @@ python scripts/run_s2_demo.py
 python scripts/run_s3_p3_demo.py
 python scripts/run_s3_p1_p3_demo.py
 python scripts/run_s3_p1_p2_p3_demo.py
+python scripts/run_s3_p1_p2_p3_p4_demo.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```
