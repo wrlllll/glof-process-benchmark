@@ -21,6 +21,8 @@
 ### 研究方案与文献
 
 - [项目总体说明](PROJECT_OVERVIEW.md)
+- [总体规划与当前进度](PROJECT_ROADMAP.md)
+- [原型论文与技术依据](literature/PROTOTYPE_PAPERS.md)
 - [工作计划与首轮文献清单](outputs/研究内容1_工作计划与首轮文献清单.md)
 - [核心论文精读与过程矩阵](outputs/研究内容1_核心论文精读与过程矩阵_v0.1.md)
 

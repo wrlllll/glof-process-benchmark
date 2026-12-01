@@ -19,9 +19,11 @@
 ## 入口
 
 - [项目总体说明](PROJECT_OVERVIEW.md)
+- [总体规划与当前进度](PROJECT_ROADMAP.md)
 - [完整工作区导航](WORKSPACE.md)
 - [研究执行计划](refine-logs/EXPERIMENT_PLAN.md)
 - [当前任务跟踪表](refine-logs/EXPERIMENT_TRACKER.md)
+- [原型论文与技术依据](literature/PROTOTYPE_PAPERS.md)
 - [S1 规范说明](artifacts/s1/README.md)
 - [S2 最小软件闭环](artifacts/s2/README.md)
 - [S3 低成本物理适配器总览](artifacts/s3/README.md)
