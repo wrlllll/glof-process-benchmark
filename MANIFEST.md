@@ -76,3 +76,4 @@
 | 2026-11-30 23:58 | research synthesis | artifacts/s3/P4_excess_shear_erosion_adapter_v0.1.md | research/implementation | P4公式、单位、区间、结果与限制说明 |
 | 2026-11-30 23:58 | experiment synthesis | artifacts/s3/findings.md | findings | P4侵蚀筛选结果与后续反事实含义 |
 | 2026-11-30 23:58 | experiment tracking | refine-logs/EXPERIMENT_LOG.md | tracking | P4适配器与P1—P4闭环实验日志 |
+| 2026-12-01 00:00 | direct synthesis | PROJECT_OVERVIEW.md | documentation | 项目定位、P0—P4闭环、贡献边界、Benchmark衔接与后续路线总体说明 |

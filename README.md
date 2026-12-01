@@ -18,6 +18,7 @@
 
 ## 入口
 
+- [项目总体说明](PROJECT_OVERVIEW.md)
 - [完整工作区导航](WORKSPACE.md)
 - [研究执行计划](refine-logs/EXPERIMENT_PLAN.md)
 - [当前任务跟踪表](refine-logs/EXPERIMENT_TRACKER.md)
