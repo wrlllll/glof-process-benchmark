@@ -8,6 +8,12 @@ from .executor import (
     build_hybrid_p3_pipeline,
     build_toy_pipeline,
 )
+from .counterfactual import (
+    compare_lake_level_lowering_pair,
+    create_lake_level_lowering_scenario,
+    materialize_executed_scenario,
+    run_lake_level_lowering_pair,
+)
 from .physics_modules import (
     BroadCrestedWeirP3Module,
     ExcessShearErosionP4Module,
@@ -25,6 +31,10 @@ __all__ = [
     "PipelineExecutor",
     "PipelineRunResult",
     "StageStatus",
+    "compare_lake_level_lowering_pair",
+    "create_lake_level_lowering_scenario",
+    "materialize_executed_scenario",
+    "run_lake_level_lowering_pair",
     "build_hybrid_p1_p2_p3_p4_pipeline",
     "build_hybrid_p1_p2_p3_pipeline",
     "build_hybrid_p1_p3_pipeline",

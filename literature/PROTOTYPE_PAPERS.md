@@ -2,7 +2,7 @@
 
 版本：v0.1
 
-更新日期：2026-12-01
+更新日期：2026-12-03
 
 范围：P0—P4 过程链、反事实场景、provenance、质量控制和高保真复核
 
@@ -150,12 +150,12 @@ P3 的案例语义同时参考 [Somos-Valenzuela et al. (2016)](https://doi.org/
 
 | 来源 | 状态 | 对后续任务的作用 |
 |---|---|---|
-| [Sattar et al. (2023), *Modeling Potential Glacial Lake Outburst Flood Process Chains and Effects From Artificial Lake-Level Lowering at Gepang Gath Lake*](https://doi.org/10.1029/2022JF006826) | REFERENCE | R013 湖面降低反事实的直接案例；支持 L0/L10/L30 这类配对干预设计 |
+| [Sattar et al. (2023), *Modeling Potential Glacial Lake Outburst Flood Process Chains and Effects From Artificial Lake-Level Lowering at Gepang Gath Lake*](https://doi.org/10.1029/2022JF006826) | REFERENCE / IMPLEMENTED | R013 湖面降低反事实的直接案例；其配对干预设计已进入场景生成器，具体模型和参数未照搬 |
 | [Rinzin et al. (2025), *Exploring implications of input parameter uncertainties in GLOF modelling results using r.avaflow*](https://doi.org/10.5194/nhess-25-1841-2025) | REFERENCE | R017—R019 参数优先级；84 次模拟显示入湖体积、DEM、源区、夹带系数和基底摩擦角是重要敏感项 |
 | [Mergili et al. (2020), *Reconstruction of the 1941 GLOF process chain at Lake Palcacocha*](https://doi.org/10.5194/hess-24-93-2020) | REFERENCE | 历史回算与模型等效性参照；提醒回算参数不能无提示迁移到前向场景 |
-| [Reichert et al. (2024), *Metamorphic testing of machine learning and conceptual hydrologic models*](https://doi.org/10.5194/hess-28-2505-2024) | METHOD | R013/R019 方向性测试；在缺少真值时检查输入变换和预期响应是否一致 |
+| [Reichert et al. (2024), *Metamorphic testing of machine learning and conceptual hydrologic models*](https://doi.org/10.5194/hess-28-2505-2024) | METHOD / IMPLEMENTED | R013/R019 方向性测试；R013 已用 metamorphic relations 检查 P1 不变及 P2—P4 非恶化 |
 
-R013 应优先借鉴 Sattar et al. (2023) 的湖面降低场景组织方式，借鉴 Reichert et al. (2024) 的 metamorphic testing 思想，但不直接复制其具体模型或评价指标。
+R013 已借鉴 Sattar et al. (2023) 的湖面降低配对场景组织方式和 Reichert et al. (2024) 的 metamorphic testing 思想，但没有复制其具体模型或评价指标。当前实现是固定湖容和冲击水深的受控反事实，后续仍需加入真实湖盆高程—面积—体积关系。
 
 ## 8. Provenance 与多保真方法
 
@@ -177,7 +177,7 @@ R013 应优先借鉴 Sattar et al. (2023) 的湖面降低场景组织方式，�
 | Zhou et al. (2026)＋Chang & Zhang (2010) | P4 | `src/glof_pipeline/physics_modules.py::ExcessShearErosionP4Module` |
 | Balmforth et al. (2008) | P4 标签边界 | `artifacts/s3/P4_excess_shear_erosion_adapter_v0.1.md` |
 | Somos-Valenzuela et al. (2016) | 原型案例与状态语义 | `outputs/研究内容1_核心论文精读与过程矩阵_v0.1.md` |
-| Sattar et al. (2023)＋Reichert et al. (2024) | R013/R019 | 待新增反事实生成和方向性测试 |
+| Sattar et al. (2023)＋Reichert et al. (2024) | R013/R019 | `src/glof_pipeline/counterfactual.py`、`tests/test_s3_counterfactual.py` |
 | Rinzin et al. (2025) | R017/R018 | 待新增参数采样与临界搜索 |
 | Khan et al. (2019) | provenance | `src/glof_pipeline/` 的运行记录与逐阶段 JSON |
 | Peherstorfer et al. (2018)＋r.avaflow v4 | R020 | 待新增高保真抽样复核 |

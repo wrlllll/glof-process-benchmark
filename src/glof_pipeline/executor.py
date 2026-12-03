@@ -24,6 +24,13 @@ class PipelineConfigurationError(ValueError):
     pass
 
 
+BLOCKING_STAGE_STATUSES = {
+    StageStatus.FAILED,
+    StageStatus.INSUFFICIENT_INPUT,
+    StageStatus.OUT_OF_DOMAIN,
+}
+
+
 class PipelineExecutor:
     def __init__(
         self,
@@ -97,13 +104,18 @@ class PipelineExecutor:
                 result = module.execute(context)
             context.results[module.stage] = result
             write_json(run_dir / "stages" / f"{module.stage}.json", result.to_dict())
-            if result.status is not StageStatus.SUCCEEDED:
+            if result.status in BLOCKING_STAGE_STATUSES:
                 failure_seen = True
 
         physical_timeline = self._build_physical_timeline(context)
         write_json(run_dir / "snapshots" / "process_timeline.json", physical_timeline)
 
         run_status = "succeeded" if not failure_seen else "failed"
+        non_applicable_stages = [
+            stage
+            for stage, result in context.results.items()
+            if result.status is StageStatus.NOT_APPLICABLE
+        ]
         module_label_semantics = {
             stage: result.provenance.get("label_semantics", "unknown")
             for stage, result in context.results.items()
@@ -113,6 +125,14 @@ class PipelineExecutor:
             "scenario_id": scenario_id,
             "run_id": run_id,
             "status": run_status,
+            "completion_semantics": (
+                "completed_with_non_applicable_stages"
+                if non_applicable_stages and not failure_seen
+                else "all_stages_succeeded"
+                if not failure_seen
+                else "blocked_by_stage_failure"
+            ),
+            "non_applicable_stages": non_applicable_stages,
             "seed": seed,
             "started_at": run_started_at,
             "completed_at": utc_now(),

@@ -14,6 +14,7 @@
 - `tests/test_s3_p1_impulse.py`
 - `tests/test_s3_p2_propagation.py`
 - `tests/test_s3_p4_erosion.py`
+- `tests/test_s3_counterfactual.py`
 - `tests/test_s3_p3_overtopping.py`
 - `artifacts/s3/P1_impulse_adapter_v0.1.md`
 - `artifacts/s3/P2_radial_propagation_adapter_v0.1.md`
@@ -22,6 +23,8 @@
 - `artifacts/s3/p3_sensitivity_plan.md`
 - `artifacts/s3/p3_sensitivity_results_v0.1.csv`
 - `artifacts/s3/p3_sensitivity_summary_v0.1.json`
+- `artifacts/s3/R013_lake_level_lowering_counterfactual_v0.1.md`
+- `artifacts/s3/counterfactual_lake_lowering_summary_v0.1.json`
 
 ## P1 方法冻结
 
@@ -105,7 +108,7 @@ P4 采用超临界剪应力侵蚀关系 `E=Kd·max(τ−τc,0)`，以 P3 的时�
 
 ## 自动验证
 
-`python -m unittest discover -s tests -v` 当前共 34 项测试全部通过，其中 P1 新增 6 项、P2 新增 7 项、P3 及其敏感性分析新增 10 项、P4 新增 7 项。P1 重点验证：
+`python -m unittest discover -s tests -v` 当前共 37 项测试全部通过，其中 P1 新增 6 项、P2 新增 7 项、P3 及其敏感性分析新增 10 项、P4 新增 7 项、R013 新增 3 项。P1 重点验证：
 
 1. 公式结果与手算一致；
 2. 八项有效域均被显式检查；
@@ -143,6 +146,12 @@ P4 基础验证包括：
 6. 阈值跨越也不伪造完整溃口或数字概率；
 7. P1—P4 可连续运行并保留逐阶段 provenance。
 
+R013 反事实验证包括：
+
+1. 生成器只改变干预描述、湖面高程及其派生超高；
+2. 非正或非有限降低量被拒绝；
+3. 双场景运行通过 13/13 项最小性和方向性检查，且导出的执行场景通过 Scenario Schema。
+
 演示命令：
 
 ```powershell
@@ -150,6 +159,7 @@ python scripts/run_s3_p1_p3_demo.py
 python scripts/run_s3_p1_p2_p3_demo.py
 python scripts/run_s3_p1_p2_p3_p4_demo.py
 python scripts/run_s3_p3_demo.py
+python scripts/run_s3_lake_level_lowering_counterfactual.py
 ```
 
 当前 P1—P2—P3 合成演示中，冲量积参数为 1.049355，P1 近场最大波高为 28.869255 m；在假定 `r=1000 m`、`γ=0°` 时，P2 坝前波高为 10.579034 m、最大增水为 8.463227 m、到达时间为 39.365958 s；P3 峰值流量为 40.46069 m³/s、漫顶体积为 95.756269 m³。传播几何和其他场址输入仍是合成假设，因此不能解释为 Palcacocha 的真实预测。
@@ -180,14 +190,18 @@ python scripts/run_s3_p3_sensitivity.py
 
 P4 另于 2026-11-30 检索 Environmental Earth Sciences、NHESS、JGR Earth Surface 和 JFM，筛选过程、候选方法与反证记录在 `literature/P4_method_three_way_scan_v0.1.md`。
 
+## R013 湖面降低反事实
+
+已完成湖面降低 5 m 的受控反事实。湖面由 4562 m 降至 4557 m，超高由 8 m 增至 13 m；P3 由脉冲漫顶转为不漫顶，P4 由局部侵蚀转为无侵蚀，13/13 项自动检查通过。这里固定了湖容、冲击点水深、湖盆几何、入湖体和模型版本，目的是隔离超高效应并验证流程方向性；它不是包含真实湖盆高程—面积—体积关系的场址预测。
+
 ## 下一步
 
-S3-P1—P4 v0.1 已完成，低成本弱耦合闭环已经建立。下一顺序为：
+S3-P1—P4 v0.1 和 R013 已完成，低成本弱耦合闭环及首个反事实对已经建立。下一顺序为：
 
-1. 以湖面降低为第一组全过程反事实，检查 P2—P4 的方向一致性和状态转换；
-2. 对 P1—P4 的关键输入与结构闭合做参数包络和高保真反证；
-3. 建立 P0—P4 同步时序可视化及帧级 provenance；
-4. 完成上述检查后再进入批量场景生成和 Benchmark 任务冻结。
+1. 建立基础场景和湖面降低场景的 P0—P4 同步时序可视化；
+2. 联动三维场景、二维过程线和过程状态图，并保存帧级 provenance；
+3. 对关键输入与结构闭合做参数包络和高保真反证；
+4. 可视化闭环后进入批量场景生成和 Benchmark 任务冻结。
 
 ## AI 使用声明
 

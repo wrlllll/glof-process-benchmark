@@ -79,3 +79,9 @@
 | 2026-12-01 00:00 | direct synthesis | PROJECT_OVERVIEW.md | documentation | 项目定位、P0—P4闭环、贡献边界、Benchmark衔接与后续路线总体说明 |
 | 2026-12-01 00:30 | direct synthesis | PROJECT_ROADMAP.md | documentation | S0—S7、M0—M6、R001—R022总体规划、当前进度与验收标准 |
 | 2026-12-01 00:30 | deep-research + direct synthesis | literature/PROTOTYPE_PAPERS.md | research/documentation | 原型论文、技术报告、实现映射、证据边界与阅读顺序总索引 |
+| 2026-12-03 11:15 | direct implementation | src/glof_pipeline/counterfactual.py | implementation | R013 湖面降低反事实生成、成对执行、方向性比较与结果物化 |
+| 2026-12-03 11:15 | direct implementation | scripts/run_s3_lake_level_lowering_counterfactual.py | implementation | R013 成对场景一键运行与产物导出 |
+| 2026-12-03 11:15 | direct validation | tests/test_s3_counterfactual.py | validation | 最小性、异常输入、方向性与 Scenario Schema 测试 |
+| 2026-12-03 11:15 | experiment run | artifacts/s3/counterfactual_lake_lowering_summary_v0.1.json | results | 5 m 湖面降低反事实 13 项自动检查报告 |
+| 2026-12-03 11:15 | experiment run | artifacts/s3/scenarios/ | results | 基线与湖面降低场景的物化执行结果 |
+| 2026-12-03 11:15 | experiment synthesis | artifacts/s3/R013_lake_level_lowering_counterfactual_v0.1.md | findings | R013 方法、结果、语义修正和边界说明 |

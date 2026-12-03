@@ -14,7 +14,8 @@
 - S3-P2 v0.1 已完成：接入 VAW 211 三维径向传播关系及可替换的坝前时序闭合；
 - S3-P4 v0.1 已完成：接入超临界剪应力累积侵蚀筛选器，以结构区间表达侵蚀深度且不伪造溃口概率；
 - P0 作为场景边界，P1—P4 已连续驱动形成首个低成本弱耦合闭环；
-- 当前自动测试 34/34 通过，下一步是湖面降低反事实与全过程可视化。
+- R013 湖面降低反事实已完成：5 m 受控降低通过 13/13 项最小性与方向性检查，P3 由脉冲漫顶转为不漫顶，P4 由局部侵蚀转为无侵蚀；
+- 当前自动测试 37/37 通过，下一步是 R014—R016 全过程可视化与帧级追溯。
 
 ## 入口
 
@@ -30,6 +31,8 @@
 - [S3-P1 初始涌浪适配器](artifacts/s3/P1_impulse_adapter_v0.1.md)
 - [S3-P2 径向传播适配器](artifacts/s3/P2_radial_propagation_adapter_v0.1.md)
 - [S3-P4 累积侵蚀筛选器](artifacts/s3/P4_excess_shear_erosion_adapter_v0.1.md)
+- [R013 湖面降低反事实](artifacts/s3/R013_lake_level_lowering_counterfactual_v0.1.md)
+- [R013 机器可读比较报告](artifacts/s3/counterfactual_lake_lowering_summary_v0.1.json)
 - [P1 效果可视化](visualization/outputs/p1_effect_overview_v0.1.png)
 - [P1—P2—P3 联动面板](visualization/outputs/p1_p2_p3_effect_overview_v0.1.png)
 - [核心论文精读与过程矩阵](outputs/研究内容1_核心论文精读与过程矩阵_v0.1.md)
@@ -50,6 +53,7 @@ python scripts/run_s3_p3_demo.py
 python scripts/run_s3_p1_p3_demo.py
 python scripts/run_s3_p1_p2_p3_demo.py
 python scripts/run_s3_p1_p2_p3_p4_demo.py
+python scripts/run_s3_lake_level_lowering_counterfactual.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```
