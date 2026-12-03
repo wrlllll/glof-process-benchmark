@@ -1,0 +1,49 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "all_critical_searches_bracketed": true,
+    "all_runs_succeeded": true,
+    "counterfactual_minimality_complete": true,
+    "directionality_consistent": true,
+    "nonempty": true,
+    "p3_state_coverage": true,
+    "p4_state_coverage": true,
+    "physical_input_unique": true,
+    "provenance_complete": true,
+    "required_fields_complete": true,
+    "scenario_hash_unique": true,
+    "scenario_id_unique": true
+  },
+  "dataset_grain": "one_row_per_executed_scenario",
+  "directionality_violations": [],
+  "limitations": [
+    "This is a deterministic stratified pilot library, not a probability sample.",
+    "Only effective entry volume and controlled lake-level lowering vary.",
+    "The physical-model limitations of P1-P4 remain unchanged."
+  ],
+  "metrics": {
+    "counterfactual_minimality_rate": 1.0,
+    "critical_search_success_rate": 1.0,
+    "directionality_violation_count": 0,
+    "duplicate_hash_rate": 0.0,
+    "duplicate_id_rate": 0.0,
+    "duplicate_physical_input_rate": 0.0,
+    "provenance_completeness_rate": 1.0,
+    "required_field_completeness_rate": 1.0,
+    "valid_run_rate": 1.0
+  },
+  "minimality_failures": [],
+  "primary_key": "scenario_id",
+  "row_count": 18,
+  "schema_version": "0.1",
+  "state_coverage": {
+    "P3": [
+      "no_overtopping",
+      "pulse_overtopping"
+    ],
+    "P4": [
+      "local_erosion",
+      "none"
+    ]
+  }
+}

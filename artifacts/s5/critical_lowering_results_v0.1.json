@@ -1,0 +1,395 @@
+[
+  {
+    "effective_entry_volume_scale": 0.75,
+    "first_no_overtopping": {
+      "lowering_m": 0.540771484375,
+      "overtopping_state": "no_overtopping",
+      "peak_discharge_m3_s": 0.0,
+      "run_status": "succeeded",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_0P540771M"
+    },
+    "interval_width_m": 0.0006103515625,
+    "iterations": [
+      {
+        "lowering_m": 0.0,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 14.410978,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75"
+      },
+      {
+        "lowering_m": 5.0,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_5M"
+      },
+      {
+        "lowering_m": 2.5,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_2P5M"
+      },
+      {
+        "lowering_m": 1.25,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_1P25M"
+      },
+      {
+        "lowering_m": 0.625,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_0P625M"
+      },
+      {
+        "lowering_m": 0.3125,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 3.950618,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_0P3125M"
+      },
+      {
+        "lowering_m": 0.46875,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 0.699013,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_0P46875M"
+      },
+      {
+        "lowering_m": 0.546875,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_0P546875M"
+      },
+      {
+        "lowering_m": 0.5078125,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 0.215802,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_0P507812M"
+      },
+      {
+        "lowering_m": 0.52734375,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 0.055697,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_0P527344M"
+      },
+      {
+        "lowering_m": 0.537109375,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 0.007668,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_0P537109M"
+      },
+      {
+        "lowering_m": 0.5419921875,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_0P541992M"
+      },
+      {
+        "lowering_m": 0.53955078125,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 0.001337,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_0P539551M"
+      },
+      {
+        "lowering_m": 0.540771484375,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_0P540771M"
+      },
+      {
+        "lowering_m": 0.5401611328125,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 0.000403,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_0P540161M"
+      }
+    ],
+    "last_overtopping": {
+      "lowering_m": 0.5401611328125,
+      "overtopping_state": "pulse_overtopping",
+      "peak_discharge_m3_s": 0.000403,
+      "run_status": "succeeded",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_0P540161M"
+    },
+    "status": "bracketed",
+    "threshold_estimate_m": 0.540771484375,
+    "threshold_interval_m": [
+      0.5401611328125,
+      0.540771484375
+    ]
+  },
+  {
+    "effective_entry_volume_scale": 1.0,
+    "first_no_overtopping": {
+      "lowering_m": 1.0760498046875,
+      "overtopping_state": "no_overtopping",
+      "peak_discharge_m3_s": 0.0,
+      "run_status": "succeeded",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_1P07605M"
+    },
+    "interval_width_m": 0.0006103515625,
+    "iterations": [
+      {
+        "lowering_m": 0.0,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 40.46069,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1"
+      },
+      {
+        "lowering_m": 5.0,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_5M"
+      },
+      {
+        "lowering_m": 2.5,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_2P5M"
+      },
+      {
+        "lowering_m": 1.25,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_1P25M"
+      },
+      {
+        "lowering_m": 0.625,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 10.979668,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_0P625M"
+      },
+      {
+        "lowering_m": 0.9375,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 1.868685,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_0P9375M"
+      },
+      {
+        "lowering_m": 1.09375,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_1P09375M"
+      },
+      {
+        "lowering_m": 1.015625,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 0.537918,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_1P01562M"
+      },
+      {
+        "lowering_m": 1.0546875,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 0.112881,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_1P05469M"
+      },
+      {
+        "lowering_m": 1.07421875,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 0.002753,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_1P07422M"
+      },
+      {
+        "lowering_m": 1.083984375,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_1P08398M"
+      },
+      {
+        "lowering_m": 1.0791015625,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_1P0791M"
+      },
+      {
+        "lowering_m": 1.07666015625,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_1P07666M"
+      },
+      {
+        "lowering_m": 1.075439453125,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 0.000496,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_1P07544M"
+      },
+      {
+        "lowering_m": 1.0760498046875,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_1P07605M"
+      }
+    ],
+    "last_overtopping": {
+      "lowering_m": 1.075439453125,
+      "overtopping_state": "pulse_overtopping",
+      "peak_discharge_m3_s": 0.000496,
+      "run_status": "succeeded",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_1P07544M"
+    },
+    "status": "bracketed",
+    "threshold_estimate_m": 1.0760498046875,
+    "threshold_interval_m": [
+      1.075439453125,
+      1.0760498046875
+    ]
+  },
+  {
+    "effective_entry_volume_scale": 1.25,
+    "first_no_overtopping": {
+      "lowering_m": 1.5155029296875,
+      "overtopping_state": "no_overtopping",
+      "peak_discharge_m3_s": 0.0,
+      "run_status": "succeeded",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_1P5155M"
+    },
+    "interval_width_m": 0.0006103515625,
+    "iterations": [
+      {
+        "lowering_m": 0.0,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 67.602451,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25"
+      },
+      {
+        "lowering_m": 5.0,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_5M"
+      },
+      {
+        "lowering_m": 2.5,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_2P5M"
+      },
+      {
+        "lowering_m": 1.25,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 4.94743,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_1P25M"
+      },
+      {
+        "lowering_m": 1.875,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_1P875M"
+      },
+      {
+        "lowering_m": 1.5625,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_1P5625M"
+      },
+      {
+        "lowering_m": 1.40625,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 1.301506,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_1P40625M"
+      },
+      {
+        "lowering_m": 1.484375,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 0.195063,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_1P48438M"
+      },
+      {
+        "lowering_m": 1.5234375,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_1P52344M"
+      },
+      {
+        "lowering_m": 1.50390625,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 0.042832,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_1P50391M"
+      },
+      {
+        "lowering_m": 1.513671875,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 0.00192,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_1P51367M"
+      },
+      {
+        "lowering_m": 1.5185546875,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_1P51855M"
+      },
+      {
+        "lowering_m": 1.51611328125,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_1P51611M"
+      },
+      {
+        "lowering_m": 1.514892578125,
+        "overtopping_state": "pulse_overtopping",
+        "peak_discharge_m3_s": 9.5e-05,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_1P51489M"
+      },
+      {
+        "lowering_m": 1.5155029296875,
+        "overtopping_state": "no_overtopping",
+        "peak_discharge_m3_s": 0.0,
+        "run_status": "succeeded",
+        "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_1P5155M"
+      }
+    ],
+    "last_overtopping": {
+      "lowering_m": 1.514892578125,
+      "overtopping_state": "pulse_overtopping",
+      "peak_discharge_m3_s": 9.5e-05,
+      "run_status": "succeeded",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_1P51489M"
+    },
+    "status": "bracketed",
+    "threshold_estimate_m": 1.5155029296875,
+    "threshold_interval_m": [
+      1.514892578125,
+      1.5155029296875
+    ]
+  }
+]

@@ -16,7 +16,8 @@
 - P0 作为场景边界，P1—P4 已连续驱动形成首个低成本弱耦合闭环；
 - R013 湖面降低反事实已完成：5 m 受控降低通过 13/13 项最小性与方向性检查，P3 由脉冲漫顶转为不漫顶，P4 由局部侵蚀转为无侵蚀；
 - R014—R016 已完成：191 帧同步三维过程场景、P2—P4 过程线、P0—P4 状态图和帧级 provenance 已形成可播放闭环；
-- 当前自动测试 41/41 通过，下一步是 R017—R019 小型场景库、临界搜索与批量反事实质量控制。
+- R017—R019 已完成：18 个分层场景全部有效，3/3 漫顶边界搜索成功，反事实最小性与 provenance 完整率均为 100%，方向性违反为 0；
+- 当前自动测试 46/46 通过，下一步是 Benchmark v0.1 任务、划分与基线。
 
 ## 入口
 
@@ -38,6 +39,9 @@
 - [交互式全过程查看器](visualization/outputs/s4_counterfactual_process_viewer_v0.1.html)
 - [全过程静态面板](visualization/outputs/s4_counterfactual_process_overview_v0.1.png)
 - [191 帧可追溯清单](visualization/outputs/s4_counterfactual_frame_manifest_v0.1.json)
+- [R017—R019 场景库与质量报告](artifacts/s5/R017_R019_scenario_library_v0.1.md)
+- [S5 场景目录 CSV](artifacts/s5/scenario_catalog_v0.1.csv)
+- [S5 机器可读质量报告](artifacts/s5/quality_report_v0.1.json)
 - [P1 效果可视化](visualization/outputs/p1_effect_overview_v0.1.png)
 - [P1—P2—P3 联动面板](visualization/outputs/p1_p2_p3_effect_overview_v0.1.png)
 - [核心论文精读与过程矩阵](outputs/研究内容1_核心论文精读与过程矩阵_v0.1.md)
@@ -60,6 +64,7 @@ python scripts/run_s3_p1_p2_p3_demo.py
 python scripts/run_s3_p1_p2_p3_p4_demo.py
 python scripts/run_s3_lake_level_lowering_counterfactual.py
 python visualization/render_s4_counterfactual_process.py
+python scripts/run_s5_scenario_library.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```

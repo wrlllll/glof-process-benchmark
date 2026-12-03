@@ -1,0 +1,994 @@
+{
+  "design": {
+    "effective_entry_volume_scales": [
+      0.75,
+      1.0,
+      1.25
+    ],
+    "lake_level_lowerings_m": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      5.0
+    ],
+    "scenario_count": 18,
+    "type": "deterministic_stratified_control_design"
+  },
+  "rows": [
+    {
+      "code_version": "0a5aab395d0106363b07dc26f9051b2746ef72ec",
+      "dam_freeboard_m": 8.0,
+      "design_id": "VOL_0P75__LOWER_0M",
+      "effective_entry_volume_m3": 600000.0,
+      "effective_entry_volume_scale": 0.75,
+      "lake_level_lowering_m": 0.0,
+      "lake_surface_elevation_m": 4562.0,
+      "p1_near_field_wave_height_m": 27.255103,
+      "p1_status": "succeeded",
+      "p2_maximum_water_level_elevation_m": 4569.990027,
+      "p2_status": "succeeded",
+      "p3_overtopping_state": "pulse_overtopping",
+      "p3_overtopping_volume_m3": 25.79964,
+      "p3_peak_discharge_m3_s": 14.410978,
+      "p3_status": "succeeded",
+      "p4_erosion_depth_upper_m": 0.0,
+      "p4_erosion_state": "none",
+      "p4_status": "succeeded",
+      "parent_scenario_id": "PALCACOCHA_TOY_001",
+      "physical_input_sha256": "c60451d68d94edf67adfe1e560404a7d8efcedfe70f783617161dd0c515e0549",
+      "run_id": "20261203T034400Z_b182e9a8",
+      "run_status": "succeeded",
+      "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_0P75/20261203T034400Z_b182e9a8",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75",
+      "scenario_sha256": "418186a8adb89d61c96c3f2fc4eb07ce064ff7c4748e3a4cf1f69cf4b51ebc31",
+      "stage_bindings": {
+        "P0": {
+          "model_id": "P0_TOY_TRIGGER_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P3": {
+          "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P4": {
+          "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        }
+      }
+    },
+    {
+      "code_version": "0a5aab395d0106363b07dc26f9051b2746ef72ec",
+      "dam_freeboard_m": 8.5,
+      "design_id": "VOL_0P75__LOWER_0P5M",
+      "effective_entry_volume_m3": 600000.0,
+      "effective_entry_volume_scale": 0.75,
+      "lake_level_lowering_m": 0.5,
+      "lake_surface_elevation_m": 4561.5,
+      "p1_near_field_wave_height_m": 27.255103,
+      "p1_status": "succeeded",
+      "p2_maximum_water_level_elevation_m": 4569.490027,
+      "p2_status": "succeeded",
+      "p3_overtopping_state": "pulse_overtopping",
+      "p3_overtopping_volume_m3": 0.170112,
+      "p3_peak_discharge_m3_s": 0.297199,
+      "p3_status": "succeeded",
+      "p4_erosion_depth_upper_m": 0.0,
+      "p4_erosion_state": "none",
+      "p4_status": "succeeded",
+      "parent_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75",
+      "physical_input_sha256": "4a57268659bba4d12fa05defdac325eb71415454b38f843547f8478c179958b7",
+      "run_id": "20261203T034400Z_04ec51da",
+      "run_status": "succeeded",
+      "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_0P75_LAKE_MINUS_0P5M/20261203T034400Z_04ec51da",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_LAKE_MINUS_0P5M",
+      "scenario_sha256": "c285db7c21eb1288aff6334dcfd7b2c5b82144304c7ea426352522e226142ba5",
+      "stage_bindings": {
+        "P0": {
+          "model_id": "P0_TOY_TRIGGER_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P3": {
+          "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P4": {
+          "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        }
+      }
+    },
+    {
+      "code_version": "0a5aab395d0106363b07dc26f9051b2746ef72ec",
+      "dam_freeboard_m": 9.0,
+      "design_id": "VOL_0P75__LOWER_1M",
+      "effective_entry_volume_m3": 600000.0,
+      "effective_entry_volume_scale": 0.75,
+      "lake_level_lowering_m": 1.0,
+      "lake_surface_elevation_m": 4561.0,
+      "p1_near_field_wave_height_m": 27.255103,
+      "p1_status": "succeeded",
+      "p2_maximum_water_level_elevation_m": 4568.990027,
+      "p2_status": "succeeded",
+      "p3_overtopping_state": "no_overtopping",
+      "p3_overtopping_volume_m3": 0.0,
+      "p3_peak_discharge_m3_s": 0.0,
+      "p3_status": "succeeded",
+      "p4_erosion_depth_upper_m": 0.0,
+      "p4_erosion_state": "none",
+      "p4_status": "not_applicable",
+      "parent_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75",
+      "physical_input_sha256": "622c25e2c2da61e43466cefefb265f2ecfd484affd8129fa84a300e62b14aa9f",
+      "run_id": "20261203T034400Z_987eb917",
+      "run_status": "succeeded",
+      "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_0P75_LAKE_MINUS_1M/20261203T034400Z_987eb917",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_LAKE_MINUS_1M",
+      "scenario_sha256": "20550e871c4fff0d6371450f80d7b07fdceef8fdcde075011eb9fd23f2bbf423",
+      "stage_bindings": {
+        "P0": {
+          "model_id": "P0_TOY_TRIGGER_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P3": {
+          "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P4": {
+          "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+          "model_version": "0.1",
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "code_version": "0a5aab395d0106363b07dc26f9051b2746ef72ec",
+      "dam_freeboard_m": 9.5,
+      "design_id": "VOL_0P75__LOWER_1P5M",
+      "effective_entry_volume_m3": 600000.0,
+      "effective_entry_volume_scale": 0.75,
+      "lake_level_lowering_m": 1.5,
+      "lake_surface_elevation_m": 4560.5,
+      "p1_near_field_wave_height_m": 27.255103,
+      "p1_status": "succeeded",
+      "p2_maximum_water_level_elevation_m": 4568.490027,
+      "p2_status": "succeeded",
+      "p3_overtopping_state": "no_overtopping",
+      "p3_overtopping_volume_m3": 0.0,
+      "p3_peak_discharge_m3_s": 0.0,
+      "p3_status": "succeeded",
+      "p4_erosion_depth_upper_m": 0.0,
+      "p4_erosion_state": "none",
+      "p4_status": "not_applicable",
+      "parent_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75",
+      "physical_input_sha256": "543edce80d48b00b1f0c720dd75df1eea9478736049bc4d6414e840eba7b9ba0",
+      "run_id": "20261203T034401Z_ec15ae16",
+      "run_status": "succeeded",
+      "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_0P75_LAKE_MINUS_1P5M/20261203T034401Z_ec15ae16",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_LAKE_MINUS_1P5M",
+      "scenario_sha256": "1c569dafda91d5d91ce6db1a6bbb925cbb65a17f5891b49951033e7d5c714e3b",
+      "stage_bindings": {
+        "P0": {
+          "model_id": "P0_TOY_TRIGGER_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P3": {
+          "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P4": {
+          "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+          "model_version": "0.1",
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "code_version": "0a5aab395d0106363b07dc26f9051b2746ef72ec",
+      "dam_freeboard_m": 10.0,
+      "design_id": "VOL_0P75__LOWER_2M",
+      "effective_entry_volume_m3": 600000.0,
+      "effective_entry_volume_scale": 0.75,
+      "lake_level_lowering_m": 2.0,
+      "lake_surface_elevation_m": 4560.0,
+      "p1_near_field_wave_height_m": 27.255103,
+      "p1_status": "succeeded",
+      "p2_maximum_water_level_elevation_m": 4567.990027,
+      "p2_status": "succeeded",
+      "p3_overtopping_state": "no_overtopping",
+      "p3_overtopping_volume_m3": 0.0,
+      "p3_peak_discharge_m3_s": 0.0,
+      "p3_status": "succeeded",
+      "p4_erosion_depth_upper_m": 0.0,
+      "p4_erosion_state": "none",
+      "p4_status": "not_applicable",
+      "parent_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75",
+      "physical_input_sha256": "45f5be58ef22fa0206b108a26492c9dc46640bd8905d0caf2aec68d461a1d1d5",
+      "run_id": "20261203T034401Z_0c031f64",
+      "run_status": "succeeded",
+      "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_0P75_LAKE_MINUS_2M/20261203T034401Z_0c031f64",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_LAKE_MINUS_2M",
+      "scenario_sha256": "c86cd92d924da48a390e383d7e19be5c24bd7e62ff31be589bcc564d85e86799",
+      "stage_bindings": {
+        "P0": {
+          "model_id": "P0_TOY_TRIGGER_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P3": {
+          "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P4": {
+          "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+          "model_version": "0.1",
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "code_version": "0a5aab395d0106363b07dc26f9051b2746ef72ec",
+      "dam_freeboard_m": 13.0,
+      "design_id": "VOL_0P75__LOWER_5M",
+      "effective_entry_volume_m3": 600000.0,
+      "effective_entry_volume_scale": 0.75,
+      "lake_level_lowering_m": 5.0,
+      "lake_surface_elevation_m": 4557.0,
+      "p1_near_field_wave_height_m": 27.255103,
+      "p1_status": "succeeded",
+      "p2_maximum_water_level_elevation_m": 4564.990027,
+      "p2_status": "succeeded",
+      "p3_overtopping_state": "no_overtopping",
+      "p3_overtopping_volume_m3": 0.0,
+      "p3_peak_discharge_m3_s": 0.0,
+      "p3_status": "succeeded",
+      "p4_erosion_depth_upper_m": 0.0,
+      "p4_erosion_state": "none",
+      "p4_status": "not_applicable",
+      "parent_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75",
+      "physical_input_sha256": "c5f1d188beeac528f1ac6090ccbf72c6c9d1c3d546105da2ebe2a7c972c1eda5",
+      "run_id": "20261203T034401Z_ede53ba8",
+      "run_status": "succeeded",
+      "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_0P75_LAKE_MINUS_5M/20261203T034401Z_ede53ba8",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_LAKE_MINUS_5M",
+      "scenario_sha256": "608609776614c2754317e4c445dc204ffcb0ddb775a4801db25f66215193279c",
+      "stage_bindings": {
+        "P0": {
+          "model_id": "P0_TOY_TRIGGER_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P3": {
+          "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P4": {
+          "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+          "model_version": "0.1",
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "code_version": "0a5aab395d0106363b07dc26f9051b2746ef72ec",
+      "dam_freeboard_m": 8.0,
+      "design_id": "VOL_1__LOWER_0M",
+      "effective_entry_volume_m3": 800000.0,
+      "effective_entry_volume_scale": 1.0,
+      "lake_level_lowering_m": 0.0,
+      "lake_surface_elevation_m": 4562.0,
+      "p1_near_field_wave_height_m": 28.869255,
+      "p1_status": "succeeded",
+      "p2_maximum_water_level_elevation_m": 4570.463227,
+      "p2_status": "succeeded",
+      "p3_overtopping_state": "pulse_overtopping",
+      "p3_overtopping_volume_m3": 95.756269,
+      "p3_peak_discharge_m3_s": 40.46069,
+      "p3_status": "succeeded",
+      "p4_erosion_depth_upper_m": 0.000186364,
+      "p4_erosion_state": "local_erosion",
+      "p4_status": "succeeded",
+      "parent_scenario_id": "PALCACOCHA_TOY_001",
+      "physical_input_sha256": "1258f9ab0e1d6fcf74efbbbffd1e40dce2ddb7f328f7a030c204ce785d72872e",
+      "run_id": "20261203T034401Z_7c9f070d",
+      "run_status": "succeeded",
+      "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1/20261203T034401Z_7c9f070d",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1",
+      "scenario_sha256": "0fb3d7ebeb491ed34b1570f94797a0d6069cd3890c5cb9f2cf88881e8517a233",
+      "stage_bindings": {
+        "P0": {
+          "model_id": "P0_TOY_TRIGGER_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P3": {
+          "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P4": {
+          "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        }
+      }
+    },
+    {
+      "code_version": "0a5aab395d0106363b07dc26f9051b2746ef72ec",
+      "dam_freeboard_m": 8.5,
+      "design_id": "VOL_1__LOWER_0P5M",
+      "effective_entry_volume_m3": 800000.0,
+      "effective_entry_volume_scale": 1.0,
+      "lake_level_lowering_m": 0.5,
+      "lake_surface_elevation_m": 4561.5,
+      "p1_near_field_wave_height_m": 28.869255,
+      "p1_status": "succeeded",
+      "p2_maximum_water_level_elevation_m": 4569.963227,
+      "p2_status": "succeeded",
+      "p3_overtopping_state": "pulse_overtopping",
+      "p3_overtopping_volume_m3": 27.137801,
+      "p3_peak_discharge_m3_s": 15.847274,
+      "p3_status": "succeeded",
+      "p4_erosion_depth_upper_m": 0.0,
+      "p4_erosion_state": "none",
+      "p4_status": "succeeded",
+      "parent_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1",
+      "physical_input_sha256": "54a681b2d423635e6d453f0a30647bcd8fba511386eb4d8d8a48b1ddf5e9bf58",
+      "run_id": "20261203T034401Z_972ae36b",
+      "run_status": "succeeded",
+      "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1_LAKE_MINUS_0P5M/20261203T034401Z_972ae36b",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_LAKE_MINUS_0P5M",
+      "scenario_sha256": "660bf1d48a3dcff1df853754e28729e2a1faeec403ff427976f85031c37524d8",
+      "stage_bindings": {
+        "P0": {
+          "model_id": "P0_TOY_TRIGGER_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P3": {
+          "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P4": {
+          "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        }
+      }
+    },
+    {
+      "code_version": "0a5aab395d0106363b07dc26f9051b2746ef72ec",
+      "dam_freeboard_m": 9.0,
+      "design_id": "VOL_1__LOWER_1M",
+      "effective_entry_volume_m3": 800000.0,
+      "effective_entry_volume_scale": 1.0,
+      "lake_level_lowering_m": 1.0,
+      "lake_surface_elevation_m": 4561.0,
+      "p1_near_field_wave_height_m": 28.869255,
+      "p1_status": "succeeded",
+      "p2_maximum_water_level_elevation_m": 4569.463227,
+      "p2_status": "succeeded",
+      "p3_overtopping_state": "pulse_overtopping",
+      "p3_overtopping_volume_m3": 0.597075,
+      "p3_peak_discharge_m3_s": 0.759671,
+      "p3_status": "succeeded",
+      "p4_erosion_depth_upper_m": 0.0,
+      "p4_erosion_state": "none",
+      "p4_status": "succeeded",
+      "parent_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1",
+      "physical_input_sha256": "4216038400b5d16340b1d528d58134e3e1fae601a066be23ce21184a071f11fe",
+      "run_id": "20261203T034401Z_aeaba7aa",
+      "run_status": "succeeded",
+      "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1_LAKE_MINUS_1M/20261203T034401Z_aeaba7aa",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_LAKE_MINUS_1M",
+      "scenario_sha256": "7f851087df2ec054ff64b658832a5fcf35d889cc016fd98c5bafb735ad28912b",
+      "stage_bindings": {
+        "P0": {
+          "model_id": "P0_TOY_TRIGGER_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P3": {
+          "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P4": {
+          "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        }
+      }
+    },
+    {
+      "code_version": "0a5aab395d0106363b07dc26f9051b2746ef72ec",
+      "dam_freeboard_m": 9.5,
+      "design_id": "VOL_1__LOWER_1P5M",
+      "effective_entry_volume_m3": 800000.0,
+      "effective_entry_volume_scale": 1.0,
+      "lake_level_lowering_m": 1.5,
+      "lake_surface_elevation_m": 4560.5,
+      "p1_near_field_wave_height_m": 28.869255,
+      "p1_status": "succeeded",
+      "p2_maximum_water_level_elevation_m": 4568.963227,
+      "p2_status": "succeeded",
+      "p3_overtopping_state": "no_overtopping",
+      "p3_overtopping_volume_m3": 0.0,
+      "p3_peak_discharge_m3_s": 0.0,
+      "p3_status": "succeeded",
+      "p4_erosion_depth_upper_m": 0.0,
+      "p4_erosion_state": "none",
+      "p4_status": "not_applicable",
+      "parent_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1",
+      "physical_input_sha256": "4a602f56831af7d0b92fd5b0b79150660045943eb58d973d837586c26a378b7f",
+      "run_id": "20261203T034401Z_70fa8da7",
+      "run_status": "succeeded",
+      "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1_LAKE_MINUS_1P5M/20261203T034401Z_70fa8da7",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_LAKE_MINUS_1P5M",
+      "scenario_sha256": "011f2298a673d5aa15eb4066c89d3ccef5906eab9827ef8e2eddaa2ef507a41c",
+      "stage_bindings": {
+        "P0": {
+          "model_id": "P0_TOY_TRIGGER_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P3": {
+          "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P4": {
+          "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+          "model_version": "0.1",
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "code_version": "0a5aab395d0106363b07dc26f9051b2746ef72ec",
+      "dam_freeboard_m": 10.0,
+      "design_id": "VOL_1__LOWER_2M",
+      "effective_entry_volume_m3": 800000.0,
+      "effective_entry_volume_scale": 1.0,
+      "lake_level_lowering_m": 2.0,
+      "lake_surface_elevation_m": 4560.0,
+      "p1_near_field_wave_height_m": 28.869255,
+      "p1_status": "succeeded",
+      "p2_maximum_water_level_elevation_m": 4568.463227,
+      "p2_status": "succeeded",
+      "p3_overtopping_state": "no_overtopping",
+      "p3_overtopping_volume_m3": 0.0,
+      "p3_peak_discharge_m3_s": 0.0,
+      "p3_status": "succeeded",
+      "p4_erosion_depth_upper_m": 0.0,
+      "p4_erosion_state": "none",
+      "p4_status": "not_applicable",
+      "parent_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1",
+      "physical_input_sha256": "14768b9307c931263431a2bc2296f3189f88c5b1fe786d073a04e2ba288bf063",
+      "run_id": "20261203T034401Z_a394fbfb",
+      "run_status": "succeeded",
+      "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1_LAKE_MINUS_2M/20261203T034401Z_a394fbfb",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_LAKE_MINUS_2M",
+      "scenario_sha256": "b098d21618423180ecd752ea04e56c5ace3694a770274b8cc05f5c77e26d0279",
+      "stage_bindings": {
+        "P0": {
+          "model_id": "P0_TOY_TRIGGER_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P3": {
+          "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P4": {
+          "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+          "model_version": "0.1",
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "code_version": "0a5aab395d0106363b07dc26f9051b2746ef72ec",
+      "dam_freeboard_m": 13.0,
+      "design_id": "VOL_1__LOWER_5M",
+      "effective_entry_volume_m3": 800000.0,
+      "effective_entry_volume_scale": 1.0,
+      "lake_level_lowering_m": 5.0,
+      "lake_surface_elevation_m": 4557.0,
+      "p1_near_field_wave_height_m": 28.869255,
+      "p1_status": "succeeded",
+      "p2_maximum_water_level_elevation_m": 4565.463227,
+      "p2_status": "succeeded",
+      "p3_overtopping_state": "no_overtopping",
+      "p3_overtopping_volume_m3": 0.0,
+      "p3_peak_discharge_m3_s": 0.0,
+      "p3_status": "succeeded",
+      "p4_erosion_depth_upper_m": 0.0,
+      "p4_erosion_state": "none",
+      "p4_status": "not_applicable",
+      "parent_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1",
+      "physical_input_sha256": "75f2fe247f9e5504e77d02ad13d7fc1c51962462c06f100fe1e1e83ecaf4e723",
+      "run_id": "20261203T034401Z_6be56b13",
+      "run_status": "succeeded",
+      "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1_LAKE_MINUS_5M/20261203T034401Z_6be56b13",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_LAKE_MINUS_5M",
+      "scenario_sha256": "6a01193740423809314ade26064ff8fa2ad4764bc29ea2477d89cb2d33a890bf",
+      "stage_bindings": {
+        "P0": {
+          "model_id": "P0_TOY_TRIGGER_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P3": {
+          "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P4": {
+          "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+          "model_version": "0.1",
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "code_version": "0a5aab395d0106363b07dc26f9051b2746ef72ec",
+      "dam_freeboard_m": 8.0,
+      "design_id": "VOL_1P25__LOWER_0M",
+      "effective_entry_volume_m3": 1000000.0,
+      "effective_entry_volume_scale": 1.25,
+      "lake_level_lowering_m": 0.0,
+      "lake_surface_elevation_m": 4562.0,
+      "p1_near_field_wave_height_m": 30.186835,
+      "p1_status": "succeeded",
+      "p2_maximum_water_level_elevation_m": 4570.849485,
+      "p2_status": "succeeded",
+      "p3_overtopping_state": "pulse_overtopping",
+      "p3_overtopping_volume_m3": 183.182558,
+      "p3_peak_discharge_m3_s": 67.602451,
+      "p3_status": "succeeded",
+      "p4_erosion_depth_upper_m": 0.000394392,
+      "p4_erosion_state": "local_erosion",
+      "p4_status": "succeeded",
+      "parent_scenario_id": "PALCACOCHA_TOY_001",
+      "physical_input_sha256": "3f4ee1c0bbca60479faecdd7eaa90c38e48095a8836dd2e8ce9f2732b918dfcc",
+      "run_id": "20261203T034401Z_70e189d7",
+      "run_status": "succeeded",
+      "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1P25/20261203T034401Z_70e189d7",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25",
+      "scenario_sha256": "9dba17f05b446c0d78c46cef586141b1fce119a44d6f6407871ef084dbd66b7a",
+      "stage_bindings": {
+        "P0": {
+          "model_id": "P0_TOY_TRIGGER_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P3": {
+          "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P4": {
+          "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        }
+      }
+    },
+    {
+      "code_version": "0a5aab395d0106363b07dc26f9051b2746ef72ec",
+      "dam_freeboard_m": 8.5,
+      "design_id": "VOL_1P25__LOWER_0P5M",
+      "effective_entry_volume_m3": 1000000.0,
+      "effective_entry_volume_scale": 1.25,
+      "lake_level_lowering_m": 0.5,
+      "lake_surface_elevation_m": 4561.5,
+      "p1_near_field_wave_height_m": 30.186835,
+      "p1_status": "succeeded",
+      "p2_maximum_water_level_elevation_m": 4570.349485,
+      "p2_status": "succeeded",
+      "p3_overtopping_state": "pulse_overtopping",
+      "p3_overtopping_volume_m3": 81.75041,
+      "p3_peak_discharge_m3_s": 37.073197,
+      "p3_status": "succeeded",
+      "p4_erosion_depth_upper_m": 0.000136525,
+      "p4_erosion_state": "local_erosion",
+      "p4_status": "succeeded",
+      "parent_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25",
+      "physical_input_sha256": "45c131cd9819238b7e110ff06c71d30eaa196c070d2720e96b23af8d1c825dad",
+      "run_id": "20261203T034401Z_f7907b5d",
+      "run_status": "succeeded",
+      "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1P25_LAKE_MINUS_0P5M/20261203T034401Z_f7907b5d",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_LAKE_MINUS_0P5M",
+      "scenario_sha256": "431ee03bfc8f165fe00ca55c2abbf08d41211166f79c4c0896b5c090f5030da2",
+      "stage_bindings": {
+        "P0": {
+          "model_id": "P0_TOY_TRIGGER_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P3": {
+          "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P4": {
+          "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        }
+      }
+    },
+    {
+      "code_version": "0a5aab395d0106363b07dc26f9051b2746ef72ec",
+      "dam_freeboard_m": 9.0,
+      "design_id": "VOL_1P25__LOWER_1M",
+      "effective_entry_volume_m3": 1000000.0,
+      "effective_entry_volume_scale": 1.25,
+      "lake_level_lowering_m": 1.0,
+      "lake_surface_elevation_m": 4561.0,
+      "p1_near_field_wave_height_m": 30.186835,
+      "p1_status": "succeeded",
+      "p2_maximum_water_level_elevation_m": 4569.849485,
+      "p2_status": "succeeded",
+      "p3_overtopping_state": "pulse_overtopping",
+      "p3_overtopping_volume_m3": 21.132498,
+      "p3_peak_discharge_m3_s": 13.400569,
+      "p3_status": "succeeded",
+      "p4_erosion_depth_upper_m": 0.0,
+      "p4_erosion_state": "none",
+      "p4_status": "succeeded",
+      "parent_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25",
+      "physical_input_sha256": "84b682af10750f0204f07243bf029994622b4a7665ddbac41f137882a64169f8",
+      "run_id": "20261203T034401Z_1b304a99",
+      "run_status": "succeeded",
+      "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1P25_LAKE_MINUS_1M/20261203T034401Z_1b304a99",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_LAKE_MINUS_1M",
+      "scenario_sha256": "b61ddfffda8b0584a1aeba1873ac3ec1eb7ece49d6b93016cd8bfd4416f2faf7",
+      "stage_bindings": {
+        "P0": {
+          "model_id": "P0_TOY_TRIGGER_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P3": {
+          "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P4": {
+          "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        }
+      }
+    },
+    {
+      "code_version": "0a5aab395d0106363b07dc26f9051b2746ef72ec",
+      "dam_freeboard_m": 9.5,
+      "design_id": "VOL_1P25__LOWER_1P5M",
+      "effective_entry_volume_m3": 1000000.0,
+      "effective_entry_volume_scale": 1.25,
+      "lake_level_lowering_m": 1.5,
+      "lake_surface_elevation_m": 4560.5,
+      "p1_near_field_wave_height_m": 30.186835,
+      "p1_status": "succeeded",
+      "p2_maximum_water_level_elevation_m": 4569.349485,
+      "p2_status": "succeeded",
+      "p3_overtopping_state": "pulse_overtopping",
+      "p3_overtopping_volume_m3": 0.019493,
+      "p3_peak_discharge_m3_s": 0.067146,
+      "p3_status": "succeeded",
+      "p4_erosion_depth_upper_m": 0.0,
+      "p4_erosion_state": "none",
+      "p4_status": "succeeded",
+      "parent_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25",
+      "physical_input_sha256": "f178050e1905bcdbd7f65c0bd227462e52c88ffb8f379d8e01d2e89220ae94de",
+      "run_id": "20261203T034401Z_1ebb2e62",
+      "run_status": "succeeded",
+      "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1P25_LAKE_MINUS_1P5M/20261203T034401Z_1ebb2e62",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_LAKE_MINUS_1P5M",
+      "scenario_sha256": "013f2a7071c2383e3385baadc2f61db24caf9e6868c1dc5ddd070d86fa5b3a71",
+      "stage_bindings": {
+        "P0": {
+          "model_id": "P0_TOY_TRIGGER_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P3": {
+          "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P4": {
+          "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        }
+      }
+    },
+    {
+      "code_version": "0a5aab395d0106363b07dc26f9051b2746ef72ec",
+      "dam_freeboard_m": 10.0,
+      "design_id": "VOL_1P25__LOWER_2M",
+      "effective_entry_volume_m3": 1000000.0,
+      "effective_entry_volume_scale": 1.25,
+      "lake_level_lowering_m": 2.0,
+      "lake_surface_elevation_m": 4560.0,
+      "p1_near_field_wave_height_m": 30.186835,
+      "p1_status": "succeeded",
+      "p2_maximum_water_level_elevation_m": 4568.849485,
+      "p2_status": "succeeded",
+      "p3_overtopping_state": "no_overtopping",
+      "p3_overtopping_volume_m3": 0.0,
+      "p3_peak_discharge_m3_s": 0.0,
+      "p3_status": "succeeded",
+      "p4_erosion_depth_upper_m": 0.0,
+      "p4_erosion_state": "none",
+      "p4_status": "not_applicable",
+      "parent_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25",
+      "physical_input_sha256": "775114d08ff5dad175a382dfc8a01913ee79ecfee03e2e6934b1c1c1a7780b97",
+      "run_id": "20261203T034401Z_3315d1e2",
+      "run_status": "succeeded",
+      "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1P25_LAKE_MINUS_2M/20261203T034401Z_3315d1e2",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_LAKE_MINUS_2M",
+      "scenario_sha256": "831a435e5a5794aa5fa2cd2eb5907bed9457a3279f14a84eac28caa8eccdc310",
+      "stage_bindings": {
+        "P0": {
+          "model_id": "P0_TOY_TRIGGER_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P3": {
+          "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P4": {
+          "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+          "model_version": "0.1",
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "code_version": "0a5aab395d0106363b07dc26f9051b2746ef72ec",
+      "dam_freeboard_m": 13.0,
+      "design_id": "VOL_1P25__LOWER_5M",
+      "effective_entry_volume_m3": 1000000.0,
+      "effective_entry_volume_scale": 1.25,
+      "lake_level_lowering_m": 5.0,
+      "lake_surface_elevation_m": 4557.0,
+      "p1_near_field_wave_height_m": 30.186835,
+      "p1_status": "succeeded",
+      "p2_maximum_water_level_elevation_m": 4565.849485,
+      "p2_status": "succeeded",
+      "p3_overtopping_state": "no_overtopping",
+      "p3_overtopping_volume_m3": 0.0,
+      "p3_peak_discharge_m3_s": 0.0,
+      "p3_status": "succeeded",
+      "p4_erosion_depth_upper_m": 0.0,
+      "p4_erosion_state": "none",
+      "p4_status": "not_applicable",
+      "parent_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25",
+      "physical_input_sha256": "14ca5a64071f915ffd60bbe7be64ce3005e86114ba77e22d29f2ea858a087eb2",
+      "run_id": "20261203T034402Z_65d66582",
+      "run_status": "succeeded",
+      "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1P25_LAKE_MINUS_5M/20261203T034402Z_65d66582",
+      "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_LAKE_MINUS_5M",
+      "scenario_sha256": "da49104f118e80fb6d5bdccc7c288b9060e9b5fe735995ae38618ad543f2059b",
+      "stage_bindings": {
+        "P0": {
+          "model_id": "P0_TOY_TRIGGER_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P1": {
+          "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P2": {
+          "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P3": {
+          "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+          "model_version": "0.1",
+          "status": "succeeded"
+        },
+        "P4": {
+          "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+          "model_version": "0.1",
+          "status": "not_applicable"
+        }
+      }
+    }
+  ],
+  "schema_version": "0.1"
+}

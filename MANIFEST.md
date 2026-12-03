@@ -93,3 +93,11 @@
 | 2026-12-03 12:30 | generated data | visualization/outputs/s4_counterfactual_frame_manifest_v0.1.json | data/provenance | 191帧变量、状态、比较量和provenance引用 |
 | 2026-12-03 12:30 | direct validation | tests/test_s4_visualization.py | validation | 时间同步、状态转换、错位拒绝和产物导出测试 |
 | 2026-12-03 12:30 | experiment synthesis | artifacts/s4/R014_R016_visualization_v0.1.md | findings | S4方法、验收、结果和边界说明 |
+| 2026-12-03 13:00 | experiment-design + direct implementation | src/glof_pipeline/scenario_library.py | implementation | 18场景分层设计、执行、二分临界搜索和质量审计 |
+| 2026-12-03 13:00 | direct implementation | scripts/run_s5_scenario_library.py | implementation | R017—R019 一键运行入口 |
+| 2026-12-03 13:00 | experiment run | artifacts/s5/scenario_catalog_v0.1.json | results | 一行一个执行场景的机器可读目录 |
+| 2026-12-03 13:00 | experiment run | artifacts/s5/scenario_catalog_v0.1.csv | results | 18场景平面目录 |
+| 2026-12-03 13:00 | experiment run | artifacts/s5/critical_lowering_results_v0.1.json | results | 三组漫顶临界二分搜索轨迹 |
+| 2026-12-03 13:00 | data-analytics:analyze-data-quality | artifacts/s5/quality_report_v0.1.json | validation | 有效率、重复、完整性、最小性、方向性和provenance质量报告 |
+| 2026-12-03 13:00 | direct validation | tests/test_s5_scenario_library.py | validation | 设计、异常、临界、质量和状态覆盖测试 |
+| 2026-12-03 13:00 | experiment synthesis | artifacts/s5/R017_R019_scenario_library_v0.1.md | findings | 场景库方法、结果和边界说明 |

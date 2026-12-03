@@ -28,6 +28,14 @@ from .visualization import (
     render_static_process_overview,
     write_interactive_process_viewer,
 )
+from .scenario_library import (
+    assess_scenario_library_quality,
+    create_volume_scaled_scenario,
+    execute_scenario_design,
+    export_scenario_library,
+    find_critical_lowering,
+    generate_scenario_design,
+)
 
 __all__ = [
     "ModuleResult",
@@ -47,6 +55,12 @@ __all__ = [
     "export_visualization_bundle",
     "render_static_process_overview",
     "write_interactive_process_viewer",
+    "assess_scenario_library_quality",
+    "create_volume_scaled_scenario",
+    "execute_scenario_design",
+    "export_scenario_library",
+    "find_critical_lowering",
+    "generate_scenario_design",
     "build_hybrid_p1_p2_p3_p4_pipeline",
     "build_hybrid_p1_p2_p3_pipeline",
     "build_hybrid_p1_p3_pipeline",

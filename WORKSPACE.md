@@ -4,10 +4,10 @@
 
 ## 当前状态
 
-- 当前阶段：S1—S4 和 R001—R016 已完成，进入 R017—R019 小型场景库与质量控制；
+- 当前阶段：R001—R019 已完成，进入 Benchmark v0.1 任务、划分与基线；
 - 已完成：研究计划、核心论文精读、67 个过程变量、状态约束、模型注册表、场景 Schema和低成本弱耦合闭环；
 - 自动校验：合法场景通过，5 类非法场景均被正确拒绝；
-- 软件验证：P0—P4、成对反事实和同步可视化全部可运行，41 项自动测试通过；
+- 软件验证：P0—P4、反事实、同步可视化和场景库全部可运行，46 项自动测试通过；
 - 已接入首个有文献依据的低成本物理模块：P3 宽顶堰漫顶适配器；
 - P3 参数包络与速度水头消融已完成，10 次运行和 7 项检查全部通过；
 - 已接入 P1 Heller–Hager 近场初始涌浪适配器，并完成八项有效域检查；
@@ -16,7 +16,8 @@
 - P0 作为场景输入边界，P1—P4 已连续驱动；该闭环仍是降阶筛选链，不是场址高保真危险性真值；
 - 湖面降低 5 m 的受控反事实通过 13/13 项检查，P3 脉冲漫顶转为不漫顶，P4 局部侵蚀转为无侵蚀；
 - 191 个原生时间帧已映射为同步三维过程场景、二维过程线、P0—P4 状态图和逐帧 provenance；
-- 下一任务：生成小型结构化场景集，搜索漫顶临界水位并批量检查反事实一致性。
+- 18 个分层场景全部有效，3/3 临界搜索成功，方向性违反为 0；
+- 下一任务：冻结 Benchmark v0.1 任务、无泄漏划分和可复现基线。
 
 ## 快速入口
 
@@ -80,6 +81,11 @@
 - [S4 191 帧清单](visualization/outputs/s4_counterfactual_frame_manifest_v0.1.json)
 - [S4 生成脚本](visualization/render_s4_counterfactual_process.py)
 - [S4 自动测试](tests/test_s4_visualization.py)
+- [R017—R019 方法与结果](artifacts/s5/R017_R019_scenario_library_v0.1.md)
+- [S5 场景目录](artifacts/s5/scenario_catalog_v0.1.csv)
+- [S5 临界搜索](artifacts/s5/critical_lowering_results_v0.1.json)
+- [S5 质量报告](artifacts/s5/quality_report_v0.1.json)
+- [S5 自动测试](tests/test_s5_scenario_library.py)
 - [P1 效果可视化面板](visualization/outputs/p1_effect_overview_v0.1.png)
 - [P1 可视化底层数据](visualization/outputs/p1_effect_summary_v0.1.json)
 - [P1—P2—P3 联动面板](visualization/outputs/p1_p2_p3_effect_overview_v0.1.png)
@@ -121,6 +127,7 @@ python scripts/run_s3_p1_p2_p3_demo.py
 python scripts/run_s3_p1_p2_p3_p4_demo.py
 python scripts/run_s3_lake_level_lowering_counterfactual.py
 python visualization/render_s4_counterfactual_process.py
+python scripts/run_s5_scenario_library.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```
@@ -136,9 +143,9 @@ python visualization/render_p1_p2_p3_effect.py
 
 ## 下一步
 
-当前进入 S5/M4/R017—R019：
+当前进入 M6/R022，R020—R021 可并行：
 
-1. 生成小型、可复现的基础参数集；
-2. 搜索漫顶临界水位与侵蚀状态边界；
-3. 批量生成单变量反事实对并计算方向性违反率；
-4. 输出状态覆盖率、有效率和 provenance 完整率质量报告。
+1. 冻结 2—3 个 Benchmark 核心任务；
+2. 按场景组隔离训练、验证和测试集；
+3. 建立可复现规则基线与失败分析；
+4. 并行准备典型、临界样本的高保真复核。
