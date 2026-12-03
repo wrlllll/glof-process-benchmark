@@ -1,0 +1,101 @@
+{
+  "benchmark_id": "GLOF_PROCESS_BENCHMARK_V0_1",
+  "data_scope": "synthetic_deterministic_protocol_pilot",
+  "forbidden_input_fields": [
+    "p2_maximum_water_level_elevation_m",
+    "p3_overtopping_state",
+    "p3_overtopping_volume_m3",
+    "p3_peak_discharge_m3_s",
+    "p4_erosion_depth_upper_m",
+    "p4_erosion_state"
+  ],
+  "limitations": [
+    "Only 18 deterministic synthetic scenarios from one source case are included.",
+    "The split validates protocol isolation, not geographic generalization.",
+    "Targets are low-cost model-chain outputs, not field-observed truth.",
+    "SVG cards redundantly encode structured inputs and do not establish visual reasoning ability."
+  ],
+  "modalities": {
+    "image": "input-only SVG process card; schematic coordinates, not DEM/CFD",
+    "structured": "numeric upstream scenario inputs",
+    "text": "deterministic natural-language rendering of the same inputs"
+  },
+  "split_policy": {
+    "group_key": "effective_entry_volume_scale",
+    "intended_test": "held-out higher-volume stress stratum",
+    "mapping": {
+      "0.75": "train",
+      "1.0": "validation",
+      "1.25": "test"
+    },
+    "rationale": "All lowering variants from one effective-volume stratum remain in one split, preventing near-duplicate counterfactual leakage."
+  },
+  "tasks": [
+    {
+      "input_features": [
+        "effective_entry_volume_scale",
+        "effective_entry_volume_m3",
+        "lake_level_lowering_m",
+        "lake_surface_elevation_m",
+        "dam_freeboard_m",
+        "p1_near_field_wave_height_m"
+      ],
+      "labels": [
+        "no_overtopping",
+        "pulse_overtopping"
+      ],
+      "primary_metric": "macro_f1",
+      "question": "Will the registered P3 adapter reach pulse overtopping?",
+      "secondary_metrics": [
+        "accuracy",
+        "confusion_matrix"
+      ],
+      "target": "p3_overtopping_state",
+      "task_id": "T1_OVERTOPPING_STATE",
+      "type": "binary_classification"
+    },
+    {
+      "input_features": [
+        "effective_entry_volume_scale",
+        "effective_entry_volume_m3",
+        "lake_level_lowering_m",
+        "lake_surface_elevation_m",
+        "dam_freeboard_m",
+        "p1_near_field_wave_height_m"
+      ],
+      "primary_metric": "mae_m3_s",
+      "question": "What P3 peak overtopping discharge does the chain produce?",
+      "secondary_metrics": [
+        "rmse_m3_s",
+        "r2"
+      ],
+      "target": "p3_peak_discharge_m3_s",
+      "target_unit": "m3 s-1",
+      "task_id": "T2_PEAK_DISCHARGE",
+      "type": "nonnegative_regression"
+    },
+    {
+      "input_features": [
+        "effective_entry_volume_scale",
+        "effective_entry_volume_m3",
+        "baseline_dam_freeboard_m",
+        "intervention_dam_freeboard_m",
+        "lake_level_lowering_m"
+      ],
+      "labels": [
+        "overtopping_eliminated",
+        "overtopping_retained"
+      ],
+      "primary_metric": "macro_f1",
+      "question": "Does a controlled lake-level lowering retain or eliminate overtopping relative to the zero-lowering scenario?",
+      "secondary_metrics": [
+        "accuracy",
+        "confusion_matrix"
+      ],
+      "target": "overtopping_transition",
+      "task_id": "T3_COUNTERFACTUAL_TRANSITION",
+      "type": "paired_binary_classification"
+    }
+  ],
+  "version": "0.1"
+}

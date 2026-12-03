@@ -101,3 +101,13 @@
 | 2026-12-03 13:00 | data-analytics:analyze-data-quality | artifacts/s5/quality_report_v0.1.json | validation | 有效率、重复、完整性、最小性、方向性和provenance质量报告 |
 | 2026-12-03 13:00 | direct validation | tests/test_s5_scenario_library.py | validation | 设计、异常、临界、质量和状态覆盖测试 |
 | 2026-12-03 13:00 | experiment synthesis | artifacts/s5/R017_R019_scenario_library_v0.1.md | findings | 场景库方法、结果和边界说明 |
+| 2026-12-03 14:00 | experiment-design + direct implementation | src/glof_pipeline/benchmarking.py | implementation | 任务样本、组隔离划分、输入卡、质量审计、基线与通用评分逻辑 |
+| 2026-12-03 14:00 | direct implementation | scripts/build_benchmark_v0_1.py | implementation | Benchmark v0.1 一键可复现构建入口 |
+| 2026-12-03 14:00 | direct implementation | scripts/evaluate_benchmark_predictions.py | evaluation | 按任务和 split 严格匹配预测 ID 的统一评分入口 |
+| 2026-12-03 14:00 | generated dataset | benchmark/v0.1/data/ | data | 3 个任务、9 个 JSONL split 文件、51 条任务样本 |
+| 2026-12-03 14:00 | generated multimodal inputs | benchmark/v0.1/assets/input_cards/ | data/visualization | 18 张无答案 SVG 过程输入卡 |
+| 2026-12-03 14:00 | experiment definition | benchmark/v0.1/task_definitions.json | benchmark | 任务、模态、指标、划分与禁止泄漏字段冻结 |
+| 2026-12-03 14:00 | data quality | benchmark/v0.1/quality_report.json | validation | 组隔离、哈希隔离、防泄漏、标签覆盖和 provenance 审计 |
+| 2026-12-03 14:00 | baseline evaluation | benchmark/v0.1/baseline_results.json | results | 训练集拟合的透明规则基线及 validation/test 指标 |
+| 2026-12-03 14:00 | direct validation | tests/test_s6_benchmark.py | validation | 任务、划分、防泄漏、导出、SVG 和预测评分测试 |
+| 2026-12-03 14:00 | experiment synthesis | benchmark/v0.1/DATA_CARD.md | documentation | Benchmark v0.1 数据卡、指标、限制与 v0.2 路线 |

@@ -4,10 +4,10 @@
 
 ## 当前状态
 
-- 当前阶段：R001—R019 已完成，进入 Benchmark v0.1 任务、划分与基线；
+- 当前阶段：R001—R019 与 R022 已完成，主线首版闭环；进入 R020 高保真抽样复核和 R021 跨区域扩展；
 - 已完成：研究计划、核心论文精读、67 个过程变量、状态约束、模型注册表、场景 Schema和低成本弱耦合闭环；
 - 自动校验：合法场景通过，5 类非法场景均被正确拒绝；
-- 软件验证：P0—P4、反事实、同步可视化和场景库全部可运行，46 项自动测试通过；
+- 软件验证：P0—P4、反事实、同步可视化、场景库和 Benchmark 全部可运行，53 项自动测试通过；
 - 已接入首个有文献依据的低成本物理模块：P3 宽顶堰漫顶适配器；
 - P3 参数包络与速度水头消融已完成，10 次运行和 7 项检查全部通过；
 - 已接入 P1 Heller–Hager 近场初始涌浪适配器，并完成八项有效域检查；
@@ -17,7 +17,8 @@
 - 湖面降低 5 m 的受控反事实通过 13/13 项检查，P3 脉冲漫顶转为不漫顶，P4 局部侵蚀转为无侵蚀；
 - 191 个原生时间帧已映射为同步三维过程场景、二维过程线、P0—P4 状态图和逐帧 provenance；
 - 18 个分层场景全部有效，3/3 临界搜索成功，方向性违反为 0；
-- 下一任务：冻结 Benchmark v0.1 任务、无泄漏划分和可复现基线。
+- Benchmark v0.1 已冻结 3 个任务、51 条任务样本、无泄漏体积层划分、18 张输入卡、基线与统一评测器；
+- 下一任务：用高保真抽样与第二湖泊案例校准标签可信度和真实迁移能力。
 
 ## 快速入口
 
@@ -86,6 +87,14 @@
 - [S5 临界搜索](artifacts/s5/critical_lowering_results_v0.1.json)
 - [S5 质量报告](artifacts/s5/quality_report_v0.1.json)
 - [S5 自动测试](tests/test_s5_scenario_library.py)
+- [Benchmark v0.1 数据卡](benchmark/v0.1/DATA_CARD.md)
+- [Benchmark v0.1 任务定义](benchmark/v0.1/task_definitions.json)
+- [Benchmark v0.1 数据清单](benchmark/v0.1/dataset_manifest.json)
+- [Benchmark v0.1 质量报告](benchmark/v0.1/quality_report.json)
+- [Benchmark v0.1 基线结果](benchmark/v0.1/baseline_results.json)
+- [Benchmark 构建脚本](scripts/build_benchmark_v0_1.py)
+- [Benchmark 预测评测器](scripts/evaluate_benchmark_predictions.py)
+- [Benchmark 自动测试](tests/test_s6_benchmark.py)
 - [P1 效果可视化面板](visualization/outputs/p1_effect_overview_v0.1.png)
 - [P1 可视化底层数据](visualization/outputs/p1_effect_summary_v0.1.json)
 - [P1—P2—P3 联动面板](visualization/outputs/p1_p2_p3_effect_overview_v0.1.png)
@@ -128,6 +137,7 @@ python scripts/run_s3_p1_p2_p3_p4_demo.py
 python scripts/run_s3_lake_level_lowering_counterfactual.py
 python visualization/render_s4_counterfactual_process.py
 python scripts/run_s5_scenario_library.py
+python scripts/build_benchmark_v0_1.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```
@@ -143,9 +153,9 @@ python visualization/render_p1_p2_p3_effect.py
 
 ## 下一步
 
-当前进入 M6/R022，R020—R021 可并行：
+M6/R022 的首版任务、划分、基线和评测器已经完成。后续两条线并行：
 
-1. 冻结 2—3 个 Benchmark 核心任务；
-2. 按场景组隔离训练、验证和测试集；
-3. 建立可复现规则基线与失败分析；
-4. 并行准备典型、临界样本的高保真复核。
+1. R020 选取典型、临界和模型分歧样本做高保真复核；
+2. R021 引入第二湖泊案例，改为按湖泊/区域隔离的真实迁移测试；
+3. 在 v0.2 中扩大物理因素、状态和临界附近样本；
+4. 接入真实遥感、DEM 或高保真帧后再开展多模态模型对比。

@@ -1,0 +1,76 @@
+{
+  "asset_count": 18,
+  "asset_pattern": "assets/input_cards/{scenario_id}.svg",
+  "baseline_results_path": "baseline_results.json",
+  "benchmark_id": "GLOF_PROCESS_BENCHMARK_V0_1",
+  "files": [
+    {
+      "path": "data/T1_OVERTOPPING_STATE/train.jsonl",
+      "sample_count": 6,
+      "sha256": "c680624cd58f43f9ab429d28ac94166bc81f9fc94e433a50585e5a9ca9942277",
+      "split": "train",
+      "task_id": "T1_OVERTOPPING_STATE"
+    },
+    {
+      "path": "data/T1_OVERTOPPING_STATE/validation.jsonl",
+      "sample_count": 6,
+      "sha256": "91fe33394d808487bc4d23b5c0f77110df2496498f25bf0bde72806dce4f1472",
+      "split": "validation",
+      "task_id": "T1_OVERTOPPING_STATE"
+    },
+    {
+      "path": "data/T1_OVERTOPPING_STATE/test.jsonl",
+      "sample_count": 6,
+      "sha256": "9df68c73b79cb5b451857047d37d86f0e4833965fd1bb917bc19a60460976949",
+      "split": "test",
+      "task_id": "T1_OVERTOPPING_STATE"
+    },
+    {
+      "path": "data/T2_PEAK_DISCHARGE/train.jsonl",
+      "sample_count": 6,
+      "sha256": "7994dfdc6217829f5268f0e52875bab13b5f043b85eca0a2dd33b0d17c44c2d4",
+      "split": "train",
+      "task_id": "T2_PEAK_DISCHARGE"
+    },
+    {
+      "path": "data/T2_PEAK_DISCHARGE/validation.jsonl",
+      "sample_count": 6,
+      "sha256": "aa37fbbcac990c26336e4d9dcc1de9698282ef662a03986d75a7325eb9116629",
+      "split": "validation",
+      "task_id": "T2_PEAK_DISCHARGE"
+    },
+    {
+      "path": "data/T2_PEAK_DISCHARGE/test.jsonl",
+      "sample_count": 6,
+      "sha256": "72e50a6e30fd41fceb6cd2549013072d258522aa4f2a7362ae1ce00148c237f2",
+      "split": "test",
+      "task_id": "T2_PEAK_DISCHARGE"
+    },
+    {
+      "path": "data/T3_COUNTERFACTUAL_TRANSITION/train.jsonl",
+      "sample_count": 5,
+      "sha256": "bb9e1060693298cbbebb255ac90a39f06148818771d8780919c1453290d6b3ed",
+      "split": "train",
+      "task_id": "T3_COUNTERFACTUAL_TRANSITION"
+    },
+    {
+      "path": "data/T3_COUNTERFACTUAL_TRANSITION/validation.jsonl",
+      "sample_count": 5,
+      "sha256": "9d4bb49563dc71fe302ec3a5be426c89d57e0bf090b02247fa43eee0b95fabf8",
+      "split": "validation",
+      "task_id": "T3_COUNTERFACTUAL_TRANSITION"
+    },
+    {
+      "path": "data/T3_COUNTERFACTUAL_TRANSITION/test.jsonl",
+      "sample_count": 5,
+      "sha256": "e7e67c6611897fb3078611a39bcd2d7287ce3319f5b4abd550f4fbe397c3a935",
+      "split": "test",
+      "task_id": "T3_COUNTERFACTUAL_TRANSITION"
+    }
+  ],
+  "quality_report_path": "quality_report.json",
+  "source_catalog_path": "artifacts/s5/scenario_catalog_v0.1.json",
+  "source_catalog_sha256": "32a87313936c912dabc0b8addd03b146dbba4daf33d90607b2b26d3dcef34a70",
+  "task_definition_path": "task_definitions.json",
+  "version": "0.1"
+}

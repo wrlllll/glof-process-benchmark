@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-label="Input-only process card for PALCACOCHA_TOY_001_VOLSCALE_0P75_LAKE_MINUS_1P5M">
+<rect width="720" height="360" fill="#f7fafc"/>
+<text x="28" y="38" font-family="Arial" font-size="20" font-weight="700" fill="#172033">GLOF process input card</text>
+<text x="28" y="62" font-family="Arial" font-size="12" fill="#4b5875">PALCACOCHA_TOY_001_VOLSCALE_0P75_LAKE_MINUS_1P5M</text>
+<path d="M25 255 Q125 185 245 244 Q355 292 470 240 L470 300 L25 300 Z" fill="#d8c49a" stroke="#82704d" stroke-width="2"/>
+<rect x="42" y="177.0" width="390" height="123.0" fill="#79bfe8" opacity="0.82"/>
+<path d="M470 300 L535 112 L600 300 Z" fill="#8a806d" stroke="#514a40" stroke-width="2"/>
+<path d="M162.5 92 L196.5 120 L150.5 136 Z" fill="#b66c4c" stroke="#6f3827" stroke-width="2"/>
+<path d="M235 112 C280 125 310 145 340 174" fill="none" stroke="#d4483f" stroke-width="4" stroke-dasharray="8 6"/>
+<text x="506" y="104" font-family="Arial" font-size="12" fill="#514a40">moraine dam</text>
+<text x="55" y="322" font-family="Arial" font-size="11" fill="#4b5875">Schematic process coordinates; not DEM/CFD</text>
+<rect x="455" y="168" width="238" height="132" rx="8" fill="#ffffff" stroke="#cad2df"/>
+<text x="472" y="195" font-family="Arial" font-size="13" fill="#172033">Entry volume: 600000 m3</text>
+<text x="472" y="221" font-family="Arial" font-size="13" fill="#172033">Volume scale: 0.75</text>
+<text x="472" y="247" font-family="Arial" font-size="13" fill="#172033">Lake lowering: 1.5 m</text>
+<text x="472" y="273" font-family="Arial" font-size="13" fill="#172033">Freeboard: 9.5 m</text>
+<text x="472" y="291" font-family="Arial" font-size="10" fill="#718096">Input variables only; no target rendered</text>
+</svg>

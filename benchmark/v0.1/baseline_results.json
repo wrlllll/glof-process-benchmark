@@ -1,0 +1,184 @@
+{
+  "benchmark_id": "GLOF_PROCESS_BENCHMARK_V0_1",
+  "evaluation_splits": [
+    "validation",
+    "test"
+  ],
+  "fit_split": "train",
+  "tasks": {
+    "T1_OVERTOPPING_STATE": {
+      "baselines": {
+        "test": {
+          "lowering_stump": {
+            "accuracy": 0.6666666666666666,
+            "confusion_matrix": {
+              "no_overtopping": {
+                "no_overtopping": 2,
+                "pulse_overtopping": 0
+              },
+              "pulse_overtopping": {
+                "no_overtopping": 2,
+                "pulse_overtopping": 2
+              }
+            },
+            "macro_f1": 0.6666666666666666,
+            "sample_count": 6
+          },
+          "train_majority": {
+            "accuracy": 0.3333333333333333,
+            "confusion_matrix": {
+              "no_overtopping": {
+                "no_overtopping": 2,
+                "pulse_overtopping": 0
+              },
+              "pulse_overtopping": {
+                "no_overtopping": 4,
+                "pulse_overtopping": 0
+              }
+            },
+            "macro_f1": 0.25,
+            "sample_count": 6
+          }
+        },
+        "validation": {
+          "lowering_stump": {
+            "accuracy": 0.8333333333333334,
+            "confusion_matrix": {
+              "no_overtopping": {
+                "no_overtopping": 3,
+                "pulse_overtopping": 0
+              },
+              "pulse_overtopping": {
+                "no_overtopping": 1,
+                "pulse_overtopping": 2
+              }
+            },
+            "macro_f1": 0.8285714285714285,
+            "sample_count": 6
+          },
+          "train_majority": {
+            "accuracy": 0.5,
+            "confusion_matrix": {
+              "no_overtopping": {
+                "no_overtopping": 3,
+                "pulse_overtopping": 0
+              },
+              "pulse_overtopping": {
+                "no_overtopping": 3,
+                "pulse_overtopping": 0
+              }
+            },
+            "macro_f1": 0.3333333333333333,
+            "sample_count": 6
+          }
+        }
+      },
+      "lowering_stump_threshold_m": 0.75,
+      "majority_label": "no_overtopping"
+    },
+    "T2_PEAK_DISCHARGE": {
+      "baselines": {
+        "test": {
+          "scaled_nearest_lowering": {
+            "mae_m3_s": 15.604955777777777,
+            "r2": 0.10023885904242635,
+            "rmse_m3_s": 23.864543083147307,
+            "sample_count": 6
+          },
+          "train_mean": {
+            "mae_m3_s": 19.6681785,
+            "r2": -0.46952106785519665,
+            "rmse_m3_s": 30.498425247419906,
+            "sample_count": 6
+          }
+        },
+        "validation": {
+          "scaled_nearest_lowering": {
+            "mae_m3_s": 6.2427887222222225,
+            "r2": 0.4868438405662858,
+            "rmse_m3_s": 10.729286422066345,
+            "sample_count": 6
+          },
+          "train_mean": {
+            "mae_m3_s": 10.075169777777777,
+            "r2": -0.22218061077215534,
+            "rmse_m3_s": 16.55822428145019,
+            "sample_count": 6
+          }
+        }
+      },
+      "scaled_nearest_reference_scale": 0.75,
+      "train_target_mean_m3_s": 2.451362833333333
+    },
+    "T3_COUNTERFACTUAL_TRANSITION": {
+      "baselines": {
+        "test": {
+          "lowering_stump": {
+            "accuracy": 0.6,
+            "confusion_matrix": {
+              "overtopping_eliminated": {
+                "overtopping_eliminated": 2,
+                "overtopping_retained": 0
+              },
+              "overtopping_retained": {
+                "overtopping_eliminated": 2,
+                "overtopping_retained": 1
+              }
+            },
+            "macro_f1": 0.5833333333333333,
+            "sample_count": 5
+          },
+          "train_majority": {
+            "accuracy": 0.4,
+            "confusion_matrix": {
+              "overtopping_eliminated": {
+                "overtopping_eliminated": 2,
+                "overtopping_retained": 0
+              },
+              "overtopping_retained": {
+                "overtopping_eliminated": 3,
+                "overtopping_retained": 0
+              }
+            },
+            "macro_f1": 0.28571428571428575,
+            "sample_count": 5
+          }
+        },
+        "validation": {
+          "lowering_stump": {
+            "accuracy": 0.8,
+            "confusion_matrix": {
+              "overtopping_eliminated": {
+                "overtopping_eliminated": 3,
+                "overtopping_retained": 0
+              },
+              "overtopping_retained": {
+                "overtopping_eliminated": 1,
+                "overtopping_retained": 1
+              }
+            },
+            "macro_f1": 0.7619047619047619,
+            "sample_count": 5
+          },
+          "train_majority": {
+            "accuracy": 0.6,
+            "confusion_matrix": {
+              "overtopping_eliminated": {
+                "overtopping_eliminated": 3,
+                "overtopping_retained": 0
+              },
+              "overtopping_retained": {
+                "overtopping_eliminated": 2,
+                "overtopping_retained": 0
+              }
+            },
+            "macro_f1": 0.37499999999999994,
+            "sample_count": 5
+          }
+        }
+      },
+      "lowering_stump_threshold_m": 0.75,
+      "majority_label": "overtopping_eliminated"
+    }
+  }
+}

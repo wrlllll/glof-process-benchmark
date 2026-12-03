@@ -1,0 +1,75 @@
+{
+  "all_checks_passed": true,
+  "benchmark_id": "GLOF_PROCESS_BENCHMARK_V0_1",
+  "checks": {
+    "all_referenced_assets_exist": true,
+    "all_splits_nonempty": true,
+    "classification_labels_covered_in_every_split": true,
+    "groups_disjoint_across_splits": true,
+    "no_target_fields_in_structured_inputs": true,
+    "provenance_complete": true,
+    "sample_ids_unique": true,
+    "scenario_hashes_disjoint_across_splits": true,
+    "three_tasks_present": true
+  },
+  "classification_label_coverage": {
+    "T1_OVERTOPPING_STATE": {
+      "test": [
+        "no_overtopping",
+        "pulse_overtopping"
+      ],
+      "train": [
+        "no_overtopping",
+        "pulse_overtopping"
+      ],
+      "validation": [
+        "no_overtopping",
+        "pulse_overtopping"
+      ]
+    },
+    "T3_COUNTERFACTUAL_TRANSITION": {
+      "test": [
+        "overtopping_eliminated",
+        "overtopping_retained"
+      ],
+      "train": [
+        "overtopping_eliminated",
+        "overtopping_retained"
+      ],
+      "validation": [
+        "overtopping_eliminated",
+        "overtopping_retained"
+      ]
+    }
+  },
+  "group_overlap": {
+    "test__train": [],
+    "test__validation": [],
+    "train__validation": []
+  },
+  "input_leakage_fields": [],
+  "missing_assets": [],
+  "sample_counts": {
+    "T1_OVERTOPPING_STATE": {
+      "test": 6,
+      "train": 6,
+      "validation": 6
+    },
+    "T2_PEAK_DISCHARGE": {
+      "test": 6,
+      "train": 6,
+      "validation": 6
+    },
+    "T3_COUNTERFACTUAL_TRANSITION": {
+      "test": 5,
+      "train": 5,
+      "validation": 5
+    }
+  },
+  "scenario_hash_overlap": {
+    "test__train": [],
+    "test__validation": [],
+    "train__validation": []
+  },
+  "total_task_samples": 51
+}
