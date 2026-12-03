@@ -4,10 +4,10 @@
 
 ## 当前状态
 
-- 当前阶段：S1、S2、S3-P1—P4 v0.1 和 R013 湖面降低反事实已完成，进入 R014—R016 全过程可视化；
+- 当前阶段：S1—S4 和 R001—R016 已完成，进入 R017—R019 小型场景库与质量控制；
 - 已完成：研究计划、核心论文精读、67 个过程变量、状态约束、模型注册表、场景 Schema和低成本弱耦合闭环；
 - 自动校验：合法场景通过，5 类非法场景均被正确拒绝；
-- 软件验证：P0—P4 和成对反事实全部可运行，37 项自动测试通过；
+- 软件验证：P0—P4、成对反事实和同步可视化全部可运行，41 项自动测试通过；
 - 已接入首个有文献依据的低成本物理模块：P3 宽顶堰漫顶适配器；
 - P3 参数包络与速度水头消融已完成，10 次运行和 7 项检查全部通过；
 - 已接入 P1 Heller–Hager 近场初始涌浪适配器，并完成八项有效域检查；
@@ -15,7 +15,8 @@
 - 已接入 P4 超临界剪应力累积侵蚀筛选器，以结构区间和阈值状态替代确定性溃口伪标签；
 - P0 作为场景输入边界，P1—P4 已连续驱动；该闭环仍是降阶筛选链，不是场址高保真危险性真值；
 - 湖面降低 5 m 的受控反事实通过 13/13 项检查，P3 脉冲漫顶转为不漫顶，P4 局部侵蚀转为无侵蚀；
-- 下一任务：把基础场景与反事实场景映射到同步三维、二维过程线、过程图和逐帧 provenance。
+- 191 个原生时间帧已映射为同步三维过程场景、二维过程线、P0—P4 状态图和逐帧 provenance；
+- 下一任务：生成小型结构化场景集，搜索漫顶临界水位并批量检查反事实一致性。
 
 ## 快速入口
 
@@ -72,6 +73,13 @@
 - [R013 机器可读比较报告](artifacts/s3/counterfactual_lake_lowering_summary_v0.1.json)
 - [R013 成对场景执行脚本](scripts/run_s3_lake_level_lowering_counterfactual.py)
 - [R013 自动测试](tests/test_s3_counterfactual.py)
+- [R014—R016 方法与验收](artifacts/s4/R014_R016_visualization_v0.1.md)
+- [S4 产物入口](artifacts/s4/README.md)
+- [S4 交互查看器](visualization/outputs/s4_counterfactual_process_viewer_v0.1.html)
+- [S4 静态面板](visualization/outputs/s4_counterfactual_process_overview_v0.1.png)
+- [S4 191 帧清单](visualization/outputs/s4_counterfactual_frame_manifest_v0.1.json)
+- [S4 生成脚本](visualization/render_s4_counterfactual_process.py)
+- [S4 自动测试](tests/test_s4_visualization.py)
 - [P1 效果可视化面板](visualization/outputs/p1_effect_overview_v0.1.png)
 - [P1 可视化底层数据](visualization/outputs/p1_effect_summary_v0.1.json)
 - [P1—P2—P3 联动面板](visualization/outputs/p1_p2_p3_effect_overview_v0.1.png)
@@ -89,6 +97,7 @@ pi/
 ├── outputs/              # 研究方案、文献笔记和阶段报告
 ├── refine-logs/          # 执行计划与任务跟踪
 ├── artifacts/s1/         # 变量、状态、Schema和模型注册表
+├── artifacts/s4/         # 全过程同步可视化方法与验收说明
 ├── literature/           # 后续结构化论文精读与证据表
 ├── src/                  # S2开始的流程代码和模块适配器
 ├── tests/                # Schema、约束、模块和回归测试
@@ -111,6 +120,7 @@ python scripts/run_s3_p1_p3_demo.py
 python scripts/run_s3_p1_p2_p3_demo.py
 python scripts/run_s3_p1_p2_p3_p4_demo.py
 python scripts/run_s3_lake_level_lowering_counterfactual.py
+python visualization/render_s4_counterfactual_process.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```
@@ -126,9 +136,9 @@ python visualization/render_p1_p2_p3_effect.py
 
 ## 下一步
 
-当前进入 S4/R014—R016：
+当前进入 S5/M4/R017—R019：
 
-1. 建立基础场景与反事实场景的三维科学可视化；
-2. 联动二维过程线和 P0—P4 状态图；
-3. 为每帧保存变量、时间、模块、版本和证据来源；
-4. 完成可视化闭环后进入小型场景库。
+1. 生成小型、可复现的基础参数集；
+2. 搜索漫顶临界水位与侵蚀状态边界；
+3. 批量生成单变量反事实对并计算方向性违反率；
+4. 输出状态覆盖率、有效率和 provenance 完整率质量报告。

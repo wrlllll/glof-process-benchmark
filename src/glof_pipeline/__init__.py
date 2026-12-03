@@ -21,6 +21,13 @@ from .physics_modules import (
     HellerHagerP2RadialPropagationModule,
 )
 from .types import ModuleResult, PipelineRunResult, StageStatus
+from .visualization import (
+    VisualizationDataError,
+    build_synchronized_frame_manifest,
+    export_visualization_bundle,
+    render_static_process_overview,
+    write_interactive_process_viewer,
+)
 
 __all__ = [
     "ModuleResult",
@@ -35,6 +42,11 @@ __all__ = [
     "create_lake_level_lowering_scenario",
     "materialize_executed_scenario",
     "run_lake_level_lowering_pair",
+    "VisualizationDataError",
+    "build_synchronized_frame_manifest",
+    "export_visualization_bundle",
+    "render_static_process_overview",
+    "write_interactive_process_viewer",
     "build_hybrid_p1_p2_p3_p4_pipeline",
     "build_hybrid_p1_p2_p3_pipeline",
     "build_hybrid_p1_p3_pipeline",

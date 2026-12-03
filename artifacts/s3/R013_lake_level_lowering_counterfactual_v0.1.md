@@ -94,7 +94,7 @@ python scripts/run_s3_lake_level_lowering_counterfactual.py
 
 ## 8. 下一步
 
-R013 已完成。下一步进入 R014—R016，把这一对场景映射到同步三维场景、二维过程线、过程状态图和逐帧 provenance。随后再引入湖盆高程—面积—体积关系，构造 hypsometry-aware 湖面降低场景。
+R013 已完成。其后续 R014—R016 也已完成：该场景对已映射到 191 帧同步三维过程场景、二维过程线、过程状态图和逐帧 provenance。当前进入 R017—R019 小型场景库；hypsometry-aware 湖面降低仍保留为后续真实场址扩展。
 
 ## AI 使用声明
 

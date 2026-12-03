@@ -85,3 +85,11 @@
 | 2026-12-03 11:15 | experiment run | artifacts/s3/counterfactual_lake_lowering_summary_v0.1.json | results | 5 m 湖面降低反事实 13 项自动检查报告 |
 | 2026-12-03 11:15 | experiment run | artifacts/s3/scenarios/ | results | 基线与湖面降低场景的物化执行结果 |
 | 2026-12-03 11:15 | experiment synthesis | artifacts/s3/R013_lake_level_lowering_counterfactual_v0.1.md | findings | R013 方法、结果、语义修正和边界说明 |
+| 2026-12-03 12:30 | data-analytics:visualize-data + direct implementation | src/glof_pipeline/visualization.py | visualization/implementation | 191帧同步模型、静态3D面板、离线交互查看器与provenance catalog |
+| 2026-12-03 12:30 | direct implementation | visualization/render_s4_counterfactual_process.py | visualization | R014—R016 一键生成入口 |
+| 2026-12-03 12:30 | generated visualization | visualization/outputs/s4_counterfactual_process_overview_v0.1.png | visualization | 峰值帧三维、四组过程线与P0—P4状态静态面板 |
+| 2026-12-03 12:30 | generated visualization | visualization/outputs/s4_counterfactual_process_viewer_v0.1.html | visualization | 191帧离线交互全过程查看器 |
+| 2026-12-03 12:30 | generated visualization | visualization/outputs/s4_counterfactual_process_viewer_preview_v0.1.png | validation | Edge实际渲染的交互查看器预览 |
+| 2026-12-03 12:30 | generated data | visualization/outputs/s4_counterfactual_frame_manifest_v0.1.json | data/provenance | 191帧变量、状态、比较量和provenance引用 |
+| 2026-12-03 12:30 | direct validation | tests/test_s4_visualization.py | validation | 时间同步、状态转换、错位拒绝和产物导出测试 |
+| 2026-12-03 12:30 | experiment synthesis | artifacts/s4/R014_R016_visualization_v0.1.md | findings | S4方法、验收、结果和边界说明 |

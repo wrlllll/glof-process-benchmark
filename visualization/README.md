@@ -31,3 +31,20 @@ python visualization/render_p1_p2_p3_effect.py
 - `visualization/outputs/p1_p2_p3_effect_summary_v0.1.json`：P1—P3 全部底层输出及绘图数据。
 
 该面板将 VAW 211 的标量传播结果与 solitary-wave 时序闭合分开说明；二者均不是湖盆 CFD 或实测水位记录。
+
+## R014—R016 全过程反事实查看器
+
+运行：
+
+```powershell
+python visualization/render_s4_counterfactual_process.py
+```
+
+输出：
+
+- `visualization/outputs/s4_counterfactual_process_viewer_v0.1.html`：带播放、滑块、双场景过程坐标三维视图、四组过程线和动态状态图的离线查看器；
+- `visualization/outputs/s4_counterfactual_process_overview_v0.1.png`：峰值帧静态科学面板；
+- `visualization/outputs/s4_counterfactual_process_viewer_preview_v0.1.png`：Edge 实际渲染预览；
+- `visualization/outputs/s4_counterfactual_frame_manifest_v0.1.json`：191 个原生时间帧及 provenance catalog。
+
+三维视图只表达源点、过程路径、湖面、坝顶和坝前状态，不是 DEM/CFD 自由液面。二维曲线直接绑定 P2 水位/速度、P3 流量和 P4 侵蚀原始序列；详细验收见 `artifacts/s4/R014_R016_visualization_v0.1.md`。
