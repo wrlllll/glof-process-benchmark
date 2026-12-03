@@ -1,0 +1,105 @@
+{
+  "benchmark_role": "held_out_test_only",
+  "country": "Nepal",
+  "evidence_readiness": [
+    {
+      "field": "topography",
+      "notes": "10 cm UAV DSM/DTM is openly indexed but multi-gigabyte files are not downloaded.",
+      "source_ids": [
+        "TSHO_TOPOBATHY_EIDC_2021"
+      ],
+      "status": "partial"
+    },
+    {
+      "field": "bathymetry",
+      "notes": "Boat-mounted ultrasonic survey points are directly available as CSV and shapefile.",
+      "source_ids": [
+        "TSHO_TOPOBATHY_EIDC_2021"
+      ],
+      "status": "ready"
+    },
+    {
+      "field": "license",
+      "notes": "Both core datasets are Open Government Licence v3.0 with required attribution.",
+      "source_ids": [
+        "TSHO_TOPOBATHY_EIDC_2021",
+        "TSHO_GLOF_SIM_EIDC_2021"
+      ],
+      "status": "ready"
+    },
+    {
+      "field": "vertical_datum",
+      "notes": "Catalogue-level metadata does not establish the operational vertical datum.",
+      "source_ids": [
+        "TSHO_TOPOBATHY_EIDC_2021"
+      ],
+      "status": "missing"
+    },
+    {
+      "field": "lake_geometry_and_storage",
+      "notes": "Raw spatial data exist; harmonized area-volume-elevation values remain to be derived.",
+      "source_ids": [
+        "TSHO_TOPOBATHY_EIDC_2021"
+      ],
+      "status": "partial"
+    },
+    {
+      "field": "dam_geometry_and_material",
+      "notes": "Published report contains survey tables, but a machine-readable evidence extraction is pending.",
+      "source_ids": [
+        "ICIMOD_NEPAL_GLOF_2011"
+      ],
+      "status": "partial"
+    },
+    {
+      "field": "trigger_scenarios",
+      "notes": "No observed GLOF trigger; P0 avalanche/landslide hypotheses must be defined without using test outputs.",
+      "source_ids": [],
+      "status": "missing"
+    },
+    {
+      "field": "reference_hydrodynamic_outputs",
+      "notes": "12 breach scenarios include breach flow, maximum depth, and maximum velocity outputs.",
+      "source_ids": [
+        "TSHO_GLOF_SIM_EIDC_2021"
+      ],
+      "status": "ready"
+    },
+    {
+      "field": "observed_event_labels",
+      "notes": "Tsho Rolpa has no observed GLOF outcome; transfer claims must remain model-to-model and field-input based.",
+      "source_ids": [],
+      "status": "not_applicable"
+    },
+    {
+      "field": "local_checksums",
+      "notes": "Three default small assets have verified SHA-256 values; large raster collections remain unverified locally and receipts stay outside Git.",
+      "source_ids": [
+        "TSHO_TOPOBATHY_EIDC_2021",
+        "TSHO_GLOF_SIM_EIDC_2021"
+      ],
+      "status": "partial"
+    }
+  ],
+  "provenance": {
+    "created_at": "2026-12-03T16:00:00+08:00",
+    "decision_method": "weighted_public_evidence_and_transfer_value_ranking",
+    "limitations": [
+      "Candidate scores are transparent planning judgments, not statistical estimates.",
+      "The selected case provides open field data and model outputs, not observed GLOF truth.",
+      "No Tsho Rolpa sample may enter training or hyperparameter tuning in v0.2."
+    ]
+  },
+  "region": "Rolwaling Himalaya",
+  "schema_version": "0.1",
+  "selection_status": "selected_for_protocol_transfer",
+  "site_id": "TSHO_ROLPA_NPL_2019",
+  "site_name": "Tsho Rolpa",
+  "source_manifest_path": "artifacts/s7/tsho_rolpa_source_manifest_v0.1.json",
+  "spatial_identity": {
+    "centroid_lat": null,
+    "centroid_lon": null,
+    "crs": "WGS 84 reported; exact local raster CRS pending inspection",
+    "vertical_datum": null
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "candidates": [
+    {
+      "candidate_id": "TSHO_ROLPA_NPL",
+      "country": "Nepal",
+      "decision": "selected",
+      "evidence": {
+        "license_and_access": 5,
+        "methodological_independence": 5,
+        "observed_event_or_intervention": 2,
+        "p0_p4_process_fit": 4,
+        "reference_model_outputs": 5,
+        "topobathymetry": 5
+      },
+      "limitations": [
+        "No observed historical GLOF outcome for direct event validation.",
+        "Trigger and breach scenarios remain hypothetical.",
+        "High-resolution raster files are multi-gigabyte downloads."
+      ],
+      "rank": 1,
+      "region": "Rolwaling Himalaya",
+      "site_name": "Tsho Rolpa",
+      "strengths": [
+        "Open 2019 UAV DEM and boat-mounted bathymetry with DOI.",
+        "Open 12-scenario 2-D hydrodynamic output dataset with DOI.",
+        "Both core datasets use Open Government Licence v3.",
+        "Independent Himalayan region and independent reference model family."
+      ],
+      "weighted_score": 4.45
+    },
+    {
+      "candidate_id": "IMJA_TSHO_NPL",
+      "country": "Nepal",
+      "decision": "deferred",
+      "evidence": {
+        "license_and_access": 4,
+        "methodological_independence": 2,
+        "observed_event_or_intervention": 3,
+        "p0_p4_process_fit": 5,
+        "reference_model_outputs": 5,
+        "topobathymetry": 4
+      },
+      "limitations": [
+        "Heller-Hager/BASEMENT process-chain evidence already informs this project.",
+        "Using it as the only external case would weaken methodological independence.",
+        "No observed GLOF outcome for direct event validation."
+      ],
+      "rank": 2,
+      "region": "Khumbu Himalaya",
+      "site_name": "Imja Tsho",
+      "strengths": [
+        "Replicable process-chain model and multi-gigabyte supplement on Zenodo.",
+        "Documented lake-lowering intervention provides an intervention analogue.",
+        "P0-P4 process sequence closely matches the current prototype."
+      ],
+      "weighted_score": 3.85
+    },
+    {
+      "candidate_id": "SOUTH_LHONAK_IND",
+      "country": "India",
+      "decision": "deferred",
+      "evidence": {
+        "license_and_access": 3,
+        "methodological_independence": 5,
+        "observed_event_or_intervention": 5,
+        "p0_p4_process_fit": 5,
+        "reference_model_outputs": 3,
+        "topobathymetry": 2
+      },
+      "limitations": [
+        "Pre-event bathymetry and topography rely partly on reconstruction.",
+        "Key high-resolution imagery has mixed access and licence conditions.",
+        "Event attribution and rainfall contribution still require careful separation."
+      ],
+      "rank": 3,
+      "region": "Sikkim Himalaya",
+      "site_name": "South Lhonak Lake",
+      "strengths": [
+        "Observed 2023 GLOF with pre/post satellite evidence.",
+        "Rock-ice/slope failure, impulse wave, moraine failure, and downstream flood.",
+        "Strong event-level external validity potential."
+      ],
+      "weighted_score": 3.55
+    }
+  ],
+  "cross_region_id": "GLOF_CROSS_REGION_INTAKE_V0_1",
+  "scoring_scale": "0=absent_or_unusable, 5=strong_and_directly_reusable",
+  "selected_candidate_id": "TSHO_ROLPA_NPL",
+  "selection_semantics": "planning_decision_for_protocol_transfer_not_claim_of_best_hazard_case",
+  "weights": {
+    "license_and_access": 0.15,
+    "methodological_independence": 0.15,
+    "observed_event_or_intervention": 0.15,
+    "p0_p4_process_fit": 0.1,
+    "reference_model_outputs": 0.2,
+    "topobathymetry": 0.25
+  }
+}

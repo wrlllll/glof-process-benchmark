@@ -1,0 +1,56 @@
+# S7 / R021 跨区域案例接入
+
+R021 已完成第二案例筛选和数据接入前置，但没有完成跨区域模型验证。
+
+当前状态：`IN_PROGRESS_DATA_INTAKE_NOT_VALIDATION_COMPLETE`。
+
+## 选择结果
+
+第二案例选择尼泊尔 Tsho Rolpa：
+
+- Tsho Rolpa：4.45/5；
+- Imja Tsho：3.85/5；
+- South Lhonak：3.55/5。
+
+评分用于透明规划，不是对湖泊危险性的排名。Tsho Rolpa 胜出的主要原因是具有开放许可、带 DOI 的 10 cm UAV 地形/实测 bathymetry 数据和 12 组二维水动力输出，同时方法来源与当前 Palcacocha 类原型较独立。
+
+## 已完成
+
+- 冻结候选比较权重和选择理由；
+- 建立 Tsho Rolpa 数据来源、许可、文件大小和哈希清单；
+- 建立跨区域案例接入 JSON Schema；
+- 将 Tsho Rolpa 冻结为 Benchmark v0.2 的 `held_out_test_only`；
+- 建立按 region/site/event 隔离的无泄漏划分规则；
+- 提供只下载小文件的安全下载器；
+- 实际核验 3 个小型资产，共 7,315,307 字节，SHA-256 全部匹配；
+- 识别 6 个未闭合字段，R021 保持进行中。
+
+## 关键文件
+
+- [案例选择与接入说明](R021_Tsho_Rolpa_case_selection_v0.1.md)
+- [候选比较](candidate_comparison_v0.1.json)
+- [案例接入 Schema](cross_region_intake_schema_v0.1.json)
+- [Tsho Rolpa intake](tsho_rolpa_intake_v0.1.json)
+- [公开数据来源清单](tsho_rolpa_source_manifest_v0.1.json)
+- [准备度报告](readiness_report_v0.1.json)
+- [Benchmark v0.2 划分规则](benchmark_v0.2_split_policy_v0.1.json)
+- [生成脚本](../../scripts/build_s7_cross_region_intake.py)
+- [小型公开数据下载器](../../scripts/download_tsho_rolpa_open_data.py)
+- [自动测试](../../tests/test_s7_cross_region.py)
+
+## 重建和下载
+
+```powershell
+python scripts/build_s7_cross_region_intake.py
+python scripts/download_tsho_rolpa_open_data.py
+```
+
+默认只下载 bathymetry CSV、投影文件和 12 场景溃口流量 CSV，总量小于 10 MB。5 GB 级高分辨率 TIFF 和成组空间结果不会默认下载；本地数据进入被 Git 忽略的 `data/raw/tsho_rolpa/`。
+
+## 当前不能声称
+
+- 已把 Tsho Rolpa 完整映射到 P0–P4；
+- 已运行 Tsho Rolpa 的本项目低成本链；
+- 已完成跨区域测试；
+- 公开参考模拟等于观测真值；
+- Tsho Rolpa 能验证真实 GLOF 事件预测。

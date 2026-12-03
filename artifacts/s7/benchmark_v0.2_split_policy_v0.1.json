@@ -1,0 +1,30 @@
+{
+  "development_sites": [
+    "PALCACOCHA_TOY_PROTOCOL_ONLY"
+  ],
+  "group_keys": [
+    "region_id",
+    "site_id",
+    "source_event_id"
+  ],
+  "held_out_test_sites": [
+    "TSHO_ROLPA_NPL_2019"
+  ],
+  "policy_version": "0.1",
+  "release_gate": [
+    "Exact CRS and vertical datum resolved.",
+    "Local file hashes recorded outside Git and matched to the source manifest.",
+    "Lake and dam variables mapped to the process dictionary with evidence IDs.",
+    "Trigger scenarios defined without inspecting held-out response fields.",
+    "At least one reference-output scenario maps to shared P2/P3 metrics."
+  ],
+  "rules": [
+    "All variants, counterfactuals, frames, and model outputs from one site remain in one split.",
+    "Tsho Rolpa labels and outputs cannot be used for model fitting, threshold selection, or hyperparameter tuning.",
+    "Any preprocessing statistic learned from data must be fit without the Tsho Rolpa held-out site.",
+    "Duplicate and near-duplicate spatial assets are grouped by source survey and acquisition date.",
+    "Model-output scenarios derived from one breach configuration remain grouped together.",
+    "Report protocol transfer separately from observed-event validation because Tsho Rolpa has no observed GLOF label."
+  ],
+  "target_benchmark_version": "0.2"
+}

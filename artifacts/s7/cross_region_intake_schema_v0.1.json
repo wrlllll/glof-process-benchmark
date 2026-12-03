@@ -1,0 +1,160 @@
+{
+  "$id": "https://example.org/glof/cross_region_intake_v0.1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "benchmark_role": {
+      "enum": [
+        "held_out_test_only",
+        "development",
+        "excluded"
+      ]
+    },
+    "country": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "evidence_readiness": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "notes": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source_ids": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array",
+            "uniqueItems": true
+          },
+          "status": {
+            "enum": [
+              "ready",
+              "partial",
+              "missing",
+              "not_applicable"
+            ]
+          }
+        },
+        "required": [
+          "field",
+          "status",
+          "source_ids",
+          "notes"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "decision_method": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "created_at",
+        "decision_method",
+        "limitations"
+      ],
+      "type": "object"
+    },
+    "region": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "0.1"
+    },
+    "selection_status": {
+      "enum": [
+        "selected_for_protocol_transfer",
+        "ready",
+        "deferred"
+      ]
+    },
+    "site_id": {
+      "pattern": "^[A-Z0-9_]+$",
+      "type": "string"
+    },
+    "site_name": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "source_manifest_path": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "spatial_identity": {
+      "additionalProperties": false,
+      "properties": {
+        "centroid_lat": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "centroid_lon": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "crs": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vertical_datum": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "centroid_lon",
+        "centroid_lat",
+        "crs",
+        "vertical_datum"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "site_id",
+    "site_name",
+    "country",
+    "region",
+    "selection_status",
+    "benchmark_role",
+    "spatial_identity",
+    "evidence_readiness",
+    "source_manifest_path",
+    "provenance"
+  ],
+  "type": "object"
+}

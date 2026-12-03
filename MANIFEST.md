@@ -119,3 +119,12 @@
 | 2026-12-03 15:00 | generated audit | artifacts/s6/quality_report_v0.1.json | validation | 0/9 外部运行准备度与五类真实输入阻塞统计 |
 | 2026-12-03 15:00 | direct validation | tests/test_s6_high_fidelity_audit.py | validation | 选样、Schema、模板语义、差异计算和零伪造结果测试 |
 | 2026-12-03 15:00 | experiment synthesis | artifacts/s6/R020_high_fidelity_audit_protocol_v0.1.md | documentation | 求解器映射、案例矩阵、阻塞与 R020 完成判据 |
+| 2026-12-03 16:00 | public-evidence comparison + direct implementation | src/glof_pipeline/cross_region.py | implementation | 喜马拉雅候选排序、Tsho Rolpa intake、准备度和 v0.2 划分规则 |
+| 2026-12-03 16:00 | direct implementation | scripts/build_s7_cross_region_intake.py | implementation | R021 前置产物一键构建入口 |
+| 2026-12-03 16:00 | direct implementation | scripts/download_tsho_rolpa_open_data.py | data acquisition | 小于10MB开放子集下载、大小和SHA-256校验；大型资产默认禁用 |
+| 2026-12-03 16:00 | generated decision | artifacts/s7/candidate_comparison_v0.1.json | research design | Tsho Rolpa、Imja Tsho和South Lhonak透明证据排名 |
+| 2026-12-03 16:00 | generated data manifest | artifacts/s7/tsho_rolpa_source_manifest_v0.1.json | data provenance | 两套DOI/OGL数据、文件大小、哈希和本地核验摘要 |
+| 2026-12-03 16:00 | generated contract | artifacts/s7/cross_region_intake_schema_v0.1.json | data contract | 第二案例证据与准备度接入Schema |
+| 2026-12-03 16:00 | generated split policy | artifacts/s7/benchmark_v0.2_split_policy_v0.1.json | benchmark | Tsho Rolpa held-out test-only区域隔离规则 |
+| 2026-12-03 16:00 | direct validation | tests/test_s7_cross_region.py | validation | 候选排名、Schema、准备度、大小门控、哈希和可复现导出测试 |
+| 2026-12-03 16:00 | experiment synthesis | artifacts/s7/R021_Tsho_Rolpa_case_selection_v0.1.md | documentation | 第二案例选择、数据证据、限制和R021完成判据 |

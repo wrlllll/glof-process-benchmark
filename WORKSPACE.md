@@ -4,10 +4,10 @@
 
 ## 当前状态
 
-- 当前阶段：R001—R019 与 R022 已完成，主线首版闭环；R020 前置包已完成但真实外部复核仍被输入数据阻塞，R021 待启动；
+- 当前阶段：R001—R019 与 R022 已完成，主线首版闭环；R020/R021 前置包均已完成，但真实外部复核和跨区域运行仍未完成；
 - 已完成：研究计划、核心论文精读、67 个过程变量、状态约束、模型注册表、场景 Schema和低成本弱耦合闭环；
 - 自动校验：合法场景通过，5 类非法场景均被正确拒绝；
-- 软件验证：P0—P4、反事实、同步可视化、场景库、Benchmark 和高保真提交契约全部可运行，58 项自动测试通过；
+- 软件验证：P0—P4、反事实、同步可视化、场景库、Benchmark、高保真契约和跨区域 intake 全部可运行，63 项自动测试通过；
 - 已接入首个有文献依据的低成本物理模块：P3 宽顶堰漫顶适配器；
 - P3 参数包络与速度水头消融已完成，10 次运行和 7 项检查全部通过；
 - 已接入 P1 Heller–Hager 近场初始涌浪适配器，并完成八项有效域检查；
@@ -19,7 +19,8 @@
 - 18 个分层场景全部有效，3/3 临界搜索成功，方向性违反为 0；
 - Benchmark v0.1 已冻结 3 个任务、51 条任务样本、无泄漏体积层划分、18 张输入卡、基线与统一评测器；
 - R020 已选出 9 个分层审计案例并冻结结果 Schema、提交校验器和差异指标，但 9/9 缺真实 DEM、bathymetry、垂直基准、触发体及坝料观测；
-- 下一任务：补齐高保真真实输入并运行 5 个 mandatory 案例，同时准备第二湖泊案例。
+- R021 已选择 Tsho Rolpa 作为 test-only 第二案例，核验 3 个开放小型资产；9 项适用要求中 3 项 ready；
+- 下一任务：解析 Tsho Rolpa 大型地形、垂直基准、湖容、坝体和触发变量，再运行跨区域流程。
 
 ## 快速入口
 
@@ -104,6 +105,14 @@
 - [R020 构建脚本](scripts/build_s6_high_fidelity_audit.py)
 - [外部结果评测器](scripts/evaluate_high_fidelity_submission.py)
 - [R020 前置自动测试](tests/test_s6_high_fidelity_audit.py)
+- [R021 跨区域接入入口](artifacts/s7/README.md)
+- [Tsho Rolpa 选择与数据证据](artifacts/s7/R021_Tsho_Rolpa_case_selection_v0.1.md)
+- [Tsho Rolpa 开放数据清单](artifacts/s7/tsho_rolpa_source_manifest_v0.1.json)
+- [R021 准备度报告](artifacts/s7/readiness_report_v0.1.json)
+- [Benchmark v0.2 区域划分规则](artifacts/s7/benchmark_v0.2_split_policy_v0.1.json)
+- [R021 intake 构建脚本](scripts/build_s7_cross_region_intake.py)
+- [Tsho Rolpa 小型数据下载器](scripts/download_tsho_rolpa_open_data.py)
+- [R021 前置自动测试](tests/test_s7_cross_region.py)
 - [P1 效果可视化面板](visualization/outputs/p1_effect_overview_v0.1.png)
 - [P1 可视化底层数据](visualization/outputs/p1_effect_summary_v0.1.json)
 - [P1—P2—P3 联动面板](visualization/outputs/p1_p2_p3_effect_overview_v0.1.png)
@@ -148,6 +157,7 @@ python visualization/render_s4_counterfactual_process.py
 python scripts/run_s5_scenario_library.py
 python scripts/build_benchmark_v0_1.py
 python scripts/build_s6_high_fidelity_audit.py
+python scripts/build_s7_cross_region_intake.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```
@@ -163,9 +173,9 @@ python visualization/render_p1_p2_p3_effect.py
 
 ## 下一步
 
-M6/R022 的首版任务、划分、基线和评测器已经完成，R020 的选样与契约前置也已完成。后续两条线并行：
+M6/R022 的首版任务、划分、基线和评测器已经完成，R020/R021 的选样与数据契约前置也已完成。后续两条线并行：
 
 1. R020 补齐真实 DEM、bathymetry、垂直基准、触发体和坝料观测，先运行 5 个 mandatory 案例；
-2. R021 引入第二湖泊案例，改为按湖泊/区域隔离的真实迁移测试；
+2. R021 解析 Tsho Rolpa 的完整地形、垂直基准、湖容、坝体和触发变量，并执行 test-only 迁移；
 3. 在 v0.2 中扩大物理因素、状态和临界附近样本；
 4. 接入真实遥感、DEM 或高保真帧后再开展多模态模型对比。

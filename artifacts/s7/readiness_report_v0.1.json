@@ -1,0 +1,31 @@
+{
+  "all_intake_checks_passed": true,
+  "applicable_requirement_count": 9,
+  "blocking_or_partial_fields": [
+    "topography",
+    "vertical_datum",
+    "lake_geometry_and_storage",
+    "dam_geometry_and_material",
+    "trigger_scenarios",
+    "local_checksums"
+  ],
+  "checks": {
+    "limitations_explicit": true,
+    "open_bathymetry_ready": true,
+    "reference_outputs_ready": true,
+    "schema_valid": true,
+    "selected_case_is_test_only": true
+  },
+  "cross_region_id": "GLOF_CROSS_REGION_INTAKE_V0_1",
+  "r021_status": "IN_PROGRESS_DATA_INTAKE_NOT_VALIDATION_COMPLETE",
+  "readiness_rate": 0.3333333333333333,
+  "ready_requirement_count": 3,
+  "schema_errors": [],
+  "site_id": "TSHO_ROLPA_NPL_2019",
+  "status_counts": {
+    "missing": 2,
+    "not_applicable": 1,
+    "partial": 4,
+    "ready": 3
+  }
+}

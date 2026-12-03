@@ -1,0 +1,156 @@
+{
+  "do_not_commit_data": true,
+  "files": [
+    {
+      "asset_id": "BATHYMETRY_POINTS_CSV",
+      "download_default": true,
+      "expected_bytes": 487796,
+      "relative_path": "topobathymetry/Bathymetry_TSHO_ROLPA_16MAY.csv",
+      "role": "lake_bathymetry_points",
+      "sha256": "c30620f1b1c86457a82313d4a0baad13c05a7222e6a18aeffb63081e6ff30436",
+      "size_class": "small",
+      "source_id": "TSHO_TOPOBATHY_EIDC_2021",
+      "url": "https://catalogue.ceh.ac.uk/datastore/eidchub/8e483692-3b65-41d2-a7fd-5a3cd589a71c/Bathymetry_16may/Bathymetry_TSHO_ROLPA_16MAY.csv",
+      "verified_profile": {
+        "columns": [
+          "PT_ID",
+          "East",
+          "North",
+          "Elev(m)",
+          "No_Sats",
+          "Date",
+          "Time"
+        ],
+        "horizontal_crs": "EPSG:32645",
+        "interpretation": "relative bathymetric level/depth field; absolute vertical datum is not established by this CSV alone",
+        "maximum_elev_field_value_m": 0.19,
+        "minimum_elev_field_value_m": -117.35,
+        "row_count": 6651
+      }
+    },
+    {
+      "asset_id": "TOPOBATHY_PROJECTION_PRJ",
+      "download_default": true,
+      "expected_bytes": 597,
+      "relative_path": "topobathymetry/TshoRolpa_lake_dam1_transparent_mosaic_group1.prj",
+      "role": "raster_projection_metadata",
+      "sha256": "e74846c7698294dc393e6a17d786d49bc9f2c0a6c09fa0f2b54faebb2c196ed4",
+      "size_class": "small",
+      "source_id": "TSHO_TOPOBATHY_EIDC_2021",
+      "url": "https://catalogue.ceh.ac.uk/datastore/eidchub/8e483692-3b65-41d2-a7fd-5a3cd589a71c/Lake_DSM_processed_withGCP/TshoRolpa_lake_dam1_transparent_mosaic_group1.prj",
+      "verified_profile": {
+        "horizontal_crs": "EPSG:32645",
+        "name": "WGS 84 / UTM zone 45N"
+      }
+    },
+    {
+      "asset_id": "BREACH_FLOW_SCENARIOS_CSV",
+      "download_default": true,
+      "expected_bytes": 6826914,
+      "relative_path": "reference_outputs/Breach_flow_under_different_GLOF_scenarios.csv",
+      "role": "reference_breach_depth_and_discharge_time_series",
+      "sha256": "c28a44fe1e1fa45f4fbba9625607e62c90ea752adfd7312e65c2154f5bf3c08d",
+      "size_class": "small",
+      "source_id": "TSHO_GLOF_SIM_EIDC_2021",
+      "url": "https://catalogue.ceh.ac.uk/datastore/eidchub/f4292d99-de93-4a28-a821-b2a6a826df4c/Breach_flow_under_different_GLOF_scenarios.csv",
+      "verified_profile": {
+        "data_row_count": 5999,
+        "header_semantics": "two-row header with 12 water-depth and 12 discharge series",
+        "maximum_breach_flow_depth_range_m": [
+          2.95,
+          19.07
+        ],
+        "maximum_discharge_range_m3_s": [
+          469.18,
+          7744.64
+        ],
+        "scenario_count": 12
+      }
+    },
+    {
+      "asset_id": "LAKE_BED_DSM_TIF",
+      "download_default": false,
+      "expected_bytes": 5249770902,
+      "relative_path": "topobathymetry/DSM_IDW_Lake_bed_mosaic.tif",
+      "role": "high_resolution_lake_bed_dtm",
+      "sha256": null,
+      "size_class": "very_large",
+      "source_id": "TSHO_TOPOBATHY_EIDC_2021",
+      "url": "https://catalogue.ceh.ac.uk/datastore/eidchub/8e483692-3b65-41d2-a7fd-5a3cd589a71c/Lake_DSM_processed_withGCP/DSM_IDW_Lake_bed_mosaic.tif"
+    },
+    {
+      "asset_id": "SURFACE_DSM_TIF",
+      "download_default": false,
+      "expected_bytes": 5251054162,
+      "relative_path": "topobathymetry/DSM_IDW_mosaic_fill_.tif",
+      "role": "high_resolution_surface_dsm",
+      "sha256": null,
+      "size_class": "very_large",
+      "source_id": "TSHO_TOPOBATHY_EIDC_2021",
+      "url": "https://catalogue.ceh.ac.uk/datastore/eidchub/8e483692-3b65-41d2-a7fd-5a3cd589a71c/Lake_DSM_processed_withGCP/DSM_IDW_mosaic_fill_.tif"
+    },
+    {
+      "asset_id": "REFERENCE_MAX_DEPTH_RASTERS",
+      "download_default": false,
+      "expected_bytes_each_approx": 200000000,
+      "relative_path_pattern": "reference_outputs/Maxdepth_Scenario_{1..12}.tif",
+      "role": "12_scenario_maximum_water_depth_fields",
+      "sha256": null,
+      "size_class": "large_collection",
+      "source_id": "TSHO_GLOF_SIM_EIDC_2021",
+      "url_pattern": "https://catalogue.ceh.ac.uk/datastore/eidchub/f4292d99-de93-4a28-a821-b2a6a826df4c/Maxdepth_Scenario_{1..12}.tif"
+    },
+    {
+      "asset_id": "REFERENCE_MAX_VELOCITY_RASTERS",
+      "download_default": false,
+      "expected_bytes_each_approx": 7300000,
+      "relative_path_pattern": "reference_outputs/Maxvelocity_Scenario_{1..12}.tif",
+      "role": "12_scenario_maximum_velocity_fields",
+      "sha256": null,
+      "size_class": "large_collection",
+      "source_id": "TSHO_GLOF_SIM_EIDC_2021",
+      "url_pattern": "https://catalogue.ceh.ac.uk/datastore/eidchub/f4292d99-de93-4a28-a821-b2a6a826df4c/Maxvelocity_Scenario_{1..12}.tif"
+    }
+  ],
+  "manifest_version": "0.1",
+  "notes": [
+    "Large raster assets require an explicit include-large download decision.",
+    "Remote metadata verification is not equivalent to local checksum verification.",
+    "The reference simulations are model outputs, not observed GLOF truth."
+  ],
+  "selected_for": "held_out_cross_region_protocol_transfer",
+  "site_id": "TSHO_ROLPA_NPL_2019",
+  "sources": [
+    {
+      "doi": "10.5285/8e483692-3b65-41d2-a7fd-5a3cd589a71c",
+      "license": "Open Government Licence v3.0",
+      "methods": [
+        "448 fixed-wing UAV images with ground control points",
+        "boat-mounted ultrasonic lake-bed survey"
+      ],
+      "observation_date": "2019-05-07",
+      "record_uri": "https://catalogue.ceh.ac.uk/documents/8e483692-3b65-41d2-a7fd-5a3cd589a71c",
+      "reported_crs": "WGS 84; exact raster CRS requires local inspection",
+      "reported_resolution": "0.1 m",
+      "required_attribution": "Contains data supplied by UK Centre for Ecology & Hydrology.",
+      "source_id": "TSHO_TOPOBATHY_EIDC_2021",
+      "title": "Digital elevation models and bathymetry data of Tsho Rolpa glacier lake, Nepal, 2019"
+    },
+    {
+      "doi": "10.5285/f4292d99-de93-4a28-a821-b2a6a826df4c",
+      "license": "Open Government Licence v3.0",
+      "methods": [
+        "empirical overtopping breach model",
+        "2-D depth-averaged shallow-water hydrodynamic model",
+        "12 dam-failure scenarios"
+      ],
+      "observation_date": "2020-03-31",
+      "record_uri": "https://catalogue.ceh.ac.uk/documents/f4292d99-de93-4a28-a821-b2a6a826df4c",
+      "reported_crs": "WGS 84",
+      "reported_resolution": "30 m",
+      "required_attribution": "Contains data supplied by UK Centre for Ecology & Hydrology.",
+      "source_id": "TSHO_GLOF_SIM_EIDC_2021",
+      "title": "Outburst flood simulations of various dam failure scenarios from Tsho Rolpa glacial lake, Nepal, 2020"
+    }
+  ]
+}

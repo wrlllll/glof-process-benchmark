@@ -326,3 +326,33 @@ R014—R016 完成后，单场景与首个反事实对已经具备机器可读�
 
 9/9 案例缺 toy 引用的实际 DEM、bathymetry、明确垂直基准、观测触发体和场址坝料参数，外部求解器准备度为 0%。因此 R020 状态保持 `IN_PROGRESS_BLOCKED_ON_REAL_INPUTS_AND_EXTERNAL_RUNS`；阻塞来自真实数据与外部运行，不是代码失败。
 
+## E010 — R021 Tsho Rolpa 跨区域接入前置
+
+- 日期：2026-12-03
+- 候选：Tsho Rolpa、Imja Tsho、South Lhonak
+- 选择：Tsho Rolpa（4.45/5）
+- 适用要求准备度：3/9
+- 运行命令：`python scripts/build_s7_cross_region_intake.py`
+
+### 选择证据
+
+- Tsho Rolpa 2019 UAV 地形/实测 bathymetry：DOI `10.5285/8e483692-3b65-41d2-a7fd-5a3cd589a71c`；
+- Tsho Rolpa 12 组二维水动力输出：DOI `10.5285/f4292d99-de93-4a28-a821-b2a6a826df4c`；
+- 两套数据均为 Open Government Licence v3.0；
+- 相比 Imja Tsho，Tsho Rolpa 与当前原型的方法来源更独立；
+- 相比 South Lhonak，Tsho Rolpa 的 topobathymetry 与许可更直接。
+
+### 小型数据核验
+
+默认下载器获取 3 项、共 7,315,307 字节：
+
+- 6,651 行 bathymetry CSV，SHA-256 `c30620f...30436`；
+- EPSG:32645 投影文件，SHA-256 `e74846c...96ed4`；
+- 5,999 时间步、12 场景溃口水深/流量 CSV，SHA-256 `c28a44f...c08d`。
+
+12 情景参考峰值流量约 469.18—7,744.64 m³/s；这些是二维模型输出，不是现场观测。
+
+### 状态
+
+已冻结 Tsho Rolpa 为 Benchmark v0.2 的 `held_out_test_only`，但高分辨率地形、绝对垂直基准、湖容、坝体/材料、触发场景和全量空间输出哈希尚未闭合。R021 保持 `IN_PROGRESS_DATA_INTAKE_NOT_VALIDATION_COMPLETE`，没有声称跨区域验证已完成。
+
