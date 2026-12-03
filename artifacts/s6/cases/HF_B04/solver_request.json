@@ -1,0 +1,50 @@
+{
+  "audit_id": "GLOF_HIGH_FIDELITY_AUDIT_V0_1",
+  "case_id": "HF_B04",
+  "instructions": [
+    "Do not run until all readiness blockers are resolved and hashed.",
+    "Preserve solver version, configuration, mesh, input hashes, and logs.",
+    "Map solver outputs to the shared submission schema without inventing unavailable fields."
+  ],
+  "readiness": {
+    "blockers": [
+      {
+        "code": "MISSING_DEM",
+        "detail": "Referenced DEM is unavailable: 'data/toy/palcacocha_dem.tif'.",
+        "field": "environment.dem.uri"
+      },
+      {
+        "code": "MISSING_BATHYMETRY",
+        "detail": "No bathymetry or defensible lake-depth raster is provided.",
+        "field": "environment.lake.bathymetry_uri"
+      },
+      {
+        "code": "UNSPECIFIED_VERTICAL_DATUM",
+        "detail": "Vertical datum is not operational: 'unspecified_toy'.",
+        "field": "environment.dem.vertical_datum"
+      },
+      {
+        "code": "ASSUMED_TRIGGER_INPUTS",
+        "detail": "Trigger geometry and kinematics are synthetic/assumed.",
+        "field": "trigger.source_type"
+      },
+      {
+        "code": "ASSUMED_DAM_MATERIAL",
+        "detail": "Dam material inputs are analogue assumptions, not site observations.",
+        "field": "environment.dam.material_source_type"
+      }
+    ],
+    "ready_for_external_solver": false
+  },
+  "required_outputs": [
+    "dam_front_max_water_level_elevation_m",
+    "overtopping_state",
+    "overtopping_peak_discharge_m3_s",
+    "overtopping_volume_m3",
+    "erosion_state",
+    "maximum_erosion_depth_m"
+  ],
+  "scenario_path": "cases/HF_B04/scenario_input.json",
+  "scenario_sha256": "34a1c70d0e20349a933db29d936849d45d37a9540ae8eb36fdfaaeaa2c6c788e",
+  "status": "blocked"
+}

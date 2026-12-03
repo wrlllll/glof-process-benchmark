@@ -1,0 +1,239 @@
+{
+  "applicability": [
+    {
+      "model_id": "P1_TOY",
+      "reason": "软件结构测试而非物理标签",
+      "status": "unknown"
+    }
+  ],
+  "environment": {
+    "crs": "EPSG:32718",
+    "dam": {
+      "buried_ice_presence": "absent",
+      "crest_elevation_m": 4570.0,
+      "crest_width_m": 25.0,
+      "downstream_slope_deg": 20.0,
+      "freeboard_m": 9.075439453125,
+      "grain_size_d50_m": 0.00557,
+      "impact_to_dam_distance_m": 1000.0,
+      "internal_friction_angle_deg": 35.0,
+      "material_class": "noncohesive",
+      "material_source_id": "ZHOU2026_LAB_ANALOGUE_NOT_SITE_OBSERVATION",
+      "material_source_type": "assumed",
+      "saturated_density_kg_m3": 1870.0,
+      "uniformity_coefficient": 27.77,
+      "void_ratio": 0.7,
+      "wave_propagation_angle_deg": 0.0
+    },
+    "dem": {
+      "horizontal_resolution_m": 30.0,
+      "uri": "data/toy/palcacocha_dem.tif",
+      "vertical_datum": "unspecified_toy",
+      "vertical_unit": "m"
+    },
+    "lake": {
+      "area_m2": 500000.0,
+      "bathymetry_uri": null,
+      "impact_water_depth_m": 50.0,
+      "surface_elevation_m": 4560.924560546875,
+      "volume_m3": 17000000.0,
+      "water_density_kg_m3": 1000.0
+    },
+    "site_id": "Lake_Palcacocha_toy"
+  },
+  "intervention": {
+    "baseline_value": 4562.0,
+    "intervened_value": 4560.924560546875,
+    "other_variables_fixed": true,
+    "variable_id": "lake_surface_elevation_m"
+  },
+  "observations": [],
+  "outcome": {
+    "summary": "演示场景：发生脉冲漫顶和局部侵蚀但未形成溃口。"
+  },
+  "parent_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1",
+  "process_results": [
+    {
+      "artifact_uris": [],
+      "label_confidence": "low",
+      "model_id": "P0_SCENARIO_INPUT_V0_1",
+      "outputs": {
+        "trigger_validity": "valid_entry"
+      },
+      "stage": "P0",
+      "status": "succeeded"
+    },
+    {
+      "artifact_uris": [],
+      "label_confidence": "exploratory",
+      "model_id": "P1_TOY",
+      "outputs": {
+        "initial_wave_amplitude_m": 15.0,
+        "wave_generation": "wave_generated"
+      },
+      "stage": "P1",
+      "status": "succeeded"
+    },
+    {
+      "artifact_uris": [],
+      "label_confidence": "exploratory",
+      "model_id": "P2_TOY",
+      "outputs": {
+        "dam_front_arrival_time_s": 45.0,
+        "dam_front_max_level_increment_m": 10.0,
+        "dam_front_response": "wave_reached"
+      },
+      "stage": "P2",
+      "status": "succeeded"
+    },
+    {
+      "artifact_uris": [],
+      "label_confidence": "exploratory",
+      "model_id": "P3_TOY",
+      "outputs": {
+        "overtopping_duration_s": 90.0,
+        "overtopping_peak_discharge_m3_s": 4200.0,
+        "overtopping_state": "pulse_overtopping",
+        "overtopping_volume_m3": 78000.0
+      },
+      "stage": "P3",
+      "status": "succeeded"
+    },
+    {
+      "artifact_uris": [],
+      "label_confidence": "exploratory",
+      "model_id": "P4_TOY",
+      "outputs": {
+        "breach_formed": false,
+        "erosion_probability": 0.31,
+        "erosion_state": "local_erosion"
+      },
+      "stage": "P4",
+      "status": "succeeded"
+    }
+  ],
+  "provenance": {
+    "code_version": null,
+    "created_at": "2026-11-27T12:30:00+08:00",
+    "created_by": "S1 structure prototype",
+    "sources": [
+      {
+        "citation_or_uri": "artifacts/s1/examples/scenario_valid_minimal.json",
+        "source_id": "SYNTHETIC_TOY_INPUT",
+        "source_type": "synthetic"
+      },
+      {
+        "citation_or_uri": "https://doi.org/10.5194/hess-20-2519-2016",
+        "source_id": "SOMOS2016",
+        "source_type": "paper"
+      }
+    ]
+  },
+  "scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_1P07544M",
+  "scenario_type": "counterfactual",
+  "schema_version": "0.1",
+  "trigger": {
+    "effective_entry_volume_m3": 800000.0,
+    "entry_angle_deg": 35.0,
+    "entry_density_kg_m3": 900.0,
+    "entry_duration_s": 20.0,
+    "entry_location": {
+      "coordinates": [
+        221300.0,
+        8951500.0,
+        4562.0
+      ],
+      "type": "Point"
+    },
+    "entry_thickness_m": 15.0,
+    "entry_velocity_m_s": 35.0,
+    "entry_width_m": 100.0,
+    "source_geometry": {
+      "coordinates": [
+        221000.0,
+        8952000.0,
+        5000.0
+      ],
+      "type": "Point"
+    },
+    "source_id": "SYNTHETIC_TOY_INPUT",
+    "source_type": "assumed",
+    "source_volume_m3": 1000000.0,
+    "type": "ice_avalanche"
+  },
+  "uncertainty": {
+    "input_uncertainty": [
+      {
+        "lower_m3": 500000.0,
+        "representation": "interval",
+        "upper_m3": 1500000.0,
+        "variable_id": "source_volume"
+      }
+    ],
+    "model_uncertainty": [
+      {
+        "representation": "unknown",
+        "variable_id": "P1_TOY"
+      }
+    ],
+    "output_uncertainty": [
+      {
+        "representation": "categorical_confidence",
+        "variable_id": "erosion_state"
+      }
+    ]
+  },
+  "visualization": {
+    "available_modalities": [
+      "map",
+      "three_dimensional",
+      "time_series",
+      "process_graph",
+      "text"
+    ],
+    "render_manifest_uri": null,
+    "snapshot_manifest_uri": null,
+    "time_origin": "trigger_start",
+    "time_unit": "s"
+  },
+  "workflow": {
+    "modules": [
+      {
+        "model_id": "P0_SCENARIO_INPUT_V0_1",
+        "model_version": "0.1",
+        "parameters": {},
+        "stage": "P0",
+        "status": "succeeded"
+      },
+      {
+        "model_id": "P1_TOY",
+        "model_version": "0.1",
+        "parameters": {},
+        "stage": "P1",
+        "status": "succeeded"
+      },
+      {
+        "model_id": "P2_TOY",
+        "model_version": "0.1",
+        "parameters": {},
+        "stage": "P2",
+        "status": "succeeded"
+      },
+      {
+        "model_id": "P3_TOY",
+        "model_version": "0.1",
+        "parameters": {},
+        "stage": "P3",
+        "status": "succeeded"
+      },
+      {
+        "model_id": "P4_TOY",
+        "model_version": "0.1",
+        "parameters": {},
+        "stage": "P4",
+        "status": "succeeded"
+      }
+    ],
+    "workflow_id": "P0_P4_TOY_V0_1"
+  }
+}

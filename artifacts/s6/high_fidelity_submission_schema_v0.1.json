@@ -1,0 +1,296 @@
+{
+  "$id": "https://example.org/glof/high_fidelity_submission_v0.1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifacts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_type": {
+            "enum": [
+              "time_series",
+              "spatial_field",
+              "mesh",
+              "log",
+              "configuration",
+              "visualization",
+              "other"
+            ]
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uri": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_type",
+          "uri",
+          "sha256"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "case_id": {
+      "pattern": "^HF_[AB][0-9]{2}$",
+      "type": "string"
+    },
+    "covered_stages": {
+      "items": {
+        "enum": [
+          "P0",
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ]
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "input_provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "bathymetry_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dem_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mesh_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parameter_bundle_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scenario_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "scenario_sha256",
+        "dem_sha256",
+        "bathymetry_sha256",
+        "mesh_sha256",
+        "parameter_bundle_sha256"
+      ],
+      "type": "object"
+    },
+    "limitations": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "outputs": {
+      "additionalProperties": false,
+      "properties": {
+        "dam_front_max_water_level_elevation_m": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "erosion_state": {
+          "enum": [
+            "none",
+            "local_erosion",
+            "progressive_erosion",
+            "breach_formed",
+            "indeterminate",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "maximum_erosion_depth_m": {
+          "minimum": 0.0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "overtopping_peak_discharge_m3_s": {
+          "minimum": 0.0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "overtopping_state": {
+          "enum": [
+            "no_overtopping",
+            "pulse_overtopping",
+            "sustained_overtopping",
+            "indeterminate",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "overtopping_volume_m3": {
+          "minimum": 0.0,
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "dam_front_max_water_level_elevation_m",
+        "overtopping_state",
+        "overtopping_peak_discharge_m3_s",
+        "overtopping_volume_m3",
+        "erosion_state",
+        "maximum_erosion_depth_m"
+      ],
+      "type": "object"
+    },
+    "run_provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "hardware": {
+          "type": "string"
+        },
+        "operator": {
+          "type": "string"
+        },
+        "random_seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "runtime_seconds": {
+          "minimum": 0.0,
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "created_at",
+        "runtime_seconds",
+        "hardware",
+        "operator",
+        "random_seed"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "0.1"
+    },
+    "solver": {
+      "additionalProperties": false,
+      "properties": {
+        "configuration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fidelity_class": {
+          "enum": [
+            "depth_averaged_2d",
+            "multiphase_depth_averaged",
+            "coupled_hydro_morphodynamic",
+            "three_dimensional_vof",
+            "other"
+          ]
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_uri": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "fidelity_class",
+        "source_uri",
+        "configuration_sha256"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "enum": [
+        "succeeded",
+        "partial",
+        "failed"
+      ]
+    },
+    "submission_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "submission_kind": {
+      "enum": [
+        "template",
+        "result"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "submission_kind",
+    "submission_id",
+    "case_id",
+    "solver",
+    "status",
+    "covered_stages",
+    "input_provenance",
+    "outputs",
+    "artifacts",
+    "run_provenance",
+    "limitations"
+  ],
+  "title": "GLOF high-fidelity audit submission v0.1",
+  "type": "object"
+}

@@ -1,0 +1,41 @@
+{
+  "artifacts": [],
+  "case_id": "HF_A01",
+  "covered_stages": [],
+  "input_provenance": {
+    "bathymetry_sha256": null,
+    "dem_sha256": null,
+    "mesh_sha256": null,
+    "parameter_bundle_sha256": null,
+    "scenario_sha256": "0fb3d7ebeb491ed34b1570f94797a0d6069cd3890c5cb9f2cf88881e8517a233"
+  },
+  "limitations": [
+    "Template only; replace placeholders and set submission_kind=result."
+  ],
+  "outputs": {
+    "dam_front_max_water_level_elevation_m": null,
+    "erosion_state": null,
+    "maximum_erosion_depth_m": null,
+    "overtopping_peak_discharge_m3_s": null,
+    "overtopping_state": null,
+    "overtopping_volume_m3": null
+  },
+  "run_provenance": {
+    "created_at": "1970-01-01T00:00:00Z",
+    "hardware": "REPLACE_WITH_HARDWARE",
+    "operator": "REPLACE_WITH_OPERATOR",
+    "random_seed": null,
+    "runtime_seconds": null
+  },
+  "schema_version": "0.1",
+  "solver": {
+    "configuration_sha256": null,
+    "fidelity_class": "other",
+    "name": "REPLACE_WITH_SOLVER_NAME",
+    "source_uri": "REPLACE_WITH_OFFICIAL_SOURCE_URI",
+    "version": "REPLACE_WITH_SOLVER_VERSION"
+  },
+  "status": "partial",
+  "submission_id": "TEMPLATE_HF_A01",
+  "submission_kind": "template"
+}

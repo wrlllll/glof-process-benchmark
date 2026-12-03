@@ -4,10 +4,10 @@
 
 ## 当前状态
 
-- 当前阶段：R001—R019 与 R022 已完成，主线首版闭环；进入 R020 高保真抽样复核和 R021 跨区域扩展；
+- 当前阶段：R001—R019 与 R022 已完成，主线首版闭环；R020 前置包已完成但真实外部复核仍被输入数据阻塞，R021 待启动；
 - 已完成：研究计划、核心论文精读、67 个过程变量、状态约束、模型注册表、场景 Schema和低成本弱耦合闭环；
 - 自动校验：合法场景通过，5 类非法场景均被正确拒绝；
-- 软件验证：P0—P4、反事实、同步可视化、场景库和 Benchmark 全部可运行，53 项自动测试通过；
+- 软件验证：P0—P4、反事实、同步可视化、场景库、Benchmark 和高保真提交契约全部可运行，58 项自动测试通过；
 - 已接入首个有文献依据的低成本物理模块：P3 宽顶堰漫顶适配器；
 - P3 参数包络与速度水头消融已完成，10 次运行和 7 项检查全部通过；
 - 已接入 P1 Heller–Hager 近场初始涌浪适配器，并完成八项有效域检查；
@@ -18,7 +18,8 @@
 - 191 个原生时间帧已映射为同步三维过程场景、二维过程线、P0—P4 状态图和逐帧 provenance；
 - 18 个分层场景全部有效，3/3 临界搜索成功，方向性违反为 0；
 - Benchmark v0.1 已冻结 3 个任务、51 条任务样本、无泄漏体积层划分、18 张输入卡、基线与统一评测器；
-- 下一任务：用高保真抽样与第二湖泊案例校准标签可信度和真实迁移能力。
+- R020 已选出 9 个分层审计案例并冻结结果 Schema、提交校验器和差异指标，但 9/9 缺真实 DEM、bathymetry、垂直基准、触发体及坝料观测；
+- 下一任务：补齐高保真真实输入并运行 5 个 mandatory 案例，同时准备第二湖泊案例。
 
 ## 快速入口
 
@@ -95,6 +96,14 @@
 - [Benchmark 构建脚本](scripts/build_benchmark_v0_1.py)
 - [Benchmark 预测评测器](scripts/evaluate_benchmark_predictions.py)
 - [Benchmark 自动测试](tests/test_s6_benchmark.py)
+- [R020 高保真审计入口](artifacts/s6/README.md)
+- [R020 方法、选样和完成判据](artifacts/s6/R020_high_fidelity_audit_protocol_v0.1.md)
+- [R020 9 案例清单](artifacts/s6/high_fidelity_audit_cases_v0.1.json)
+- [外部求解器结果 Schema](artifacts/s6/high_fidelity_submission_schema_v0.1.json)
+- [R020 准备度与质量报告](artifacts/s6/quality_report_v0.1.json)
+- [R020 构建脚本](scripts/build_s6_high_fidelity_audit.py)
+- [外部结果评测器](scripts/evaluate_high_fidelity_submission.py)
+- [R020 前置自动测试](tests/test_s6_high_fidelity_audit.py)
 - [P1 效果可视化面板](visualization/outputs/p1_effect_overview_v0.1.png)
 - [P1 可视化底层数据](visualization/outputs/p1_effect_summary_v0.1.json)
 - [P1—P2—P3 联动面板](visualization/outputs/p1_p2_p3_effect_overview_v0.1.png)
@@ -138,6 +147,7 @@ python scripts/run_s3_lake_level_lowering_counterfactual.py
 python visualization/render_s4_counterfactual_process.py
 python scripts/run_s5_scenario_library.py
 python scripts/build_benchmark_v0_1.py
+python scripts/build_s6_high_fidelity_audit.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```
@@ -153,9 +163,9 @@ python visualization/render_p1_p2_p3_effect.py
 
 ## 下一步
 
-M6/R022 的首版任务、划分、基线和评测器已经完成。后续两条线并行：
+M6/R022 的首版任务、划分、基线和评测器已经完成，R020 的选样与契约前置也已完成。后续两条线并行：
 
-1. R020 选取典型、临界和模型分歧样本做高保真复核；
+1. R020 补齐真实 DEM、bathymetry、垂直基准、触发体和坝料观测，先运行 5 个 mandatory 案例；
 2. R021 引入第二湖泊案例，改为按湖泊/区域隔离的真实迁移测试；
 3. 在 v0.2 中扩大物理因素、状态和临界附近样本；
 4. 接入真实遥感、DEM 或高保真帧后再开展多模态模型对比。

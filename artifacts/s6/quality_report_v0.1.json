@@ -1,0 +1,31 @@
+{
+  "all_package_checks_passed": true,
+  "audit_id": "GLOF_HIGH_FIDELITY_AUDIT_V0_1",
+  "blocker_counts": {
+    "ASSUMED_DAM_MATERIAL": 9,
+    "ASSUMED_TRIGGER_INPUTS": 9,
+    "MISSING_BATHYMETRY": 9,
+    "MISSING_DEM": 9,
+    "UNSPECIFIED_VERTICAL_DATUM": 9
+  },
+  "case_count": 9,
+  "extended_case_count": 4,
+  "external_result_count": 0,
+  "external_solver_readiness_rate": 0.0,
+  "external_solver_ready_case_count": 0,
+  "mandatory_case_count": 5,
+  "package_checks": {
+    "all_case_inputs_written": true,
+    "all_low_cost_references_succeeded": true,
+    "all_solver_requests_written": true,
+    "case_ids_unique": true,
+    "external_results_not_fabricated": true,
+    "missing_readiness_inputs_explicit": true,
+    "nine_cases_selected": true,
+    "scenario_hashes_unique": true,
+    "submission_template_valid": true,
+    "tier_counts_correct": true
+  },
+  "r020_status": "IN_PROGRESS_BLOCKED_ON_REAL_INPUTS_AND_EXTERNAL_RUNS",
+  "template_validation_errors": []
+}

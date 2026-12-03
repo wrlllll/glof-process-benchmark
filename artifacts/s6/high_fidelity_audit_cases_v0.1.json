@@ -1,0 +1,878 @@
+{
+  "audit_id": "GLOF_HIGH_FIDELITY_AUDIT_V0_1",
+  "case_count": 9,
+  "cases": [
+    {
+      "case_id": "HF_A01",
+      "category": "typical_overtopping",
+      "effective_entry_volume_scale": 1.0,
+      "lake_level_lowering_m": 0.0,
+      "low_cost_reference": {
+        "code_version": "8adc724c61d860055bb2131855d930bc2988ef51",
+        "label_semantics": "mixed_fidelity_pipeline_not_validated_hazard_truth",
+        "outputs": {
+          "dam_front_max_water_level_elevation_m": 4570.463227,
+          "erosion_state": "local_erosion",
+          "maximum_erosion_depth_m": 0.000186364,
+          "overtopping_peak_discharge_m3_s": 40.46069,
+          "overtopping_state": "pulse_overtopping",
+          "overtopping_volume_m3": 95.756269
+        },
+        "run_id": "20261203T151928Z_bce410b3",
+        "run_status": "succeeded",
+        "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1/20261203T151928Z_bce410b3",
+        "stage_bindings": {
+          "P0": {
+            "model_id": "P0_TOY_TRIGGER_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P1": {
+            "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P2": {
+            "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P3": {
+            "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P4": {
+            "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          }
+        }
+      },
+      "physical_input_sha256": "1258f9ab0e1d6fcf74efbbbffd1e40dce2ddb7f328f7a030c204ce785d72872e",
+      "readiness": {
+        "blockers": [
+          {
+            "code": "MISSING_DEM",
+            "detail": "Referenced DEM is unavailable: 'data/toy/palcacocha_dem.tif'.",
+            "field": "environment.dem.uri"
+          },
+          {
+            "code": "MISSING_BATHYMETRY",
+            "detail": "No bathymetry or defensible lake-depth raster is provided.",
+            "field": "environment.lake.bathymetry_uri"
+          },
+          {
+            "code": "UNSPECIFIED_VERTICAL_DATUM",
+            "detail": "Vertical datum is not operational: 'unspecified_toy'.",
+            "field": "environment.dem.vertical_datum"
+          },
+          {
+            "code": "ASSUMED_TRIGGER_INPUTS",
+            "detail": "Trigger geometry and kinematics are synthetic/assumed.",
+            "field": "trigger.source_type"
+          },
+          {
+            "code": "ASSUMED_DAM_MATERIAL",
+            "detail": "Dam material inputs are analogue assumptions, not site observations.",
+            "field": "environment.dam.material_source_type"
+          }
+        ],
+        "ready_for_external_solver": false
+      },
+      "required_comparison_outputs": [
+        "dam_front_max_water_level_elevation_m",
+        "overtopping_state",
+        "overtopping_peak_discharge_m3_s",
+        "overtopping_volume_m3",
+        "erosion_state",
+        "maximum_erosion_depth_m"
+      ],
+      "scenario_path": "cases/HF_A01/scenario_input.json",
+      "scenario_sha256": "0fb3d7ebeb491ed34b1570f94797a0d6069cd3890c5cb9f2cf88881e8517a233",
+      "selection_reason": "Central volume stratum with pulse overtopping and local erosion.",
+      "solver_request_path": "cases/HF_A01/solver_request.json",
+      "source_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1",
+      "tier": "mandatory"
+    },
+    {
+      "case_id": "HF_A02",
+      "category": "clear_no_overtopping_control",
+      "effective_entry_volume_scale": 1.0,
+      "lake_level_lowering_m": 5.0,
+      "low_cost_reference": {
+        "code_version": "8adc724c61d860055bb2131855d930bc2988ef51",
+        "label_semantics": "mixed_fidelity_pipeline_not_validated_hazard_truth",
+        "outputs": {
+          "dam_front_max_water_level_elevation_m": 4565.463227,
+          "erosion_state": "none",
+          "maximum_erosion_depth_m": 0.0,
+          "overtopping_peak_discharge_m3_s": 0.0,
+          "overtopping_state": "no_overtopping",
+          "overtopping_volume_m3": 0.0
+        },
+        "run_id": "20261203T151929Z_e1382756",
+        "run_status": "succeeded",
+        "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1_LAKE_MINUS_5M/20261203T151929Z_e1382756",
+        "stage_bindings": {
+          "P0": {
+            "model_id": "P0_TOY_TRIGGER_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P1": {
+            "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P2": {
+            "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P3": {
+            "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P4": {
+            "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+            "model_version": "0.1",
+            "status": "not_applicable"
+          }
+        }
+      },
+      "physical_input_sha256": "75f2fe247f9e5504e77d02ad13d7fc1c51962462c06f100fe1e1e83ecaf4e723",
+      "readiness": {
+        "blockers": [
+          {
+            "code": "MISSING_DEM",
+            "detail": "Referenced DEM is unavailable: 'data/toy/palcacocha_dem.tif'.",
+            "field": "environment.dem.uri"
+          },
+          {
+            "code": "MISSING_BATHYMETRY",
+            "detail": "No bathymetry or defensible lake-depth raster is provided.",
+            "field": "environment.lake.bathymetry_uri"
+          },
+          {
+            "code": "UNSPECIFIED_VERTICAL_DATUM",
+            "detail": "Vertical datum is not operational: 'unspecified_toy'.",
+            "field": "environment.dem.vertical_datum"
+          },
+          {
+            "code": "ASSUMED_TRIGGER_INPUTS",
+            "detail": "Trigger geometry and kinematics are synthetic/assumed.",
+            "field": "trigger.source_type"
+          },
+          {
+            "code": "ASSUMED_DAM_MATERIAL",
+            "detail": "Dam material inputs are analogue assumptions, not site observations.",
+            "field": "environment.dam.material_source_type"
+          }
+        ],
+        "ready_for_external_solver": false
+      },
+      "required_comparison_outputs": [
+        "dam_front_max_water_level_elevation_m",
+        "overtopping_state",
+        "overtopping_peak_discharge_m3_s",
+        "overtopping_volume_m3",
+        "erosion_state",
+        "maximum_erosion_depth_m"
+      ],
+      "scenario_path": "cases/HF_A02/scenario_input.json",
+      "scenario_sha256": "6a01193740423809314ade26064ff8fa2ad4764bc29ea2477d89cb2d33a890bf",
+      "selection_reason": "Central volume stratum far from the reduced-order overtopping boundary.",
+      "solver_request_path": "cases/HF_A02/solver_request.json",
+      "source_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_LAKE_MINUS_5M",
+      "tier": "mandatory"
+    },
+    {
+      "case_id": "HF_A03",
+      "category": "high_forcing_erosion",
+      "effective_entry_volume_scale": 1.25,
+      "lake_level_lowering_m": 0.0,
+      "low_cost_reference": {
+        "code_version": "8adc724c61d860055bb2131855d930bc2988ef51",
+        "label_semantics": "mixed_fidelity_pipeline_not_validated_hazard_truth",
+        "outputs": {
+          "dam_front_max_water_level_elevation_m": 4570.849485,
+          "erosion_state": "local_erosion",
+          "maximum_erosion_depth_m": 0.000394392,
+          "overtopping_peak_discharge_m3_s": 67.602451,
+          "overtopping_state": "pulse_overtopping",
+          "overtopping_volume_m3": 183.182558
+        },
+        "run_id": "20261203T151929Z_e31ca785",
+        "run_status": "succeeded",
+        "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1P25/20261203T151929Z_e31ca785",
+        "stage_bindings": {
+          "P0": {
+            "model_id": "P0_TOY_TRIGGER_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P1": {
+            "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P2": {
+            "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P3": {
+            "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P4": {
+            "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          }
+        }
+      },
+      "physical_input_sha256": "3f4ee1c0bbca60479faecdd7eaa90c38e48095a8836dd2e8ce9f2732b918dfcc",
+      "readiness": {
+        "blockers": [
+          {
+            "code": "MISSING_DEM",
+            "detail": "Referenced DEM is unavailable: 'data/toy/palcacocha_dem.tif'.",
+            "field": "environment.dem.uri"
+          },
+          {
+            "code": "MISSING_BATHYMETRY",
+            "detail": "No bathymetry or defensible lake-depth raster is provided.",
+            "field": "environment.lake.bathymetry_uri"
+          },
+          {
+            "code": "UNSPECIFIED_VERTICAL_DATUM",
+            "detail": "Vertical datum is not operational: 'unspecified_toy'.",
+            "field": "environment.dem.vertical_datum"
+          },
+          {
+            "code": "ASSUMED_TRIGGER_INPUTS",
+            "detail": "Trigger geometry and kinematics are synthetic/assumed.",
+            "field": "trigger.source_type"
+          },
+          {
+            "code": "ASSUMED_DAM_MATERIAL",
+            "detail": "Dam material inputs are analogue assumptions, not site observations.",
+            "field": "environment.dam.material_source_type"
+          }
+        ],
+        "ready_for_external_solver": false
+      },
+      "required_comparison_outputs": [
+        "dam_front_max_water_level_elevation_m",
+        "overtopping_state",
+        "overtopping_peak_discharge_m3_s",
+        "overtopping_volume_m3",
+        "erosion_state",
+        "maximum_erosion_depth_m"
+      ],
+      "scenario_path": "cases/HF_A03/scenario_input.json",
+      "scenario_sha256": "9dba17f05b446c0d78c46cef586141b1fce119a44d6f6407871ef084dbd66b7a",
+      "selection_reason": "Largest pilot forcing with the highest reduced-order discharge and erosion.",
+      "solver_request_path": "cases/HF_A03/solver_request.json",
+      "source_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25",
+      "tier": "mandatory"
+    },
+    {
+      "case_id": "HF_A04",
+      "category": "critical_overtopping_side",
+      "critical_interval_m": [
+        1.075439453125,
+        1.0760498046875
+      ],
+      "effective_entry_volume_scale": 1.0,
+      "lake_level_lowering_m": 1.075439453125,
+      "low_cost_reference": {
+        "code_version": "8adc724c61d860055bb2131855d930bc2988ef51",
+        "label_semantics": "mixed_fidelity_pipeline_not_validated_hazard_truth",
+        "outputs": {
+          "dam_front_max_water_level_elevation_m": 4569.387788,
+          "erosion_state": "none",
+          "maximum_erosion_depth_m": 0.0,
+          "overtopping_peak_discharge_m3_s": 0.000496,
+          "overtopping_state": "pulse_overtopping",
+          "overtopping_volume_m3": 0.000142
+        },
+        "run_id": "20261203T151929Z_16ac50b7",
+        "run_status": "succeeded",
+        "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_1P07544M/20261203T151929Z_16ac50b7",
+        "stage_bindings": {
+          "P0": {
+            "model_id": "P0_TOY_TRIGGER_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P1": {
+            "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P2": {
+            "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P3": {
+            "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P4": {
+            "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          }
+        }
+      },
+      "physical_input_sha256": "1c10f98460e140a8f6895bdeabc4dcad1d1a578c2fcd2dc24958c5c469005f49",
+      "readiness": {
+        "blockers": [
+          {
+            "code": "MISSING_DEM",
+            "detail": "Referenced DEM is unavailable: 'data/toy/palcacocha_dem.tif'.",
+            "field": "environment.dem.uri"
+          },
+          {
+            "code": "MISSING_BATHYMETRY",
+            "detail": "No bathymetry or defensible lake-depth raster is provided.",
+            "field": "environment.lake.bathymetry_uri"
+          },
+          {
+            "code": "UNSPECIFIED_VERTICAL_DATUM",
+            "detail": "Vertical datum is not operational: 'unspecified_toy'.",
+            "field": "environment.dem.vertical_datum"
+          },
+          {
+            "code": "ASSUMED_TRIGGER_INPUTS",
+            "detail": "Trigger geometry and kinematics are synthetic/assumed.",
+            "field": "trigger.source_type"
+          },
+          {
+            "code": "ASSUMED_DAM_MATERIAL",
+            "detail": "Dam material inputs are analogue assumptions, not site observations.",
+            "field": "environment.dam.material_source_type"
+          }
+        ],
+        "ready_for_external_solver": false
+      },
+      "required_comparison_outputs": [
+        "dam_front_max_water_level_elevation_m",
+        "overtopping_state",
+        "overtopping_peak_discharge_m3_s",
+        "overtopping_volume_m3",
+        "erosion_state",
+        "maximum_erosion_depth_m"
+      ],
+      "scenario_path": "cases/HF_A04/scenario_input.json",
+      "scenario_sha256": "544aa2f4c3bc2fa08569fd1e98af463e1e55911e036d207eefbd4bc24b894dd9",
+      "selection_reason": "Reduced-order last overtopping of the bracketed transition at volume scale 1.",
+      "solver_request_path": "cases/HF_A04/solver_request.json",
+      "source_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_1P07544M",
+      "tier": "mandatory"
+    },
+    {
+      "case_id": "HF_A05",
+      "category": "critical_safe_side",
+      "critical_interval_m": [
+        1.075439453125,
+        1.0760498046875
+      ],
+      "effective_entry_volume_scale": 1.0,
+      "lake_level_lowering_m": 1.0760498046875,
+      "low_cost_reference": {
+        "code_version": "8adc724c61d860055bb2131855d930bc2988ef51",
+        "label_semantics": "mixed_fidelity_pipeline_not_validated_hazard_truth",
+        "outputs": {
+          "dam_front_max_water_level_elevation_m": 4569.387177,
+          "erosion_state": "none",
+          "maximum_erosion_depth_m": 0.0,
+          "overtopping_peak_discharge_m3_s": 0.0,
+          "overtopping_state": "no_overtopping",
+          "overtopping_volume_m3": 0.0
+        },
+        "run_id": "20261203T151929Z_93f67ef8",
+        "run_status": "succeeded",
+        "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_1P07605M/20261203T151929Z_93f67ef8",
+        "stage_bindings": {
+          "P0": {
+            "model_id": "P0_TOY_TRIGGER_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P1": {
+            "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P2": {
+            "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P3": {
+            "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P4": {
+            "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+            "model_version": "0.1",
+            "status": "not_applicable"
+          }
+        }
+      },
+      "physical_input_sha256": "7ed63e8df719f33b82323ab76e0b3678a35788853cf663d088941bb63207bd17",
+      "readiness": {
+        "blockers": [
+          {
+            "code": "MISSING_DEM",
+            "detail": "Referenced DEM is unavailable: 'data/toy/palcacocha_dem.tif'.",
+            "field": "environment.dem.uri"
+          },
+          {
+            "code": "MISSING_BATHYMETRY",
+            "detail": "No bathymetry or defensible lake-depth raster is provided.",
+            "field": "environment.lake.bathymetry_uri"
+          },
+          {
+            "code": "UNSPECIFIED_VERTICAL_DATUM",
+            "detail": "Vertical datum is not operational: 'unspecified_toy'.",
+            "field": "environment.dem.vertical_datum"
+          },
+          {
+            "code": "ASSUMED_TRIGGER_INPUTS",
+            "detail": "Trigger geometry and kinematics are synthetic/assumed.",
+            "field": "trigger.source_type"
+          },
+          {
+            "code": "ASSUMED_DAM_MATERIAL",
+            "detail": "Dam material inputs are analogue assumptions, not site observations.",
+            "field": "environment.dam.material_source_type"
+          }
+        ],
+        "ready_for_external_solver": false
+      },
+      "required_comparison_outputs": [
+        "dam_front_max_water_level_elevation_m",
+        "overtopping_state",
+        "overtopping_peak_discharge_m3_s",
+        "overtopping_volume_m3",
+        "erosion_state",
+        "maximum_erosion_depth_m"
+      ],
+      "scenario_path": "cases/HF_A05/scenario_input.json",
+      "scenario_sha256": "0b1da101918f7de58f7efbd4307778ac6921ccc0eddca33259bf1372556737a2",
+      "selection_reason": "Reduced-order first no overtopping of the bracketed transition at volume scale 1.",
+      "solver_request_path": "cases/HF_A05/solver_request.json",
+      "source_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1_CRITICAL_1P07605M",
+      "tier": "mandatory"
+    },
+    {
+      "case_id": "HF_B01",
+      "category": "critical_overtopping_side",
+      "critical_interval_m": [
+        0.5401611328125,
+        0.540771484375
+      ],
+      "effective_entry_volume_scale": 0.75,
+      "lake_level_lowering_m": 0.5401611328125,
+      "low_cost_reference": {
+        "code_version": "8adc724c61d860055bb2131855d930bc2988ef51",
+        "label_semantics": "mixed_fidelity_pipeline_not_validated_hazard_truth",
+        "outputs": {
+          "dam_front_max_water_level_elevation_m": 4569.449866,
+          "erosion_state": "none",
+          "maximum_erosion_depth_m": 0.0,
+          "overtopping_peak_discharge_m3_s": 0.000403,
+          "overtopping_state": "pulse_overtopping",
+          "overtopping_volume_m3": 0.000215
+        },
+        "run_id": "20261203T151929Z_e2212ddf",
+        "run_status": "succeeded",
+        "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_0P540161M/20261203T151929Z_e2212ddf",
+        "stage_bindings": {
+          "P0": {
+            "model_id": "P0_TOY_TRIGGER_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P1": {
+            "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P2": {
+            "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P3": {
+            "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P4": {
+            "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          }
+        }
+      },
+      "physical_input_sha256": "ea24449b66f6c7905832c2228a8e1110e98de1ca68adb7451943ef75bf7d3ce6",
+      "readiness": {
+        "blockers": [
+          {
+            "code": "MISSING_DEM",
+            "detail": "Referenced DEM is unavailable: 'data/toy/palcacocha_dem.tif'.",
+            "field": "environment.dem.uri"
+          },
+          {
+            "code": "MISSING_BATHYMETRY",
+            "detail": "No bathymetry or defensible lake-depth raster is provided.",
+            "field": "environment.lake.bathymetry_uri"
+          },
+          {
+            "code": "UNSPECIFIED_VERTICAL_DATUM",
+            "detail": "Vertical datum is not operational: 'unspecified_toy'.",
+            "field": "environment.dem.vertical_datum"
+          },
+          {
+            "code": "ASSUMED_TRIGGER_INPUTS",
+            "detail": "Trigger geometry and kinematics are synthetic/assumed.",
+            "field": "trigger.source_type"
+          },
+          {
+            "code": "ASSUMED_DAM_MATERIAL",
+            "detail": "Dam material inputs are analogue assumptions, not site observations.",
+            "field": "environment.dam.material_source_type"
+          }
+        ],
+        "ready_for_external_solver": false
+      },
+      "required_comparison_outputs": [
+        "dam_front_max_water_level_elevation_m",
+        "overtopping_state",
+        "overtopping_peak_discharge_m3_s",
+        "overtopping_volume_m3",
+        "erosion_state",
+        "maximum_erosion_depth_m"
+      ],
+      "scenario_path": "cases/HF_B01/scenario_input.json",
+      "scenario_sha256": "7261e865ac5b0e5833053b4dac5f0185e6570b81a507600f8baa3703bb2a3879",
+      "selection_reason": "Reduced-order last overtopping of the bracketed transition at volume scale 0.75.",
+      "solver_request_path": "cases/HF_B01/solver_request.json",
+      "source_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_0P540161M",
+      "tier": "extended"
+    },
+    {
+      "case_id": "HF_B02",
+      "category": "critical_safe_side",
+      "critical_interval_m": [
+        0.5401611328125,
+        0.540771484375
+      ],
+      "effective_entry_volume_scale": 0.75,
+      "lake_level_lowering_m": 0.540771484375,
+      "low_cost_reference": {
+        "code_version": "8adc724c61d860055bb2131855d930bc2988ef51",
+        "label_semantics": "mixed_fidelity_pipeline_not_validated_hazard_truth",
+        "outputs": {
+          "dam_front_max_water_level_elevation_m": 4569.449256,
+          "erosion_state": "none",
+          "maximum_erosion_depth_m": 0.0,
+          "overtopping_peak_discharge_m3_s": 0.0,
+          "overtopping_state": "no_overtopping",
+          "overtopping_volume_m3": 0.0
+        },
+        "run_id": "20261203T151929Z_71bc2f58",
+        "run_status": "succeeded",
+        "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_0P540771M/20261203T151929Z_71bc2f58",
+        "stage_bindings": {
+          "P0": {
+            "model_id": "P0_TOY_TRIGGER_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P1": {
+            "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P2": {
+            "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P3": {
+            "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P4": {
+            "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+            "model_version": "0.1",
+            "status": "not_applicable"
+          }
+        }
+      },
+      "physical_input_sha256": "d94541e865d9cc6864860097f72163f5719cad67614a2d29ebf95cfdc102f7e5",
+      "readiness": {
+        "blockers": [
+          {
+            "code": "MISSING_DEM",
+            "detail": "Referenced DEM is unavailable: 'data/toy/palcacocha_dem.tif'.",
+            "field": "environment.dem.uri"
+          },
+          {
+            "code": "MISSING_BATHYMETRY",
+            "detail": "No bathymetry or defensible lake-depth raster is provided.",
+            "field": "environment.lake.bathymetry_uri"
+          },
+          {
+            "code": "UNSPECIFIED_VERTICAL_DATUM",
+            "detail": "Vertical datum is not operational: 'unspecified_toy'.",
+            "field": "environment.dem.vertical_datum"
+          },
+          {
+            "code": "ASSUMED_TRIGGER_INPUTS",
+            "detail": "Trigger geometry and kinematics are synthetic/assumed.",
+            "field": "trigger.source_type"
+          },
+          {
+            "code": "ASSUMED_DAM_MATERIAL",
+            "detail": "Dam material inputs are analogue assumptions, not site observations.",
+            "field": "environment.dam.material_source_type"
+          }
+        ],
+        "ready_for_external_solver": false
+      },
+      "required_comparison_outputs": [
+        "dam_front_max_water_level_elevation_m",
+        "overtopping_state",
+        "overtopping_peak_discharge_m3_s",
+        "overtopping_volume_m3",
+        "erosion_state",
+        "maximum_erosion_depth_m"
+      ],
+      "scenario_path": "cases/HF_B02/scenario_input.json",
+      "scenario_sha256": "02ce67d0f5fba16708df1f9a12cfe4dec42a80e8ab971a710a94b231126f8cda",
+      "selection_reason": "Reduced-order first no overtopping of the bracketed transition at volume scale 0.75.",
+      "solver_request_path": "cases/HF_B02/solver_request.json",
+      "source_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_0P75_CRITICAL_0P540771M",
+      "tier": "extended"
+    },
+    {
+      "case_id": "HF_B03",
+      "category": "critical_overtopping_side",
+      "critical_interval_m": [
+        1.514892578125,
+        1.5155029296875
+      ],
+      "effective_entry_volume_scale": 1.25,
+      "lake_level_lowering_m": 1.514892578125,
+      "low_cost_reference": {
+        "code_version": "8adc724c61d860055bb2131855d930bc2988ef51",
+        "label_semantics": "mixed_fidelity_pipeline_not_validated_hazard_truth",
+        "outputs": {
+          "dam_front_max_water_level_elevation_m": 4569.334593,
+          "erosion_state": "none",
+          "maximum_erosion_depth_m": 0.0,
+          "overtopping_peak_discharge_m3_s": 9.5e-05,
+          "overtopping_state": "pulse_overtopping",
+          "overtopping_volume_m3": 2.8e-05
+        },
+        "run_id": "20261203T151929Z_6b90ed10",
+        "run_status": "succeeded",
+        "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_1P51489M/20261203T151929Z_6b90ed10",
+        "stage_bindings": {
+          "P0": {
+            "model_id": "P0_TOY_TRIGGER_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P1": {
+            "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P2": {
+            "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P3": {
+            "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P4": {
+            "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          }
+        }
+      },
+      "physical_input_sha256": "293e112e3e3a4a94a9a0132d57d5f06e3de3035d43086d7448040fb1814f1e40",
+      "readiness": {
+        "blockers": [
+          {
+            "code": "MISSING_DEM",
+            "detail": "Referenced DEM is unavailable: 'data/toy/palcacocha_dem.tif'.",
+            "field": "environment.dem.uri"
+          },
+          {
+            "code": "MISSING_BATHYMETRY",
+            "detail": "No bathymetry or defensible lake-depth raster is provided.",
+            "field": "environment.lake.bathymetry_uri"
+          },
+          {
+            "code": "UNSPECIFIED_VERTICAL_DATUM",
+            "detail": "Vertical datum is not operational: 'unspecified_toy'.",
+            "field": "environment.dem.vertical_datum"
+          },
+          {
+            "code": "ASSUMED_TRIGGER_INPUTS",
+            "detail": "Trigger geometry and kinematics are synthetic/assumed.",
+            "field": "trigger.source_type"
+          },
+          {
+            "code": "ASSUMED_DAM_MATERIAL",
+            "detail": "Dam material inputs are analogue assumptions, not site observations.",
+            "field": "environment.dam.material_source_type"
+          }
+        ],
+        "ready_for_external_solver": false
+      },
+      "required_comparison_outputs": [
+        "dam_front_max_water_level_elevation_m",
+        "overtopping_state",
+        "overtopping_peak_discharge_m3_s",
+        "overtopping_volume_m3",
+        "erosion_state",
+        "maximum_erosion_depth_m"
+      ],
+      "scenario_path": "cases/HF_B03/scenario_input.json",
+      "scenario_sha256": "c8a5b57d0f12b1e12ce14321d67fd81988531a2f0baffb7c4052f956a81a2307",
+      "selection_reason": "Reduced-order last overtopping of the bracketed transition at volume scale 1.25.",
+      "solver_request_path": "cases/HF_B03/solver_request.json",
+      "source_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_1P51489M",
+      "tier": "extended"
+    },
+    {
+      "case_id": "HF_B04",
+      "category": "critical_safe_side",
+      "critical_interval_m": [
+        1.514892578125,
+        1.5155029296875
+      ],
+      "effective_entry_volume_scale": 1.25,
+      "lake_level_lowering_m": 1.5155029296875,
+      "low_cost_reference": {
+        "code_version": "8adc724c61d860055bb2131855d930bc2988ef51",
+        "label_semantics": "mixed_fidelity_pipeline_not_validated_hazard_truth",
+        "outputs": {
+          "dam_front_max_water_level_elevation_m": 4569.333982,
+          "erosion_state": "none",
+          "maximum_erosion_depth_m": 0.0,
+          "overtopping_peak_discharge_m3_s": 0.0,
+          "overtopping_state": "no_overtopping",
+          "overtopping_volume_m3": 0.0
+        },
+        "run_id": "20261203T151929Z_07900698",
+        "run_status": "succeeded",
+        "run_uri": "simulation_runs/PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_1P5155M/20261203T151929Z_07900698",
+        "stage_bindings": {
+          "P0": {
+            "model_id": "P0_TOY_TRIGGER_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P1": {
+            "model_id": "P1_HELLER_HAGER_IMPULSE_PRODUCT_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P2": {
+            "model_id": "P2_HELLER_HAGER_3D_RADIAL_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P3": {
+            "model_id": "P3_BROAD_CRESTED_WEIR_V0_1",
+            "model_version": "0.1",
+            "status": "succeeded"
+          },
+          "P4": {
+            "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+            "model_version": "0.1",
+            "status": "not_applicable"
+          }
+        }
+      },
+      "physical_input_sha256": "633ea7d015692a81fe1e9393ce2a4108aad640719ecd29e22ceb249176cfb567",
+      "readiness": {
+        "blockers": [
+          {
+            "code": "MISSING_DEM",
+            "detail": "Referenced DEM is unavailable: 'data/toy/palcacocha_dem.tif'.",
+            "field": "environment.dem.uri"
+          },
+          {
+            "code": "MISSING_BATHYMETRY",
+            "detail": "No bathymetry or defensible lake-depth raster is provided.",
+            "field": "environment.lake.bathymetry_uri"
+          },
+          {
+            "code": "UNSPECIFIED_VERTICAL_DATUM",
+            "detail": "Vertical datum is not operational: 'unspecified_toy'.",
+            "field": "environment.dem.vertical_datum"
+          },
+          {
+            "code": "ASSUMED_TRIGGER_INPUTS",
+            "detail": "Trigger geometry and kinematics are synthetic/assumed.",
+            "field": "trigger.source_type"
+          },
+          {
+            "code": "ASSUMED_DAM_MATERIAL",
+            "detail": "Dam material inputs are analogue assumptions, not site observations.",
+            "field": "environment.dam.material_source_type"
+          }
+        ],
+        "ready_for_external_solver": false
+      },
+      "required_comparison_outputs": [
+        "dam_front_max_water_level_elevation_m",
+        "overtopping_state",
+        "overtopping_peak_discharge_m3_s",
+        "overtopping_volume_m3",
+        "erosion_state",
+        "maximum_erosion_depth_m"
+      ],
+      "scenario_path": "cases/HF_B04/scenario_input.json",
+      "scenario_sha256": "34a1c70d0e20349a933db29d936849d45d37a9540ae8eb36fdfaaeaa2c6c788e",
+      "selection_reason": "Reduced-order first no overtopping of the bracketed transition at volume scale 1.25.",
+      "solver_request_path": "cases/HF_B04/solver_request.json",
+      "source_scenario_id": "PALCACOCHA_TOY_001_VOLSCALE_1P25_CRITICAL_1P5155M",
+      "tier": "extended"
+    }
+  ],
+  "external_result_count": 0,
+  "label_semantics": "low_cost_reference_for_model_discrepancy_audit_not_field_truth",
+  "schema_version": "0.1",
+  "selection_policy": {
+    "disagreement_cases": "deferred until at least two independent solver outputs exist",
+    "extended_tier": "critical pairs at low and high volume strata",
+    "mandatory_tier": "central typical, clear control, high forcing, and central critical pair"
+  },
+  "status": "awaiting_spatial_inputs_and_external_solver_runs",
+  "submission_schema_path": "high_fidelity_submission_schema_v0.1.json",
+  "submission_template_path": "submission_template_HF_A01.json"
+}

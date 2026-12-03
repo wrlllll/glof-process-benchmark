@@ -111,3 +111,11 @@
 | 2026-12-03 14:00 | baseline evaluation | benchmark/v0.1/baseline_results.json | results | 训练集拟合的透明规则基线及 validation/test 指标 |
 | 2026-12-03 14:00 | direct validation | tests/test_s6_benchmark.py | validation | 任务、划分、防泄漏、导出、SVG 和预测评分测试 |
 | 2026-12-03 14:00 | experiment synthesis | benchmark/v0.1/DATA_CARD.md | documentation | Benchmark v0.1 数据卡、指标、限制与 v0.2 路线 |
+| 2026-12-03 15:00 | direct implementation | src/glof_pipeline/high_fidelity_audit.py | implementation | 9案例分层选样、准备度审计、外部结果契约与差异计算 |
+| 2026-12-03 15:00 | direct implementation | scripts/build_s6_high_fidelity_audit.py | implementation | R020 前置包一键构建入口 |
+| 2026-12-03 15:00 | direct implementation | scripts/evaluate_high_fidelity_submission.py | evaluation | 外部求解器结果校验与低成本参考比较入口 |
+| 2026-12-03 15:00 | generated audit package | artifacts/s6/cases/ | data | 5 mandatory＋4 extended 场景输入与 solver request |
+| 2026-12-03 15:00 | generated contract | artifacts/s6/high_fidelity_submission_schema_v0.1.json | data contract | 求解器中立的输出、哈希、产物与运行 provenance Schema |
+| 2026-12-03 15:00 | generated audit | artifacts/s6/quality_report_v0.1.json | validation | 0/9 外部运行准备度与五类真实输入阻塞统计 |
+| 2026-12-03 15:00 | direct validation | tests/test_s6_high_fidelity_audit.py | validation | 选样、Schema、模板语义、差异计算和零伪造结果测试 |
+| 2026-12-03 15:00 | experiment synthesis | artifacts/s6/R020_high_fidelity_audit_protocol_v0.1.md | documentation | 求解器映射、案例矩阵、阻塞与 R020 完成判据 |
