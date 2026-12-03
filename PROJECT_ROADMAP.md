@@ -126,8 +126,8 @@ S7 多模态 Benchmark v0.1
 - 3 个 Benchmark 任务、51 条任务样本、9 个 JSONL split 文件和 18 张输入卡；
 - 体积层组隔离、输入—目标防泄漏、完整 provenance、透明基线和严格预测评测器；
 - 9 个高保真审计案例、外部提交 Schema、差异评测器和逐案例准备度阻塞清单；
-- Tsho Rolpa test-only 第二案例、两套开放 DOI 数据清单、默认小型数据下载器和跨区域无泄漏规则；
-- 63 项自动测试全部通过；
+- Tsho Rolpa test-only 第二案例、两套开放 DOI 数据清单、默认小型数据下载器、12 组共享 P3 参考指标和跨区域无泄漏规则；
+- 68 项自动测试全部通过；
 - S1 合法场景通过、5/5 非法场景被拒绝。
 
 当前演示是合成的 Palcacocha 类场景，用于验证接口、量级和方向性，不是 Palcacocha 场址标定或安全性结论。
@@ -183,7 +183,7 @@ S7 多模态 Benchmark v0.1
 
 R020 前置已选择 5 个 mandatory 和 4 个 extended 案例，覆盖中央典型漫顶、明确不漫顶、最大强迫侵蚀和三个体积层的临界两侧；同时冻结求解器中立结果 Schema、输入/配置/产物哈希、状态一致性和连续变量误差评测。准备度审计发现 9/9 案例都缺真实 DEM、bathymetry、明确垂直基准、观测触发体和场址坝料，因此尚无可诚实执行的高保真案例，外部结果数为 0，R020 保持进行中。
 
-R021 前置比较 Tsho Rolpa、Imja Tsho 和 South Lhonak 后，选择具备开放 10 cm UAV 地形/实测 bathymetry 与 12 组二维水动力输出的 Tsho Rolpa。两套核心数据均有 DOI 和 OGL v3 许可，3 个小型资产已下载并通过字节数与 SHA-256 核验。Tsho Rolpa 固定为 Benchmark v0.2 的 `held_out_test_only`；当前只有 3/9 适用数据要求 ready，完整地形、绝对垂直基准、湖容、坝体/材料和触发场景尚未闭合，因此 R021 保持进行中。
+R021 前置比较 Tsho Rolpa、Imja Tsho 和 South Lhonak 后，选择具备开放 10 cm UAV 地形/实测 bathymetry 与 12 组二维水动力输出的 Tsho Rolpa。两套核心数据均有 DOI 和 OGL v3 许可，3 个小型资产已下载并通过字节数与 SHA-256 核验；12 组双层表头过程线已转成峰值、峰值时刻、积分体积和历时等共享 P3 指标。公开机器元数据没有给出 Scenario 1—12 的物理参数映射，因此保持匿名。Tsho Rolpa 固定为 Benchmark v0.2 的 `held_out_test_only`；当前只有 3/9 适用数据要求 ready，完整地形、绝对垂直基准、湖容、坝体/材料和触发场景尚未闭合，因此 R021 保持进行中。
 
 ### 8.5 R022：Benchmark v0.1（已完成）
 

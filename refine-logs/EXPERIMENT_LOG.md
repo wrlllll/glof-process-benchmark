@@ -356,3 +356,24 @@ R014—R016 完成后，单场景与首个反事实对已经具备机器可读�
 
 已冻结 Tsho Rolpa 为 Benchmark v0.2 的 `held_out_test_only`，但高分辨率地形、绝对垂直基准、湖容、坝体/材料、触发场景和全量空间输出哈希尚未闭合。R021 保持 `IN_PROGRESS_DATA_INTAKE_NOT_VALIDATION_COMPLETE`，没有声称跨区域验证已完成。
 
+## E011 — Tsho Rolpa 12 场景 P3 参考指标提取
+
+- 日期：2026-12-03
+- 来源：EIDC `Breach_flow_under_different_GLOF_scenarios.csv`
+- 来源 SHA-256：`c28a44fe1e1fa45f4fbba9625607e62c90ea752adfd7312e65c2154f5bf3c08d`
+- 数据：5,999 时间点 × 12 水深序列 × 12 流量序列
+- 运行命令：`python scripts/extract_tsho_rolpa_reference_metrics.py`
+
+### 结果
+
+- 峰值流量范围：469.18—7,744.64 m³/s；
+- 最大溃口水深范围：2.95—19.07 m；
+- 梯形积分体积范围：5,316,960.95—32,056,330.25 m³；
+- 峰值时刻范围：3,920—9,900 s；
+- 12 个场景在匿名三元组内部的水深和峰值次序一致；
+- 9 项质量检查全部通过。
+
+### 语义边界
+
+公开机器可读元数据未给出 Scenario 1—12 与 breach 参数的逐项映射，因此所有记录保留匿名编号，`parameter_mapping_status` 为 unresolved；未根据峰值大小猜测物理参数。过程线尾部存在微小正流量，除 `Q>0` 历时外另报告高于峰值 1% 的历时。所有指标均为经验溃口＋二维浅水模型输出，不是观测洪峰。
+

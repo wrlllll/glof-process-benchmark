@@ -7,7 +7,7 @@
 - 当前阶段：R001—R019 与 R022 已完成，主线首版闭环；R020/R021 前置包均已完成，但真实外部复核和跨区域运行仍未完成；
 - 已完成：研究计划、核心论文精读、67 个过程变量、状态约束、模型注册表、场景 Schema和低成本弱耦合闭环；
 - 自动校验：合法场景通过，5 类非法场景均被正确拒绝；
-- 软件验证：P0—P4、反事实、同步可视化、场景库、Benchmark、高保真契约和跨区域 intake 全部可运行，63 项自动测试通过；
+- 软件验证：P0—P4、反事实、同步可视化、场景库、Benchmark、高保真契约、跨区域 intake 和公开参考过程线解析全部可运行，68 项自动测试通过；
 - 已接入首个有文献依据的低成本物理模块：P3 宽顶堰漫顶适配器；
 - P3 参数包络与速度水头消融已完成，10 次运行和 7 项检查全部通过；
 - 已接入 P1 Heller–Hager 近场初始涌浪适配器，并完成八项有效域检查；
@@ -19,7 +19,7 @@
 - 18 个分层场景全部有效，3/3 临界搜索成功，方向性违反为 0；
 - Benchmark v0.1 已冻结 3 个任务、51 条任务样本、无泄漏体积层划分、18 张输入卡、基线与统一评测器；
 - R020 已选出 9 个分层审计案例并冻结结果 Schema、提交校验器和差异指标，但 9/9 缺真实 DEM、bathymetry、垂直基准、触发体及坝料观测；
-- R021 已选择 Tsho Rolpa 作为 test-only 第二案例，核验 3 个开放小型资产；9 项适用要求中 3 项 ready；
+- R021 已选择 Tsho Rolpa 作为 test-only 第二案例，核验 3 个开放小型资产，并提取 12 组 P3 峰值/体积/历时参考指标；9 项适用要求中 3 项 ready；
 - 下一任务：解析 Tsho Rolpa 大型地形、垂直基准、湖容、坝体和触发变量，再运行跨区域流程。
 
 ## 快速入口
@@ -113,6 +113,10 @@
 - [R021 intake 构建脚本](scripts/build_s7_cross_region_intake.py)
 - [Tsho Rolpa 小型数据下载器](scripts/download_tsho_rolpa_open_data.py)
 - [R021 前置自动测试](tests/test_s7_cross_region.py)
+- [Tsho Rolpa P3 参考指标](artifacts/s7/tsho_rolpa_p3_reference_metrics_v0.1.csv)
+- [Tsho Rolpa P3 参考质量报告](artifacts/s7/tsho_rolpa_p3_reference_quality_v0.1.json)
+- [P3 参考指标提取脚本](scripts/extract_tsho_rolpa_reference_metrics.py)
+- [P3 参考指标自动测试](tests/test_s7_tsho_reference.py)
 - [P1 效果可视化面板](visualization/outputs/p1_effect_overview_v0.1.png)
 - [P1 可视化底层数据](visualization/outputs/p1_effect_summary_v0.1.json)
 - [P1—P2—P3 联动面板](visualization/outputs/p1_p2_p3_effect_overview_v0.1.png)
@@ -158,6 +162,7 @@ python scripts/run_s5_scenario_library.py
 python scripts/build_benchmark_v0_1.py
 python scripts/build_s6_high_fidelity_audit.py
 python scripts/build_s7_cross_region_intake.py
+python scripts/extract_tsho_rolpa_reference_metrics.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```

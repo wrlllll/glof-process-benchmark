@@ -139,7 +139,7 @@ P1—P4 已由有文献依据的低成本适配器连续驱动。当前链可以
 
 ### 5.4 验证状态
 
-当前共有 63 项自动测试，覆盖：
+当前共有 68 项自动测试，覆盖：
 
 - 端到端运行；
 - 模块替换；
@@ -155,6 +155,7 @@ P1—P4 已由有文献依据的低成本适配器连续驱动。当前链可以
 - Benchmark 组隔离、防泄漏、标签覆盖、可复现导出、输入卡合法性和严格预测评分。
 - 高保真案例分层选样、结果 Schema、模板/结果区分、差异计算和真实输入准备度审计。
 - 跨区域候选排名、Tsho Rolpa intake、开放数据大小/哈希门控和 test-only 划分。
+- Tsho Rolpa 12 场景双层表头解析、共享 P3 指标、时间轴、参数匿名性和质量审计。
 
 S1 合法场景通过校验，5/5 类非法场景被正确拒绝。
 
@@ -282,7 +283,7 @@ P0—P4 过程链不是最终产品，而是 Benchmark 的场景和标签生成�
 
 ### 阶段六：跨区域案例接入（前置已完成）
 
-已从 Tsho Rolpa、Imja Tsho 和 South Lhonak 三个公开候选中选择 Tsho Rolpa。该案例具备带 DOI 和 OGL v3 许可的 10 cm UAV 地形/实测 bathymetry，以及 12 组二维水动力参考输出；三项小型资产共 7,315,307 字节已下载并通过 SHA-256。
+已从 Tsho Rolpa、Imja Tsho 和 South Lhonak 三个公开候选中选择 Tsho Rolpa。该案例具备带 DOI 和 OGL v3 许可的 10 cm UAV 地形/实测 bathymetry，以及 12 组二维水动力参考输出；三项小型资产共 7,315,307 字节已下载并通过 SHA-256。12 组过程线已提取为共享 P3 指标，峰值流量 469.18–7,744.64 m³/s，积分体积约 5.317–32.056×10⁶ m³；由于官方机器元数据没有编号—参数表，情景仍保持匿名。
 
 Tsho Rolpa 被固定为 Benchmark v0.2 的 `held_out_test_only`，其任何变体、帧和参考结果都不能用于拟合或调参。当前适用数据准备度为 3/9：bathymetry、许可和参考输出 ready；大型地形、绝对垂直基准、湖容、坝体/材料、P0 触发场景和全量哈希仍未闭合。因为没有已发生 Tsho Rolpa GLOF，后续结果只能证明跨区域协议/模型迁移，不能称为观测事件预测验证。
 
@@ -331,6 +332,7 @@ python scripts/run_s5_scenario_library.py
 python scripts/build_benchmark_v0_1.py
 python scripts/build_s6_high_fidelity_audit.py
 python scripts/build_s7_cross_region_intake.py
+python scripts/extract_tsho_rolpa_reference_metrics.py
 ```
 
 当前预期结果为：
@@ -338,7 +340,7 @@ python scripts/build_s7_cross_region_intake.py
 - 67 个过程变量通过检查；
 - 合法场景通过；
 - 5/5 类非法场景被拒绝；
-- 63/63 项自动测试通过；
+- 68/68 项自动测试通过；
 - P0—P4 合成场景运行成功。
 - 湖面降低反事实的 13/13 项检查通过。
 - 191 帧同步可视化及帧级 provenance 成功导出。

@@ -1,0 +1,37 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "all_peaks_positive": true,
+    "all_series_nonempty": true,
+    "all_volumes_positive": true,
+    "anonymous_triplet_depth_order_consistent": true,
+    "anonymous_triplet_peak_order_consistent": true,
+    "parameter_mapping_not_invented": true,
+    "scenario_ids_unique": true,
+    "time_axis_uniform": true,
+    "twelve_scenarios_present": true
+  },
+  "integrated_volume_range_m3": [
+    5316960.95,
+    32056330.25
+  ],
+  "limitations": [
+    "The 12 series are model outputs, not observed GLOF hydrographs.",
+    "Scenario numbers are retained because a machine-readable parameter map was not found.",
+    "Integrated volume uses trapezoidal integration of rounded published CSV values.",
+    "Positive duration is based on published values strictly greater than zero.",
+    "The 1%-of-peak duration is reported to reduce sensitivity to rounded positive tails."
+  ],
+  "mapping_status": "P3_reference_metrics_extracted_scenario_parameter_mapping_unresolved",
+  "maximum_breach_flow_depth_range_m": [
+    2.95,
+    19.07
+  ],
+  "peak_discharge_range_m3_s": [
+    469.18,
+    7744.64
+  ],
+  "scenario_count": 12,
+  "source_id": "TSHO_GLOF_SIM_EIDC_2021",
+  "source_sha256": "c28a44fe1e1fa45f4fbba9625607e62c90ea752adfd7312e65c2154f5bf3c08d"
+}

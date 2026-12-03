@@ -23,6 +23,7 @@ R021 已完成第二案例筛选和数据接入前置，但没有完成跨区域
 - 建立按 region/site/event 隔离的无泄漏划分规则；
 - 提供只下载小文件的安全下载器；
 - 实际核验 3 个小型资产，共 7,315,307 字节，SHA-256 全部匹配；
+- 将 12 组双层表头的溃口过程线解析为共享 P3 指标，质量检查全部通过；
 - 识别 6 个未闭合字段，R021 保持进行中。
 
 ## 关键文件
@@ -34,8 +35,12 @@ R021 已完成第二案例筛选和数据接入前置，但没有完成跨区域
 - [公开数据来源清单](tsho_rolpa_source_manifest_v0.1.json)
 - [准备度报告](readiness_report_v0.1.json)
 - [Benchmark v0.2 划分规则](benchmark_v0.2_split_policy_v0.1.json)
+- [Tsho Rolpa 12 场景 P3 指标 CSV](tsho_rolpa_p3_reference_metrics_v0.1.csv)
+- [Tsho Rolpa 12 场景 P3 指标 JSON](tsho_rolpa_p3_reference_metrics_v0.1.json)
+- [P3 参考指标质量报告](tsho_rolpa_p3_reference_quality_v0.1.json)
 - [生成脚本](../../scripts/build_s7_cross_region_intake.py)
 - [小型公开数据下载器](../../scripts/download_tsho_rolpa_open_data.py)
+- [P3 参考指标提取器](../../scripts/extract_tsho_rolpa_reference_metrics.py)
 - [自动测试](../../tests/test_s7_cross_region.py)
 
 ## 重建和下载
@@ -43,6 +48,7 @@ R021 已完成第二案例筛选和数据接入前置，但没有完成跨区域
 ```powershell
 python scripts/build_s7_cross_region_intake.py
 python scripts/download_tsho_rolpa_open_data.py
+python scripts/extract_tsho_rolpa_reference_metrics.py
 ```
 
 默认只下载 bathymetry CSV、投影文件和 12 场景溃口流量 CSV，总量小于 10 MB。5 GB 级高分辨率 TIFF 和成组空间结果不会默认下载；本地数据进入被 Git 忽略的 `data/raw/tsho_rolpa/`。
@@ -54,3 +60,5 @@ python scripts/download_tsho_rolpa_open_data.py
 - 已完成跨区域测试；
 - 公开参考模拟等于观测真值；
 - Tsho Rolpa 能验证真实 GLOF 事件预测。
+
+12 个公开场景目前只保留 `Scenario 1`—`Scenario 12`：公开机器可读元数据没有给出每个编号对应的 breach 参数，项目不会根据曲线大小反推并冒充官方映射。

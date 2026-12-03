@@ -128,3 +128,8 @@
 | 2026-12-03 16:00 | generated split policy | artifacts/s7/benchmark_v0.2_split_policy_v0.1.json | benchmark | Tsho Rolpa held-out test-only区域隔离规则 |
 | 2026-12-03 16:00 | direct validation | tests/test_s7_cross_region.py | validation | 候选排名、Schema、准备度、大小门控、哈希和可复现导出测试 |
 | 2026-12-03 16:00 | experiment synthesis | artifacts/s7/R021_Tsho_Rolpa_case_selection_v0.1.md | documentation | 第二案例选择、数据证据、限制和R021完成判据 |
+| 2026-12-03 16:30 | direct implementation | src/glof_pipeline/tsho_reference.py | implementation | EIDC双层表头解析、P3指标、体积积分、历时和质量审计 |
+| 2026-12-03 16:30 | direct implementation | scripts/extract_tsho_rolpa_reference_metrics.py | data processing | 公开过程线到共享P3指标的一键提取入口 |
+| 2026-12-03 16:30 | derived dataset | artifacts/s7/tsho_rolpa_p3_reference_metrics_v0.1.csv | data | 12个匿名参考情景的峰值、水深、体积、时刻和历时 |
+| 2026-12-03 16:30 | data quality | artifacts/s7/tsho_rolpa_p3_reference_quality_v0.1.json | validation | 时间轴、非负值、次序、匿名参数和来源哈希审计 |
+| 2026-12-03 16:30 | direct validation | tests/test_s7_tsho_reference.py | validation | 双层表头、指标、哈希、时间异常、匿名语义和导出测试 |
