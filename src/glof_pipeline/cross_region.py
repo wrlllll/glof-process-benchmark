@@ -136,6 +136,32 @@ def tsho_rolpa_source_manifest() -> dict[str, Any]:
         "selected_for": "held_out_cross_region_protocol_transfer",
         "sources": [
             {
+                "source_id": "ICIMOD_NEPAL_GLOF_2011",
+                "title": "Glacial Lakes and Glacial Lake Outburst Floods in Nepal",
+                "record_uri": (
+                    "https://documents1.worldbank.org/curated/en/"
+                    "150061467986261271/pdf/98829-WP-Box393178B-PUBLIC-"
+                    "Glacial-lakes-and-glacial-late-outburst-floods-in-Nepal.pdf"
+                ),
+                "publisher": "ICIMOD and GFDRR/The World Bank",
+                "publication_year": 2011,
+                "fieldwork_window": "2009-08-24/2009-09-18",
+                "rights_note": (
+                    "Educational or non-profit reproduction is permitted with "
+                    "source acknowledgement; images retain separate restrictions."
+                ),
+                "methods": [
+                    "GPS-positioned echo-sounder bathymetric survey",
+                    "topographic and engineering-geological field survey",
+                    "100 MHz ground-penetrating-radar survey",
+                    "field estimates and adopted NWS-BREACH parameters",
+                ],
+                "evidence_semantics": (
+                    "Historical 2009 field evidence and model inputs; not current "
+                    "observations or observed GLOF truth."
+                ),
+            },
+            {
                 "source_id": "TSHO_TOPOBATHY_EIDC_2021",
                 "title": (
                     "Digital elevation models and bathymetry data of Tsho Rolpa "
@@ -448,14 +474,17 @@ def tsho_rolpa_intake() -> dict[str, Any]:
             {
                 "field": "lake_geometry_and_storage",
                 "status": "partial",
-                "source_ids": ["TSHO_TOPOBATHY_EIDC_2021"],
-                "notes": "Raw spatial data exist; harmonized area-volume-elevation values remain to be derived.",
+                "source_ids": [
+                    "ICIMOD_NEPAL_GLOF_2011",
+                    "TSHO_TOPOBATHY_EIDC_2021",
+                ],
+                "notes": "Historical 2009 area, volume, and maximum depth are machine-mapped; harmonization to the 2019 bathymetry and vertical datum remains incomplete.",
             },
             {
                 "field": "dam_geometry_and_material",
                 "status": "partial",
                 "source_ids": ["ICIMOD_NEPAL_GLOF_2011"],
-                "notes": "Published report contains survey tables, but a machine-readable evidence extraction is pending.",
+                "notes": "The 2009 geometry, material ranges, model-adopted values, unit anomalies, and missing fields are machine-mapped; current geometry and directly usable cohesion, Cu, saturated density, and void ratio remain unresolved.",
             },
             {
                 "field": "trigger_scenarios",

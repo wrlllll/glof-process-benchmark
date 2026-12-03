@@ -133,3 +133,10 @@
 | 2026-12-03 16:30 | derived dataset | artifacts/s7/tsho_rolpa_p3_reference_metrics_v0.1.csv | data | 12个匿名参考情景的峰值、水深、体积、时刻和历时 |
 | 2026-12-03 16:30 | data quality | artifacts/s7/tsho_rolpa_p3_reference_quality_v0.1.json | validation | 时间轴、非负值、次序、匿名参数和来源哈希审计 |
 | 2026-12-03 16:30 | direct validation | tests/test_s7_tsho_reference.py | validation | 双层表头、指标、哈希、时间异常、匿名语义和导出测试 |
+| 2026-12-03 17:30 | public evidence extraction | src/glof_pipeline/tsho_evidence.py | implementation | 2009/2019 湖泊、坝体、材料和触发证据分层映射与质量审计 |
+| 2026-12-03 17:30 | direct implementation | scripts/extract_tsho_rolpa_process_evidence.py | data processing | 21 个 P0 目标变量证据包一键生成入口 |
+| 2026-12-03 17:30 | derived evidence dataset | artifacts/s7/tsho_rolpa_process_evidence_v0.1.csv | data | 24 条历史现场、模型采用、主观估计、单位异常和缺口记录 |
+| 2026-12-03 17:30 | derived evidence package | artifacts/s7/tsho_rolpa_process_evidence_v0.1.json | data/provenance | 来源注册表、证据记录和内容哈希完整包 |
+| 2026-12-03 17:30 | data quality | artifacts/s7/tsho_rolpa_process_evidence_quality_v0.1.json | validation | 字典映射、历史语义、单位和关键误用防护审计 |
+| 2026-12-03 17:30 | experiment synthesis | artifacts/s7/R021_Tsho_Rolpa_process_evidence_v0.1.md | documentation | Tsho Rolpa P0 证据、语义分层、缺口和下一步说明 |
+| 2026-12-03 17:30 | direct validation | tests/test_s7_tsho_evidence.py | validation | 变量覆盖、历史/主观语义、单位异常、坝高分层和可复现导出测试 |

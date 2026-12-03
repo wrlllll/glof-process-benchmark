@@ -139,7 +139,7 @@ P1—P4 已由有文献依据的低成本适配器连续驱动。当前链可以
 
 ### 5.4 验证状态
 
-当前共有 68 项自动测试，覆盖：
+当前共有 74 项自动测试，覆盖：
 
 - 端到端运行；
 - 模块替换；
@@ -156,6 +156,7 @@ P1—P4 已由有文献依据的低成本适配器连续驱动。当前链可以
 - 高保真案例分层选样、结果 Schema、模板/结果区分、差异计算和真实输入准备度审计。
 - 跨区域候选排名、Tsho Rolpa intake、开放数据大小/哈希门控和 test-only 划分。
 - Tsho Rolpa 12 场景双层表头解析、共享 P3 指标、时间轴、参数匿名性和质量审计。
+- Tsho Rolpa 2009/2019 湖泊—坝体—材料证据映射、历史/模型/主观语义、单位异常和缺口审计。
 
 S1 合法场景通过校验，5/5 类非法场景被正确拒绝。
 
@@ -285,7 +286,7 @@ P0—P4 过程链不是最终产品，而是 Benchmark 的场景和标签生成�
 
 已从 Tsho Rolpa、Imja Tsho 和 South Lhonak 三个公开候选中选择 Tsho Rolpa。该案例具备带 DOI 和 OGL v3 许可的 10 cm UAV 地形/实测 bathymetry，以及 12 组二维水动力参考输出；三项小型资产共 7,315,307 字节已下载并通过 SHA-256。12 组过程线已提取为共享 P3 指标，峰值流量 469.18–7,744.64 m³/s，积分体积约 5.317–32.056×10⁶ m³；由于官方机器元数据没有编号—参数表，情景仍保持匿名。
 
-Tsho Rolpa 被固定为 Benchmark v0.2 的 `held_out_test_only`，其任何变体、帧和参考结果都不能用于拟合或调参。当前适用数据准备度为 3/9：bathymetry、许可和参考输出 ready；大型地形、绝对垂直基准、湖容、坝体/材料、P0 触发场景和全量哈希仍未闭合。因为没有已发生 Tsho Rolpa GLOF，后续结果只能证明跨区域协议/模型迁移，不能称为观测事件预测验证。
+Tsho Rolpa 被固定为 Benchmark v0.2 的 `held_out_test_only`，其任何变体、帧和参考结果都不能用于拟合或调参。2009 年现场报告和 2019 年开放测深已形成 24 条机器证据，覆盖 21 个 P0 目标变量：11 条 available、8 条 partial、5 条 gap。证据层明确将 216 m 地貌坝高与 20 m 模型有效坝高分开，且不把 `d90/d30`、主观单位重或量纲异常的黏聚力静默改写为 Cu、饱和密度和 Pa。当前适用数据准备度仍为 3/9：bathymetry、许可和参考输出 ready；大型地形、绝对垂直基准、2019 湖容、当前坝体材料、P0 触发场景和全量哈希仍未闭合。因为没有已发生 Tsho Rolpa GLOF，后续结果只能证明跨区域协议/模型迁移，不能称为观测事件预测验证。
 
 ## 10. 论文中的建议组织方式
 
@@ -333,6 +334,7 @@ python scripts/build_benchmark_v0_1.py
 python scripts/build_s6_high_fidelity_audit.py
 python scripts/build_s7_cross_region_intake.py
 python scripts/extract_tsho_rolpa_reference_metrics.py
+python scripts/extract_tsho_rolpa_process_evidence.py
 ```
 
 当前预期结果为：
@@ -340,14 +342,14 @@ python scripts/extract_tsho_rolpa_reference_metrics.py
 - 67 个过程变量通过检查；
 - 合法场景通过；
 - 5/5 类非法场景被拒绝；
-- 68/68 项自动测试通过；
+- 74/74 项自动测试通过；
 - P0—P4 合成场景运行成功。
 - 湖面降低反事实的 13/13 项检查通过。
 - 191 帧同步可视化及帧级 provenance 成功导出。
 - 18 场景 pilot library 与三组临界搜索通过全部质量检查。
 - Benchmark v0.1 的 3 个任务、51 条样本、9 个 split 文件、18 张输入卡和全部质量检查成功导出。
 - R020 的 9 个审计案例、外部结果契约和准备度审计成功导出；真实高保真运行仍为 0。
-- R021 的 Tsho Rolpa 选择、开放数据清单、test-only 划分和 3 个小型资产哈希核验完成；跨区域运行仍未开始。
+- R021 的 Tsho Rolpa 选择、开放数据清单、test-only 划分、3 个小型资产哈希核验和 21 个 P0 目标变量证据/缺口映射完成；跨区域运行仍未开始。
 
 ## 13. 总结
 

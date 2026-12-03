@@ -1,0 +1,89 @@
+{
+  "all_structural_and_semantic_checks_passed": true,
+  "checks": {
+    "cohesion_dimensional_anomaly_explicit": true,
+    "d90_d30_not_mislabeled_as_uniformity_coefficient": true,
+    "model_adopted_values_are_labeled": true,
+    "no_record_claims_current_observation": true,
+    "normalized_units_match_dictionary": true,
+    "record_ids_unique": true,
+    "required_record_fields_present": true,
+    "sources_registered": true,
+    "stage_matches_dictionary": true,
+    "subjective_unit_weight_not_promoted_to_saturated_density": true,
+    "target_variable_coverage_complete": true,
+    "variable_ids_exist_in_dictionary": true
+  },
+  "covered_target_variable_count": 21,
+  "evidence_package_id": "TSHO_ROLPA_PROCESS_EVIDENCE_V0_1",
+  "evidence_status_counts": {
+    "available": 11,
+    "gap": 5,
+    "partial": 8
+  },
+  "gap_variable_ids": [
+    "dam_saturated_density",
+    "dam_uniformity_coefficient",
+    "dam_void_ratio",
+    "lake_surface_elevation",
+    "source_volume"
+  ],
+  "missing_record_fields": {},
+  "readiness_decision": "EVIDENCE_MAPPING_COMPLETE_INPUT_HARMONIZATION_AND_TRIGGER_STILL_INCOMPLETE",
+  "ready_for_current_site_simulation": false,
+  "record_count": 24,
+  "site_id": "TSHO_ROLPA_NPL_2019",
+  "target_variable_count": 21,
+  "temporal_status_counts": {
+    "historical_method_without_value": 1,
+    "historical_model_context": 2,
+    "historical_model_input": 5,
+    "historical_observation": 10,
+    "historical_observation_with_model_adoption": 2,
+    "historical_subjective_estimate_with_model_adoption": 1,
+    "hypothesis_not_observation": 1,
+    "unresolved": 2
+  },
+  "unit_compatibility_counts": {
+    "compatible": 13,
+    "conditional": 3,
+    "incompatible": 3,
+    "not_applicable": 5
+  },
+  "use_status_counts": {
+    "context_only": 1,
+    "crosscheck_only": 6,
+    "direct_input_candidate": 4,
+    "missing": 3,
+    "missing_local_asset": 1,
+    "model_reference_only": 5,
+    "not_directly_usable": 3,
+    "scenario_hypothesis_only": 1
+  },
+  "warnings": [
+    {
+      "code": "HISTORICAL_NOT_CURRENT",
+      "message": "All dated field evidence is from 2009 or 2019; none is labeled as a current 2026 observation."
+    },
+    {
+      "code": "VERTICAL_DATUM_UNRESOLVED",
+      "message": "The 2019 relative bathymetry cannot yet be aligned to the report's masl geometry."
+    },
+    {
+      "code": "BATHYMETRY_CROSS_SOURCE_TENSION",
+      "message": "The 2009 reported maximum depth is 133.5 m while the 2019 CSV Elev(m) minimum is -117.35; coverage and datum must be resolved before interpreting the difference."
+    },
+    {
+      "code": "DAM_HEIGHT_SEMANTIC_SPLIT",
+      "message": "The 216 m morphological dam height and 20 m NWS-BREACH effective top-minus-bottom height are distinct quantities."
+    },
+    {
+      "code": "MATERIAL_PROXY_LIMITS",
+      "message": "Cohesion, uniformity coefficient, saturated density, and void ratio remain unusable or missing for the current process interface."
+    },
+    {
+      "code": "TRIGGER_IS_HYPOTHETICAL",
+      "message": "Ice-avalanche/debris-slide mechanisms are hazard hypotheses, not an observed Tsho Rolpa event label."
+    }
+  ]
+}

@@ -19,8 +19,8 @@
 - R017—R019 已完成：18 个分层场景全部有效，3/3 漫顶边界搜索成功，反事实最小性与 provenance 完整率均为 100%，方向性违反为 0；
 - R022 Benchmark v0.1 已完成：冻结 3 个任务、51 条任务样本、体积层隔离划分、18 张无答案输入卡、透明基线和统一评测器；
 - R020 高保真复核前置包已完成：分层选出 9 个审计案例，冻结外部结果契约和比较器；准备度审计为 0/9，明确缺少真实 DEM、bathymetry、垂直基准、触发体和坝料观测，因此 R020 保持进行中；
-- R021 第二案例前置已完成：从 Tsho Rolpa、Imja Tsho 和 South Lhonak 中选择开放数据条件最好的 Tsho Rolpa，冻结 test-only 区域划分；3 个小型开放资产共 7,315,307 字节已下载并通过 SHA-256，12 组公开过程线已提取为共享 P3 指标；准备度为 3/9，R021 保持进行中；
-- 当前自动测试 68/68 通过；主线首版已闭环，下一步是补齐 R020 真实输入/外部运行与 Tsho Rolpa 的完整变量映射。
+- R021 第二案例持续推进：从 Tsho Rolpa、Imja Tsho 和 South Lhonak 中选择开放数据条件最好的 Tsho Rolpa，冻结 test-only 区域划分；3 个小型开放资产共 7,315,307 字节已下载并通过 SHA-256，12 组公开过程线已提取为共享 P3 指标；2009/2019 证据已形成 24 条记录并覆盖 21 个 P0 目标变量；准备度仍为 3/9，R021 保持进行中；
+- 当前自动测试 74/74 通过；主线首版已闭环，下一步是补齐 R020 真实输入/外部运行，以及 Tsho Rolpa 的垂直基准、2019 湖容、当前坝体参数和预注册触发场景。
 
 ## 入口
 
@@ -54,6 +54,8 @@
 - [R021 Tsho Rolpa 第二案例选择](artifacts/s7/R021_Tsho_Rolpa_case_selection_v0.1.md)
 - [R021 准备度报告](artifacts/s7/readiness_report_v0.1.json)
 - [Tsho Rolpa 12 场景 P3 参考指标](artifacts/s7/tsho_rolpa_p3_reference_metrics_v0.1.csv)
+- [Tsho Rolpa 过程变量证据映射](artifacts/s7/R021_Tsho_Rolpa_process_evidence_v0.1.md)
+- [Tsho Rolpa 过程变量证据表](artifacts/s7/tsho_rolpa_process_evidence_v0.1.csv)
 - [P1 效果可视化](visualization/outputs/p1_effect_overview_v0.1.png)
 - [P1—P2—P3 联动面板](visualization/outputs/p1_p2_p3_effect_overview_v0.1.png)
 - [核心论文精读与过程矩阵](outputs/研究内容1_核心论文精读与过程矩阵_v0.1.md)

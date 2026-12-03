@@ -37,15 +37,16 @@
     },
     {
       "field": "lake_geometry_and_storage",
-      "notes": "Raw spatial data exist; harmonized area-volume-elevation values remain to be derived.",
+      "notes": "Historical 2009 area, volume, and maximum depth are machine-mapped; harmonization to the 2019 bathymetry and vertical datum remains incomplete.",
       "source_ids": [
+        "ICIMOD_NEPAL_GLOF_2011",
         "TSHO_TOPOBATHY_EIDC_2021"
       ],
       "status": "partial"
     },
     {
       "field": "dam_geometry_and_material",
-      "notes": "Published report contains survey tables, but a machine-readable evidence extraction is pending.",
+      "notes": "The 2009 geometry, material ranges, model-adopted values, unit anomalies, and missing fields are machine-mapped; current geometry and directly usable cohesion, Cu, saturated density, and void ratio remain unresolved.",
       "source_ids": [
         "ICIMOD_NEPAL_GLOF_2011"
       ],

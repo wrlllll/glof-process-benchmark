@@ -122,6 +122,22 @@
   "site_id": "TSHO_ROLPA_NPL_2019",
   "sources": [
     {
+      "evidence_semantics": "Historical 2009 field evidence and model inputs; not current observations or observed GLOF truth.",
+      "fieldwork_window": "2009-08-24/2009-09-18",
+      "methods": [
+        "GPS-positioned echo-sounder bathymetric survey",
+        "topographic and engineering-geological field survey",
+        "100 MHz ground-penetrating-radar survey",
+        "field estimates and adopted NWS-BREACH parameters"
+      ],
+      "publication_year": 2011,
+      "publisher": "ICIMOD and GFDRR/The World Bank",
+      "record_uri": "https://documents1.worldbank.org/curated/en/150061467986261271/pdf/98829-WP-Box393178B-PUBLIC-Glacial-lakes-and-glacial-late-outburst-floods-in-Nepal.pdf",
+      "rights_note": "Educational or non-profit reproduction is permitted with source acknowledgement; images retain separate restrictions.",
+      "source_id": "ICIMOD_NEPAL_GLOF_2011",
+      "title": "Glacial Lakes and Glacial Lake Outburst Floods in Nepal"
+    },
+    {
       "doi": "10.5285/8e483692-3b65-41d2-a7fd-5a3cd589a71c",
       "license": "Open Government Licence v3.0",
       "methods": [

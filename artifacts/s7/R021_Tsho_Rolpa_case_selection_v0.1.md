@@ -48,7 +48,11 @@
 
 ### 3.3 现场调查和公开模型证据
 
-[ICIMOD/World Bank 尼泊尔冰湖报告](https://www.dpnet.org.np/public/uploads/files/final_report%20on%20flood%202020-02-04%2008-59-11.pdf)记录了 Tsho Rolpa 的 bathymetry、地质/地球物理调查、坝料粒径/孔隙和多组 NWS-BREACH 情景；但关键表格仍需人工证据化提取，不能直接当成已经进入变量字典的机器数据。
+[ICIMOD/World Bank 尼泊尔冰湖报告](https://documents1.worldbank.org/curated/en/150061467986261271/pdf/98829-WP-Box393178B-PUBLIC-Glacial-lakes-and-glacial-late-outburst-floods-in-Nepal.pdf)记录了 Tsho Rolpa 的 bathymetry、地质/地球物理调查、坝料粒径/孔隙和多组 NWS-BREACH 情景。报告表格必须经过证据类型、年份、单位和模型采用值审计后才能进入变量字典，不能直接复制为当前观测。
+
+该人工证据化提取现已完成首版：24 条记录覆盖 21 个 P0 湖泊、坝体、坝料和触发变量，其中 11 条 `available`、8 条 `partial`、5 条 `gap`。2009 年湖面积 1.537 km²、库容 85.94×10⁶ m³、最大水深 133.5 m、超高 5 m、坝顶宽 50 m、d50 范围 5—15 mm、内摩擦角 30—40°和 GPR 埋冰证据均保留为历史证据；报告模型采用值另存，不冒充现场当前值。
+
+证据审计同时阻止了四类常见误用：216 m 地貌坝高不与 20 m NWS-BREACH 有效高度合并；`d90/d30=225` 不改写为 `Cu=d60/d10`；主观估计的 17—20 kN/m³ 单位重不转换为饱和密度；表中 0 kN/m³ 的黏聚力因量纲异常不直接转成 Pa。详细结果见 [过程变量证据映射说明](R021_Tsho_Rolpa_process_evidence_v0.1.md)。
 
 [2024 Tsho Rolpa 建模论文](https://doi.org/10.5194/piahs-387-59-2024)提供 NWS-BREACH/HEC-RAS 的近期对照，例如 20 m 和 40 m breach 情景的峰值估计，但同样属于模型结果。
 
@@ -60,8 +64,8 @@
 
 - 5 GB 级高分辨率地形尚未本地获取和检查；
 - 绝对垂直基准未确认；
-- 面积—水位—库容和湖面高程尚未统一推导；
-- 坝体几何和材料字段尚未完成证据化机器提取；
+- 2009 年面积、库容和最大水深已证据化，但尚未与 2019 测深统一到同一岸线、湖面和垂直基准；
+- 坝体几何和材料已机器提取，但当前几何、孔隙比、Cu、饱和密度和量纲一致的黏聚力仍未闭合；
 - 无观测 GLOF，P0 触发情景必须在不查看 test 响应的条件下预先定义；
 - 大型栅格和 24 组参考空间场尚未做本地哈希核验。
 
