@@ -147,3 +147,4 @@
 | 2026-12-04 10:00 | generated data | visualization/outputs/tsho_rolpa_reference_viewer_manifest_v0.1.json | data/provenance | 来源哈希、显示绑定、完整指标、阶段覆盖和质量检查 |
 | 2026-12-04 10:00 | direct validation | tests/test_s7_tsho_visualization.py | validation | 数据契约、哈希拒绝、保峰抽样、阶段语义和产物测试 |
 | 2026-12-04 10:00 | experiment synthesis | artifacts/s7/R021_Tsho_Rolpa_reference_viewer_v0.1.md | documentation | 查看器功能、数据缩减、语义边界、验证和下一步 |
+| 2026-12-04 | basic-research-design + direct synthesis | RESEARCH_ROUTE_CURRENT.md | documentation/research design | 重新区分数据回放、降阶计算和空间物理仿真，冻结六项递进研究内容及二维空间求解优先路线 |

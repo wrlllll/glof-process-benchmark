@@ -24,6 +24,7 @@
 
 ## 入口
 
+- [当前研究路线：空间物理仿真、Benchmark 与多模态模型](RESEARCH_ROUTE_CURRENT.md)
 - [项目总体说明](PROJECT_OVERVIEW.md)
 - [总体规划与当前进度](PROJECT_ROADMAP.md)
 - [完整工作区导航](WORKSPACE.md)
