@@ -140,3 +140,10 @@
 | 2026-12-03 17:30 | data quality | artifacts/s7/tsho_rolpa_process_evidence_quality_v0.1.json | validation | 字典映射、历史语义、单位和关键误用防护审计 |
 | 2026-12-03 17:30 | experiment synthesis | artifacts/s7/R021_Tsho_Rolpa_process_evidence_v0.1.md | documentation | Tsho Rolpa P0 证据、语义分层、缺口和下一步说明 |
 | 2026-12-03 17:30 | direct validation | tests/test_s7_tsho_evidence.py | validation | 变量覆盖、历史/主观语义、单位异常、坝高分层和可复现导出测试 |
+| 2026-12-04 10:00 | data-analytics:visualize-data + direct implementation | src/glof_pipeline/tsho_visualization.py | visualization/implementation | Tsho Rolpa bathymetry、12 情景过程线、保峰抽样、动态 HTML 和静态面板 |
+| 2026-12-04 10:00 | direct implementation | visualization/render_tsho_rolpa_reference_viewer.py | visualization | Tsho Rolpa 参考数据查看器一键生成入口 |
+| 2026-12-04 10:00 | generated visualization | visualization/outputs/tsho_rolpa_reference_viewer_v0.1.html | visualization | 12 情景、564 帧离线动态查看器 |
+| 2026-12-04 10:00 | generated visualization | visualization/outputs/tsho_rolpa_reference_overview_v0.1.png | visualization | 实测测深、参考过程线和峰值关系静态科学面板 |
+| 2026-12-04 10:00 | generated data | visualization/outputs/tsho_rolpa_reference_viewer_manifest_v0.1.json | data/provenance | 来源哈希、显示绑定、完整指标、阶段覆盖和质量检查 |
+| 2026-12-04 10:00 | direct validation | tests/test_s7_tsho_visualization.py | validation | 数据契约、哈希拒绝、保峰抽样、阶段语义和产物测试 |
+| 2026-12-04 10:00 | experiment synthesis | artifacts/s7/R021_Tsho_Rolpa_reference_viewer_v0.1.md | documentation | 查看器功能、数据缩减、语义边界、验证和下一步 |

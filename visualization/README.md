@@ -48,3 +48,19 @@ python visualization/render_s4_counterfactual_process.py
 - `visualization/outputs/s4_counterfactual_frame_manifest_v0.1.json`：191 个原生时间帧及 provenance catalog。
 
 三维视图只表达源点、过程路径、湖面、坝顶和坝前状态，不是 DEM/CFD 自由液面。二维曲线直接绑定 P2 水位/速度、P3 流量和 P4 侵蚀原始序列；详细验收见 `artifacts/s4/R014_R016_visualization_v0.1.md`。
+
+## Tsho Rolpa 真实测深与参考模拟预览
+
+运行：
+
+```powershell
+python visualization/render_tsho_rolpa_reference_viewer.py
+```
+
+输出：
+
+- `visualization/outputs/tsho_rolpa_reference_viewer_v0.1.html`：12 情景、564 帧的离线动态查看器；
+- `visualization/outputs/tsho_rolpa_reference_overview_v0.1.png`：测深点云、过程线和峰值关系面板；
+- `visualization/outputs/tsho_rolpa_reference_viewer_manifest_v0.1.json`：来源、数据绑定、完整指标和质量检查。
+
+该查看器是实测静态 bathymetry＋公开 P3 参考模型过程线的跨区域预览，不是本项目已经完成的 Tsho Rolpa P0—P4 现场仿真。

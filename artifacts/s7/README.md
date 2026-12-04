@@ -26,6 +26,8 @@ R021 已完成第二案例筛选和数据接入前置，但没有完成跨区域
 - 将 12 组双层表头的溃口过程线解析为共享 P3 指标，质量检查全部通过；
 - 从 2009 年现场调查和 2019 年开放测深中生成 24 条过程证据，覆盖 21 个湖泊—坝体—材料—触发变量；
 - 将历史现场值、模型采用值、主观估计、单位异常和缺口分层编码，12 项证据质量检查全部通过；
+- 建立 Tsho Rolpa 离线动态查看器：6,651 个原始测深点、12 组完整参考情景、5,999 个原始时刻和 564 个保峰显示帧；
+- 在界面中显式显示 P0 partial、P3 reference model、P1/P2/P4 unavailable，避免把参考数据预览写成完整现场仿真；
 - 识别 6 个未闭合字段，R021 保持进行中。
 
 ## 关键文件
@@ -44,12 +46,18 @@ R021 已完成第二案例筛选和数据接入前置，但没有完成跨区域
 - [过程变量证据 CSV](tsho_rolpa_process_evidence_v0.1.csv)
 - [过程变量证据 JSON](tsho_rolpa_process_evidence_v0.1.json)
 - [过程变量证据质量报告](tsho_rolpa_process_evidence_quality_v0.1.json)
+- [Tsho Rolpa 动态查看器说明](R021_Tsho_Rolpa_reference_viewer_v0.1.md)
+- [Tsho Rolpa 离线动态查看器](../../visualization/outputs/tsho_rolpa_reference_viewer_v0.1.html)
+- [Tsho Rolpa 静态科学面板](../../visualization/outputs/tsho_rolpa_reference_overview_v0.1.png)
+- [Tsho Rolpa 查看器 manifest](../../visualization/outputs/tsho_rolpa_reference_viewer_manifest_v0.1.json)
 - [生成脚本](../../scripts/build_s7_cross_region_intake.py)
 - [小型公开数据下载器](../../scripts/download_tsho_rolpa_open_data.py)
 - [P3 参考指标提取器](../../scripts/extract_tsho_rolpa_reference_metrics.py)
 - [过程变量证据提取器](../../scripts/extract_tsho_rolpa_process_evidence.py)
+- [Tsho Rolpa 查看器生成器](../../visualization/render_tsho_rolpa_reference_viewer.py)
 - [案例接入自动测试](../../tests/test_s7_cross_region.py)
 - [过程证据自动测试](../../tests/test_s7_tsho_evidence.py)
+- [Tsho Rolpa 可视化自动测试](../../tests/test_s7_tsho_visualization.py)
 
 ## 重建和下载
 
@@ -58,6 +66,7 @@ python scripts/build_s7_cross_region_intake.py
 python scripts/download_tsho_rolpa_open_data.py
 python scripts/extract_tsho_rolpa_reference_metrics.py
 python scripts/extract_tsho_rolpa_process_evidence.py
+python visualization/render_tsho_rolpa_reference_viewer.py
 ```
 
 默认只下载 bathymetry CSV、投影文件和 12 场景溃口流量 CSV，总量小于 10 MB。5 GB 级高分辨率 TIFF 和成组空间结果不会默认下载；本地数据进入被 Git 忽略的 `data/raw/tsho_rolpa/`。

@@ -407,3 +407,33 @@ R014—R016 完成后，单场景与首个反事实对已经具备机器可读�
 
 证据映射已经完成，但当前场址仿真准备度仍为 false。未闭合项包括绝对垂直基准、2019 面积—水位—库容、当前坝体参数、孔隙比、Cu、饱和密度、量纲一致的黏聚力和入湖体积。R021 保持 `IN_PROGRESS_DATA_INTAKE_NOT_VALIDATION_COMPLETE`。
 
+## E013 — Tsho Rolpa 真实测深与参考模拟动态查看器
+
+- 日期：2026-12-04
+- 空间输入：2019 年 6,651 个 bathymetry 点，EPSG:32645
+- 时间输入：12 个公开参考情景 × 5,999 个水深/流量时刻
+- 显示：1,333 个 bathymetry 点、564 个公共时间帧/情景
+- 运行命令：`python visualization/render_tsho_rolpa_reference_viewer.py`
+
+### 完成内容
+
+- 离线 HTML 支持 12 情景切换、时间滑块、播放和速度控制；
+- 同步显示当前流量、水深、累计体积、完整序列峰值和精确指标；
+- 显示 bathymetry 平面点云、当前情景双过程线和 12 情景峰值关系；
+- 页面直接标记 P0 partial、P3 published reference model、P1/P2/P4 unavailable；
+- 静态科学面板绑定同一 manifest；
+- 显示抽样强制保留所有情景的水深与流量峰值。
+
+### 验收
+
+- 两个源文件 SHA-256 与预置值匹配；
+- 12 情景和公共显示时间轴完整；
+- 8/8 质量检查通过；
+- 4/4 新增可视化测试通过；
+- 静态 PNG 已进行实际图像检查；
+- HTML 898,959 字节，manifest 1,458,319 字节，均保持为离线文件。
+
+### 语义边界
+
+这是 `reference_data_driven_cross_region_preview_not_completed_local_p0_p4_run`。流量/水深是公开经验溃口＋二维浅水参考模型输出，不是观测洪水；地图是相对 bathymetry 点云，不是时变 CFD 自由液面；参数编号仍匿名；本项目 P1/P2/P4 尚未运行。内置浏览器自动化因 `file://` 协议安全策略未执行，但没有通过其他协议或自动化方式绕过该限制。
+
