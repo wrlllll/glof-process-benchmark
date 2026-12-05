@@ -373,21 +373,25 @@ v0.1 协议 pilot 已完成，包含 3 个任务和 51 条任务样本。但其�
 
 ## 9. 当前最优先的具体任务
 
-下一项工作应定义为：
+根据当前验证风险，空间求解器开发暂缓。当前执行优先级调整为：
 
-> 建立一个可重复运行的二维浅水空间仿真最小原型，将 P1 初始扰动传播为湖盆中的 `h/u/v/η` 时空场，并从坝顶边界得到 P3 漫顶通量。
+> 为P1、P2、P3、P4各建立至少一个独立A2/B级机器可读验证案例，运行现有降阶模块，形成阶段误差、适用域和模型分歧报告。
 
-其完成标志不是“生成一个新页面”，而是：
+其完成标志是：
 
-- 页面中的水面来自真实数值网格；
-- 能看到波浪在空间中传播；
-- 能查看任意网格位置的水深和速度；
-- 能报告质量守恒和数值稳定性；
-- 能与现有降阶结果进行定量比较；
-- 输出能够直接进入场景库和多模态 Benchmark。
+- 公式来源和外部验证来源严格分离；
+- 现场、重建、实验、模型和合成证据不会混写；
+- P1—P4各有明确输入、目标变量、误差指标和适用域；
+- Tsho Rolpa参考结果只用于模型分歧，不计算相对“真值”误差；
+- 能判断哪些模块可作为弱标签生成器，哪些标签必须降级；
+- 结果能够进入后续Benchmark的证据等级和可信性标签。
+
+二维浅水空间原型仍是后续候选，但应在阶段证据评估表明现有P2/P3误差无法满足Benchmark需要后再启动，而不是先行开发。
 
 ## 10. 当前可查看产物
 
+- [P0—P4 阶段级验证协议](artifacts/validation/R023_stagewise_validation_protocol_v0.1.md)
+- [P0—P4 验证证据矩阵](artifacts/validation/P0_P4_validation_evidence_matrix_v0.1.csv)
 - [降阶 P0—P4 动态查看器](visualization/outputs/s4_counterfactual_process_viewer_v0.1.html)
 - [降阶全过程静态面板](visualization/outputs/s4_counterfactual_process_overview_v0.1.png)
 - [Tsho Rolpa 参考数据查看器](visualization/outputs/tsho_rolpa_reference_viewer_v0.1.html)

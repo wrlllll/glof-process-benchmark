@@ -1,0 +1,60 @@
+{
+  "all_quality_checks_passed": true,
+  "current_conclusion": {
+    "component_physical_validation": "candidate_evidence_identified_not_yet_evaluated",
+    "end_to_end_field_validation": "not_available",
+    "metamorphic_direction_checks": "available",
+    "reference_model_outputs_are_truth": false,
+    "software_verification": "available"
+  },
+  "grade_counts": {
+    "A1": 2,
+    "A2": 5,
+    "B": 10,
+    "C": 5,
+    "D": 1,
+    "X": 2
+  },
+  "matrix_semantics": "stagewise_validation_evidence_not_end_to_end_field_truth",
+  "quality_checks": {
+    "end_to_end_truth_gap_explicit": true,
+    "evidence_ids_unique": true,
+    "formula_sources_not_claimed_independent": true,
+    "gaps_explicitly_labeled": true,
+    "grade_values_valid": true,
+    "independence_values_valid": true,
+    "model_outputs_not_labeled_as_field_truth": true,
+    "records_present": true,
+    "required_fields_nonempty": true,
+    "stage_values_valid": true,
+    "strict_external_candidate_identified_for_each_physical_stage": true,
+    "synthetic_inputs_not_labeled_as_validation_truth": true,
+    "truth_roles_valid": true,
+    "tsho_reference_kept_as_model_output": true
+  },
+  "record_count": 25,
+  "schema_version": "0.1",
+  "source_sha256": "005ae6951611b7214c78be6daaf196d23b2904412bb41e497eb066f0cd7f50bf",
+  "stage_counts": {
+    "P0": 4,
+    "P0-P4": 4,
+    "P1": 5,
+    "P2": 4,
+    "P3": 4,
+    "P4": 4
+  },
+  "strict_external_candidate_by_stage": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true
+  },
+  "truth_role_counts": {
+    "direct_field_measurement": 2,
+    "evidence_gap": 2,
+    "model_output": 5,
+    "physical_experiment": 10,
+    "post_event_reconstruction": 5,
+    "synthetic_assumption": 1
+  }
+}

@@ -148,3 +148,9 @@
 | 2026-12-04 10:00 | direct validation | tests/test_s7_tsho_visualization.py | validation | 数据契约、哈希拒绝、保峰抽样、阶段语义和产物测试 |
 | 2026-12-04 10:00 | experiment synthesis | artifacts/s7/R021_Tsho_Rolpa_reference_viewer_v0.1.md | documentation | 查看器功能、数据缩减、语义边界、验证和下一步 |
 | 2026-12-04 | basic-research-design + direct synthesis | RESEARCH_ROUTE_CURRENT.md | documentation/research design | 重新区分数据回放、降阶计算和空间物理仿真，冻结六项递进研究内容及二维空间求解优先路线 |
+| 2026-12-05 | experiment-design + evidence synthesis | artifacts/validation/P0_P4_validation_evidence_matrix_v0.1.csv | research data | 25条P0—P4现场、重建、实验、模型、合成和缺口证据，显式记录独立性、真值角色和主张上限 |
+| 2026-12-05 | experiment-design + direct synthesis | artifacts/validation/R023_stagewise_validation_protocol_v0.1.md | documentation/research design | 阶段级对照、指标、数据隔离、证据等级和全过程验证边界 |
+| 2026-12-05 | direct implementation | src/glof_pipeline/validation_evidence.py | implementation | 验证证据矩阵读取、语义审计和质量报告导出 |
+| 2026-12-05 | direct implementation | scripts/build_validation_evidence_matrix.py | implementation | R023验证矩阵质量报告一键重建入口 |
+| 2026-12-05 | generated validation | artifacts/validation/quality_report_v0.1.json | validation | 记录数、阶段/等级统计、严格外部候选覆盖和14项语义质量门控 |
+| 2026-12-05 | direct validation | tests/test_validation_evidence.py | validation | 防止参考模型、合成输入和公式来源被误标为独立现场真值 |
