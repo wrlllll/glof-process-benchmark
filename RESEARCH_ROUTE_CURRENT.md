@@ -255,7 +255,7 @@ v0.1 协议 pilot 已完成，包含 3 个任务和 51 条任务样本。但其�
 | 场景库 | 18 场景和临界搜索可复现 | pilot 完成 |
 | Benchmark | 3 个任务、51 条样本和评测器已建立 | 协议 pilot 完成 |
 | 高保真复核 | 9 个案例和结果契约已准备 | 外部实际运行数为 0 |
-| Tsho Rolpa | 测深、参考曲线和证据映射已接入 | 本项目 P0—P4 场址运行尚未开始 |
+| Tsho Rolpa | 测深、参考曲线、证据映射和50m相对网格契约已接入 | 垂直基准/岸线未闭合，solver_ready=false，场址运行尚未开始 |
 | 二维/三维空间物理仿真 | 平底v0.2评测和带地形静水保持v0.3已完成 | 真实PDE网格场可运行；二阶地形、真实bathymetry、湿干和独立验证待做 |
 | 多模态大模型系统评测 | 尚无正式实验 | 尚未开始 |
 
@@ -375,7 +375,7 @@ v0.1 协议 pilot 已完成，包含 3 个任务和 51 条任务样本。但其�
 
 R024的独立案例门槛和R025的二维传播开发基线均已完成。当前优先级调整为：
 
-> Bullard全41次锁定评测和v0.3 bathymetry静水保持框架已经完成。现在并行推进：二阶静水保持地形重构、真实bathymetry接入契约，以及未参与架构和网格选择的独立传播数据。
+> Bullard全41次锁定评测、v0.3静水保持和Tsho Rolpa相对网格契约已经完成。现在并行推进：二阶静水保持地形重构、Tsho Rolpa垂直基准/岸线/表面DSM闭合，以及未参与架构和网格选择的独立传播数据。
 
 其完成标志是：
 
@@ -398,6 +398,8 @@ R024的独立案例门槛和R025的二维传播开发基线均已完成。当前
 - [R026 全量评测总览](artifacts/solver/bullard_all41_locked_overview_v0.2.png)
 - [R027 带地形静水保持求解器](artifacts/solver/R027_topographic_well_balanced_swe2d_v0.3.md)
 - [R027 可播放二维网格场](artifacts/solver/topographic_swe2d_viewer_v0.3.html)
+- [R028 Tsho Rolpa bathymetry接入门控](artifacts/s7/R028_Tsho_Rolpa_bathymetry_intake_v0.1.md)
+- [R028 相对bathymetry网格预览](artifacts/s7/tsho_rolpa_relative_bathymetry_grid_v0.1.png)
 - [降阶 P0—P4 动态查看器](visualization/outputs/s4_counterfactual_process_viewer_v0.1.html)
 - [降阶全过程静态面板](visualization/outputs/s4_counterfactual_process_overview_v0.1.png)
 - [Tsho Rolpa 参考数据查看器](visualization/outputs/tsho_rolpa_reference_viewer_v0.1.html)

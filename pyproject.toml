@@ -20,6 +20,10 @@ visualization = [
 solver = [
   "numpy>=1.24"
 ]
+geospatial = [
+  "numpy>=1.24",
+  "scipy>=1.10"
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

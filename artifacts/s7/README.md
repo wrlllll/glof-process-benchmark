@@ -71,6 +71,12 @@ python visualization/render_tsho_rolpa_reference_viewer.py
 
 默认只下载 bathymetry CSV、投影文件和 12 场景溃口流量 CSV，总量小于 10 MB。5 GB 级高分辨率 TIFF 和成组空间结果不会默认下载；本地数据进入被 Git 忽略的 `data/raw/tsho_rolpa/`。
 
+R028 已把6,651个测深点转换为带EPSG:32645、NoData、插值距离和垂直语义的50 m相对网格预览。由于绝对垂直基准、岸线湿干掩膜、相对零点和表面DSM拼接仍未闭合，机器可读状态保持`solver_ready=false`：
+
+- [R028 接入与门控说明](R028_Tsho_Rolpa_bathymetry_intake_v0.1.md)
+- [相对bathymetry网格](tsho_rolpa_relative_bathymetry_grid_v0.1.json)
+- [相对bathymetry网格预览](tsho_rolpa_relative_bathymetry_grid_v0.1.png)
+
 ## 当前不能声称
 
 - 已把 Tsho Rolpa 完整映射到 P0–P4；当前仅完成 21 个 P0 目标的证据/缺口映射；

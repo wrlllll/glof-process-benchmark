@@ -60,3 +60,17 @@
 - 边界：一阶、全湿、无摩阻/频散/波破碎，使用合成地形，不是自然场址验证。
 
 报告：`artifacts/solver/R027_topographic_well_balanced_swe2d_v0.3.md`。
+
+## R028 — Tsho Rolpa 实测bathymetry接入门控
+
+日期：2026-12-06
+
+- 6,651个2019实测点通过SHA-256核验；
+- 水平CRS固定为EPSG:32645，垂直语义保持`unresolved_relative_field`；
+- 生成50m、51×50相对网格；8邻点IDW、凸包内部、最近点≤150m；
+- 2,550格中455格有效，有效率17.84%，其余显式NoData；
+- 有效网格相对值范围−117.33—−4.83m；
+- `solver_ready=false`：绝对垂直基准、岸线湿干掩膜、相对零点与水面关系、表面DSM拼接未闭合；
+- 禁止将该网格用于自然场址预测或Benchmark真值。
+
+报告：`artifacts/s7/R028_Tsho_Rolpa_bathymetry_intake_v0.1.md`。

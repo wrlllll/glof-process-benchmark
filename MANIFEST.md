@@ -191,3 +191,9 @@
 | 2026-12-06 | generated visualization | artifacts/solver/topographic_swe2d_viewer_v0.3.html | visualization | 31帧真实二维求解场离线播放查看器 |
 | 2026-12-06 | experiment synthesis | artifacts/solver/R027_topographic_well_balanced_swe2d_v0.3.md | findings | 方法、自检、可视化语义、限制和下一门槛 |
 | 2026-12-06 | direct validation | tests/test_topographic_shallow_water_2d.py; tests/test_topographic_solver_artifacts.py | validation | 静水、质量、平底一致性、输入拒绝、探头和产物语义测试 |
+| 2026-12-06 | direct implementation | src/glof_pipeline/bathymetry_intake.py | data processing/contract | Tsho Rolpa测深哈希读取、凸包/距离门控IDW、NoData和solver readiness |
+| 2026-12-06 | direct implementation | scripts/build_tsho_bathymetry_intake.py | data processing/visualization | 50m相对bathymetry网格与预览一键生成 |
+| 2026-12-06 | derived data contract | artifacts/s7/tsho_rolpa_relative_bathymetry_grid_v0.1.json | data/provenance | 51×50网格、455有效格、CRS、垂直语义、插值配置、内容哈希和阻塞原因 |
+| 2026-12-06 | generated visualization | artifacts/s7/tsho_rolpa_relative_bathymetry_grid_v0.1.png | visualization | 相对bathymetry网格和数值分布预览 |
+| 2026-12-06 | experiment synthesis | artifacts/s7/R028_Tsho_Rolpa_bathymetry_intake_v0.1.md | findings | 实测点网格化、NoData策略、solver_ready=false和下一数据门槛 |
+| 2026-12-06 | direct validation | tests/test_bathymetry_intake.py | validation | 来源、CRS、NoData、垂直门控、确定性和配置拒绝测试 |
