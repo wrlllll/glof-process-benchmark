@@ -25,7 +25,8 @@
 - P2自由径向衰减被外部水槽数据明确识别为系统性过衰减：总体MAPE 47.43%、平均偏差 -0.0812 m，且误差随探头距离扩大；
 - R025 二维浅水传播原型已完成：湿床平底有限体积核心支持一阶 Rusanov 和二阶 MUSCL–SSPRK2、时变实测边界、CFL/正性/质量诊断和探头输出；
 - Bullard 冻结开发切片的24个目标上，二阶0.10 m网格的振幅MAPE为32.19%，低于一阶的52.56%和径向公式的55.48%；峰值时刻MAE为0.343 s；
-- 当前自动测试 119/119 通过；R025结果是开发诊断而非独立验证，P4数值标定继续等待同步观测。
+- R026 在提交`a16afe6`冻结后完成Bullard全部41次、246目标的一次性评测：MAPE 24.56%、MAE 0.03997 m、R² 0.545，峰值时刻MAE 0.305 s；
+- 当前自动测试 124/124 通过；R026是已知数据集上的冻结评测而非完全独立验证，P4数值标定继续等待同步观测。
 
 ## 入口
 
@@ -37,6 +38,8 @@
 - [R025 二维浅水求解器开发报告](artifacts/solver/R025_swe2d_solver_development_v0.2.md)
 - [R025 实测—模拟过程线](artifacts/solver/bullard_h45_v03_timeseries_v0.2.png)
 - [R025 多方法振幅比较](artifacts/solver/bullard_amplitude_comparison_v0.2.png)
+- [R026 全41次冻结评测](artifacts/solver/R026_locked_all41_evaluation_v0.2.md)
+- [R026 全量评测总览](artifacts/solver/bullard_all41_locked_overview_v0.2.png)
 - [项目总体说明](PROJECT_OVERVIEW.md)
 - [总体规划与当前进度](PROJECT_ROADMAP.md)
 - [完整工作区导航](WORKSPACE.md)
@@ -107,6 +110,8 @@ python scripts/run_bullard_swe2d_diagnostic.py
 python scripts/run_bullard_swe2d_v0_2_diagnostic.py
 python scripts/run_swe2d_convergence.py
 python scripts/plot_swe2d_diagnostics.py
+python scripts/run_bullard_swe2d_locked_evaluation.py
+python scripts/plot_locked_solver_evaluation.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```

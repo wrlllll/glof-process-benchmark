@@ -180,3 +180,7 @@
 | 2026-12-06 | generated visualization | artifacts/solver/swe2d_convergence_v0.2.png | visualization | 一阶与二阶网格加密误差趋势 |
 | 2026-12-06 | experiment synthesis | artifacts/solver/R025_swe2d_solver_development_v0.2.md | findings | 求解器范围、数值自检、实验适配、开发结果、主张边界和下一门槛 |
 | 2026-12-06 | direct validation | tests/test_shallow_water_2d.py; tests/test_solver_evaluation.py | validation | 守恒、边界、二阶格式、实测数据读取、幅值和时刻指标测试 |
+| 2026-12-06 | locked experiment run | artifacts/solver/bullard_swe2d_locked_all41_v0.2.json | results | 冻结提交a16afe6后41次实验、246目标的一次性全量评测 |
+| 2026-12-06 | generated visualization | artifacts/solver/bullard_all41_locked_overview_v0.2.png | visualization | 观测—预测、分探头MAPE、到达时间和残差总览 |
+| 2026-12-06 | experiment synthesis | artifacts/solver/R026_locked_all41_evaluation_v0.2.md | findings | 全量指标、分探头误差、质量门控和已知数据集主张边界 |
+| 2026-12-06 | direct validation | tests/test_locked_solver_evaluation.py | validation | 冻结提交、41次覆盖、246案例、质量门控、基线比较和主张边界测试 |

@@ -8,6 +8,9 @@
 - [一阶数值自检](swe2d_sanity_v0.1.json)
 - [一阶 24 目标开发诊断](bullard_swe2d_diagnostic_v0.1.json)
 - [二阶 24 目标开发诊断](bullard_swe2d_second_order_diagnostic_v0.2.json)
+- [R026 全41次锁定评测报告](R026_locked_all41_evaluation_v0.2.md)
+- [全41次机器可读结果](bullard_swe2d_locked_all41_v0.2.json)
+- [全41次评测总览图](bullard_all41_locked_overview_v0.2.png)
 - [H45/V03 网格收敛矩阵](swe2d_convergence_v0.2.json)
 - [实测—模拟过程线](bullard_h45_v03_timeseries_v0.2.png)
 - [多方法振幅比较](bullard_amplitude_comparison_v0.2.png)
@@ -21,6 +24,8 @@ python scripts/run_bullard_swe2d_diagnostic.py
 python scripts/run_bullard_swe2d_v0_2_diagnostic.py
 python scripts/run_swe2d_convergence.py
 python scripts/plot_swe2d_diagnostics.py
+python scripts/run_bullard_swe2d_locked_evaluation.py
+python scripts/plot_locked_solver_evaluation.py
 python -m pytest -q tests/test_shallow_water_2d.py tests/test_solver_evaluation.py
 ```
 
