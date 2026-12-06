@@ -46,3 +46,15 @@ python scripts/evaluate_spatial_benchmark_predictions.py `
   --split test `
   --predictions path/to/predictions.jsonl
 ```
+
+[Spatial Dynamics Pilot v0.2](spatial_v0.2/DATA_CARD.md)进一步增加4类合成bathymetry并按完整地形族划分：
+
+- 32场景、3个远场任务、96条样本；
+- 目标区位于障碍之后`x>=5.2m`，采用反射边界避免周期绕行；
+- 预测远场峰值、1mm到达时刻和透射分级；
+- 不读取bathymetry的全局摘要基线在test的到达时刻R²仅0.352、透射F1为0.733；
+- 该结果说明空间难度已增加，但仍是合成protocol pilot，不是模型排名数据集。
+
+```powershell
+python scripts/build_spatial_benchmark_v0_2.py
+```

@@ -1,0 +1,121 @@
+{
+  "arrival_threshold_m": 0.001,
+  "benchmark_id": "GLOF_SPATIAL_DYNAMICS_PILOT_V0_2",
+  "data_scope": "synthetic_cross_bathymetry_spatial_dynamics_pilot",
+  "far_field_x_min_m": 5.2,
+  "forbidden_inputs": [
+    "any_state_after_prefix_end_s",
+    "far_field_peak_surface_anomaly_m",
+    "far_field_arrival_time_s",
+    "transmission_ratio",
+    "transmission_band"
+  ],
+  "forecast_end_s": 1.8,
+  "limitations": [
+    "Four synthetic terrain families are not natural bathymetry observations.",
+    "Validation and test each contain one terrain family.",
+    "Targets inherit v0.4 solver assumptions and are not physical truth."
+  ],
+  "prefix_end_s": 0.4,
+  "split_policy": {
+    "frame_rule": "Split full trajectories before prefix extraction or rendering.",
+    "group_key": "terrain_family_id",
+    "rule": "Every source, width, and amplitude variant of one terrain remains in one split.",
+    "test_terrain_families": [
+      "TERRAIN_D"
+    ],
+    "train_terrain_families": [
+      "TERRAIN_A",
+      "TERRAIN_B"
+    ],
+    "validation_terrain_families": [
+      "TERRAIN_C"
+    ]
+  },
+  "tasks": [
+    {
+      "input_modalities": {
+        "array": [
+          "bed_elevation_m",
+          "prefix_time_s",
+          "prefix_surface_anomaly_m",
+          "prefix_speed_m_s"
+        ],
+        "image": "bathymetry plus prefix fields only",
+        "structured": [
+          "grid_shape",
+          "prefix_end_s",
+          "far_field_x_min_m"
+        ]
+      },
+      "primary_metric": "mae_m",
+      "question": "Predict the future peak absolute surface anomaly in x>=5.2m.",
+      "secondary_metrics": [
+        "rmse_m",
+        "r2"
+      ],
+      "target": "far_field_peak_surface_anomaly_m",
+      "target_unit": "m",
+      "task_id": "SV2_T1_FAR_FIELD_PEAK",
+      "type": "nonnegative_regression"
+    },
+    {
+      "input_modalities": {
+        "array": [
+          "bed_elevation_m",
+          "prefix_time_s",
+          "prefix_surface_anomaly_m",
+          "prefix_speed_m_s"
+        ],
+        "image": "bathymetry plus prefix fields only",
+        "structured": [
+          "grid_shape",
+          "prefix_end_s",
+          "far_field_x_min_m"
+        ]
+      },
+      "primary_metric": "mae_s",
+      "question": "Predict first 1mm far-field arrival time.",
+      "secondary_metrics": [
+        "rmse_s",
+        "r2"
+      ],
+      "target": "far_field_arrival_time_s",
+      "target_unit": "s",
+      "task_id": "SV2_T2_FAR_FIELD_ARRIVAL",
+      "type": "nonnegative_regression"
+    },
+    {
+      "input_modalities": {
+        "array": [
+          "bed_elevation_m",
+          "prefix_time_s",
+          "prefix_surface_anomaly_m",
+          "prefix_speed_m_s"
+        ],
+        "image": "bathymetry plus prefix fields only",
+        "structured": [
+          "grid_shape",
+          "prefix_end_s",
+          "far_field_x_min_m"
+        ]
+      },
+      "labels": [
+        "low",
+        "high"
+      ],
+      "primary_metric": "macro_f1",
+      "question": "Classify low or high far-field transmission.",
+      "secondary_metrics": [
+        "accuracy",
+        "confusion_matrix"
+      ],
+      "target": "transmission_band",
+      "task_id": "SV2_T3_TRANSMISSION_BAND",
+      "threshold": 0.16,
+      "type": "binary_classification"
+    }
+  ],
+  "truth_role": "model_generated_not_observation",
+  "version": "0.2"
+}

@@ -31,7 +31,8 @@
 - R029 地形v0.4已完成：自由水面/速度MUSCL重构与SSP-RK2在保持静水平衡的同时显著减弱一阶耗散；合成算例静水误差1.11×10⁻¹⁶ m、质量残差−1.29×10⁻¹⁶；
 - R030 已将31帧、60×120的h/u/v/eta网格轨迹拆分为公开上下文、任务依赖轨迹和默认隐藏目标，单位、维度、哈希与模拟非观测语义齐全；
 - R031 首个空间动力学pilot已完成：12个二维场景、6个源位置族、3个前缀—未来任务和36条样本按完整轨迹族隔离；透明基线显示当前设计偏易，只用于协议验证；
-- 当前自动测试 162/162 通过；R026是已知数据集冻结评测，R027/R029是合成地形数值自检，R028只完成真实数据接入契约，R030/R031是Benchmark接口与pilot，均不提升为自然场址验证。
+- R032 跨bathymetry v0.2已完成：32场景、4地形族、3个远场任务和96条样本；全局摘要基线在到达任务test仅R²0.352，空间难度显著高于v0.1；
+- 当前自动测试 171/171 通过；R026是已知数据集冻结评测，R027/R029是合成地形数值自检，R028只完成真实数据接入契约，R030—R032是Benchmark接口与pilot，均不提升为自然场址验证。
 
 ## 入口
 
@@ -55,6 +56,8 @@
 - [R030 六时刻固定色标场](artifacts/solver/field_bundle_v0.1/synthetic_topographic_wave_v0_1_frame_strip.png)
 - [R031 空间动力学Benchmark数据卡](benchmark/spatial_v0.1/DATA_CARD.md)
 - [R031 空间任务总结](artifacts/solver/R031_spatial_dynamics_benchmark_pilot_v0.1.md)
+- [R032 跨bathymetry空间Benchmark数据卡](benchmark/spatial_v0.2/DATA_CARD.md)
+- [R032 扩难总结](artifacts/solver/R032_cross_bathymetry_spatial_benchmark_v0.2.md)
 - [项目总体说明](PROJECT_OVERVIEW.md)
 - [总体规划与当前进度](PROJECT_ROADMAP.md)
 - [完整工作区导航](WORKSPACE.md)
@@ -132,6 +135,7 @@ python scripts/build_tsho_bathymetry_intake.py
 python scripts/run_topographic_swe2d_v0_4_sanity.py
 python scripts/build_spatiotemporal_field_bundle_v0_1.py
 python scripts/build_spatial_benchmark_v0_1.py
+python scripts/build_spatial_benchmark_v0_2.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```

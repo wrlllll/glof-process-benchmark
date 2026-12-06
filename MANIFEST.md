@@ -214,3 +214,9 @@
 | 2026-12-06 | generated benchmark | benchmark/spatial_v0.1/ | benchmark/data | 3个二维前缀—未来任务、场景族隔离划分、12张输入卡、基线和质量报告 |
 | 2026-12-06 | experiment synthesis | artifacts/solver/R031_spatial_dynamics_benchmark_pilot_v0.1.md | findings | 空间任务结果、基线难度诊断和主张边界 |
 | 2026-12-06 | direct validation | tests/test_spatial_benchmark.py; tests/test_spatial_benchmark_artifacts.py | validation | 场景族隔离、前缀截止、目标覆盖、哈希、评分和主张边界测试 |
+| 2026-12-06 | direct implementation | src/glof_pipeline/spatial_benchmark_v0_2.py | implementation/benchmark | 4类地形、反射边界、坝后远场目标、地形级划分和严格评分 |
+| 2026-12-06 | direct implementation | scripts/build_spatial_benchmark_v0_2.py | benchmark/data generation | 32场景、96样本、32张输入卡、跨地形质量与难度基线一键生成 |
+| 2026-12-06 | direct implementation | scripts/evaluate_spatial_benchmark_v0_2_predictions.py | evaluation | v0.2三项空间任务严格评分入口 |
+| 2026-12-06 | generated benchmark | benchmark/spatial_v0.2/ | benchmark/data | 跨bathymetry前缀—远场任务、地形族隔离、质量报告和透明基线 |
+| 2026-12-06 | experiment synthesis | artifacts/solver/R032_cross_bathymetry_spatial_benchmark_v0.2.md | findings | 周期绕行修正、难度提升结果与下一门槛 |
+| 2026-12-06 | direct validation | tests/test_spatial_benchmark_v0_2.py; tests/test_spatial_benchmark_v0_2_artifacts.py | validation | 地形差异、前缀截止、地形隔离、远场目标、哈希、基线难度和主张边界测试 |

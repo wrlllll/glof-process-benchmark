@@ -1,0 +1,63 @@
+{
+  "all_quality_checks_passed": true,
+  "benchmark_id": "GLOF_SPATIAL_DYNAMICS_PILOT_V0_2",
+  "claim_boundary": {
+    "cross_bathymetry_protocol_pilot": true,
+    "multimodal_model_evaluated": false,
+    "physical_observation_truth": false,
+    "synthetic_terrain_only": true
+  },
+  "maximum_paired_terrain_peak_range_m": 0.00122856344788691,
+  "quality_checks": {
+    "all_asset_hashes_verify": true,
+    "all_cfl_values_within_target": true,
+    "all_far_field_arrivals_are_observed": true,
+    "all_inputs_stop_at_prefix": true,
+    "all_splits_cover_both_transmission_labels": true,
+    "all_volume_drifts_below_1e_12": true,
+    "each_terrain_stays_in_one_split": true,
+    "scenario_count_is_32": true,
+    "terrain_changes_paired_far_field_peak": true,
+    "terrain_sets_are_disjoint": true
+  },
+  "scenario_count": 32,
+  "split_scenario_counts": {
+    "test": 8,
+    "train": 16,
+    "validation": 8
+  },
+  "split_terrain_counts": {
+    "test": 1,
+    "train": 2,
+    "validation": 1
+  },
+  "target_ranges": {
+    "far_field_arrival_time_s": [
+      0.9,
+      1.4000000000000001
+    ],
+    "far_field_peak_surface_anomaly_m": [
+      0.0022164663497333814,
+      0.010347144991605606
+    ],
+    "transmission_ratio": [
+      0.08865865398933526,
+      0.22993655536901347
+    ]
+  },
+  "task_sample_count": 96,
+  "transmission_label_counts": {
+    "test": {
+      "high": 4,
+      "low": 4
+    },
+    "train": {
+      "high": 8,
+      "low": 8
+    },
+    "validation": {
+      "high": 2,
+      "low": 6
+    }
+  }
+}

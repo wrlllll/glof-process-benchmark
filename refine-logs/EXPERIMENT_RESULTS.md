@@ -116,3 +116,18 @@
 - 基线过强揭示当前单bathymetry、两振幅pilot偏易，不用于模型优越性或论文排名主张。
 
 数据卡：`benchmark/spatial_v0.1/DATA_CARD.md`。
+
+## R032 — Cross-bathymetry Spatial Dynamics Pilot v0.2
+
+日期：2026-12-06
+
+- 4类合成bathymetry、2源位置、2源区宽度和2振幅，共32场景；
+- 反射边界消除周期绕行，目标区固定在障碍之后`x>=5.2m`；
+- 冻结远场峰值、1mm到达时刻和透射分级3任务，共96条样本；
+- train/validation/test按完整地形族隔离为16/8/8场景；
+- 远场峰值0.00222—0.01035m，到达时刻0.90—1.40s，透射比0.0887—0.2299；
+- 配对设计中地形最多改变远场峰值0.001229m，10项质量门控通过；
+- bathymetry无感全局摘要test基线：峰值R²0.875、到达R²0.352、透射Macro-F1 0.733；
+- v0.2已比v0.1更需要空间信息，但仍不用于大模型排名或物理真值主张。
+
+数据卡：`benchmark/spatial_v0.2/DATA_CARD.md`。
