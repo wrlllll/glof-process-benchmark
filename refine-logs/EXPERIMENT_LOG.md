@@ -595,3 +595,22 @@ R027证明地形源项和压力通量可以静水平衡，并产生真实二维�
 
 结果证明 v0.4 在该合成湿床地形上同时满足静水保持和较低数值耗散；它不是场址验证，也未测量形式收敛阶。真实 Tsho Rolpa 仍受 R028 的垂直基准、岸线和 DSM 拼接阻塞。
 
+## E021 — R030 可评测时空场数据契约
+
+- 日期：2026-12-06
+- 实现：`src/glof_pipeline/spatiotemporal_field.py`
+- 运行：`python scripts/build_spatiotemporal_field_bundle_v0_1.py`
+
+### 结果
+
+- 31帧、60×120网格的h/u/v/eta轨迹被拆分为context、trajectory和targets三个包；
+- 每个变量记录单位、维度、shape和数组哈希，每个包另有文件哈希；
+- context公开、targets默认隐藏，trajectory按具体任务声明；
+- 最大体积漂移3.86e-16、最大CFL 0.35、最小水深0.59805m；
+- 生成六时刻固定色标条带和四项空间派生指标诊断图；
+- 10项单元/产物测试通过。
+
+### 结论边界
+
+R030完成的是求解器—Benchmark桥接和数据契约，不是多模态模型性能实验。所有场与目标均标记为模型生成、非观测；目标诊断图不得作为正式Benchmark输入。
+

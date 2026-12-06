@@ -18,6 +18,10 @@
 - [R029 二阶静水保持地形求解器](R029_second_order_topographic_swe2d_v0.4.md)
 - [v0.4 二阶数值自检](topographic_swe2d_second_order_sanity_v0.4.json)
 - [v0.4 一阶—二阶场对比](topographic_swe2d_second_order_comparison_v0.4.png)
+- [R030 可评测时空场数据契约](R030_spatiotemporal_field_bundle_v0.1.md)
+- [R030 时空场 manifest](field_bundle_v0.1/synthetic_topographic_wave_v0_1_manifest.json)
+- [R030 六时刻固定色标场](field_bundle_v0.1/synthetic_topographic_wave_v0_1_frame_strip.png)
+- [R030 派生空间指标诊断图](field_bundle_v0.1/synthetic_topographic_wave_v0_1_quicklook.png)
 - [H45/V03 网格收敛矩阵](swe2d_convergence_v0.2.json)
 - [实测—模拟过程线](bullard_h45_v03_timeseries_v0.2.png)
 - [多方法振幅比较](bullard_amplitude_comparison_v0.2.png)
@@ -35,6 +39,7 @@ python scripts/run_bullard_swe2d_locked_evaluation.py
 python scripts/plot_locked_solver_evaluation.py
 python scripts/run_topographic_swe2d_sanity.py
 python scripts/run_topographic_swe2d_v0_4_sanity.py
+python scripts/build_spatiotemporal_field_bundle_v0_1.py
 python -m pytest -q tests/test_shallow_water_2d.py tests/test_solver_evaluation.py
 ```
 

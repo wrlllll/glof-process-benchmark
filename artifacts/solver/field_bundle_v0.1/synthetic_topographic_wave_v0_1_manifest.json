@@ -1,0 +1,336 @@
+{
+  "arrival_definition": {
+    "never_arrived_representation": "NaN_plus_arrival_mask_0",
+    "quantity": "absolute_surface_anomaly",
+    "reference": "equilibrium_surface_m",
+    "threshold_m": 0.001
+  },
+  "benchmark_policy": {
+    "context_is_public_input": true,
+    "no_package_is_observational_ground_truth": true,
+    "split_before_rendering_or_frame_extraction": true,
+    "targets_are_hidden_by_default": true,
+    "trajectory_visibility_must_be_declared_per_task": true
+  },
+  "bundle_id": "synthetic_topographic_wave_v0_1",
+  "claim_boundary": {
+    "benchmark_performance_result": false,
+    "natural_site_prediction": false,
+    "physical_experiment_validation": false,
+    "software_verification": true,
+    "synthetic_spatiotemporal_solver_output": true
+  },
+  "code_revision": "2eb3fc4e05cf1f873a99bbba9b3f9db38e0e1ea6+R030_worktree",
+  "coordinate_system": {
+    "axis_order": [
+      "time",
+      "y",
+      "x"
+    ],
+    "horizontal": "synthetic_local_cartesian_m",
+    "vertical": "synthetic_local_elevation_m"
+  },
+  "grid": {
+    "cell_centered": true,
+    "dx_m": 0.05,
+    "dy_m": 0.05,
+    "nx": 120,
+    "ny": 60
+  },
+  "packages": {
+    "context": {
+      "arrays": {
+        "bed_elevation_m": {
+          "array_sha256": "1b2d48d1d70d595e5af3ccdfb6852623865dc128a0ad10167edf5aefc35eca72",
+          "description": "fixed bed elevation",
+          "dimensions": [
+            "y",
+            "x"
+          ],
+          "dtype": "float64",
+          "shape": [
+            60,
+            120
+          ],
+          "unit": "m"
+        },
+        "equilibrium_surface_m": {
+          "array_sha256": "058a07927c11b599633beda83f5e6b83ad5a73e45c9c0e3c1bf164473ea35ee8",
+          "description": "reference free surface",
+          "dimensions": [
+            "y",
+            "x"
+          ],
+          "dtype": "float64",
+          "shape": [
+            60,
+            120
+          ],
+          "unit": "m"
+        },
+        "initial_depth_m": {
+          "array_sha256": "4c16e5b1923ddf4e3f21a6883aae561e8cea5e64aa6f9881c80ca28c450ee29b",
+          "description": "initial water depth",
+          "dimensions": [
+            "y",
+            "x"
+          ],
+          "dtype": "float64",
+          "shape": [
+            60,
+            120
+          ],
+          "unit": "m"
+        },
+        "initial_surface_elevation_m": {
+          "array_sha256": "aea068ddc1dd10907d96fac52e6e1f51309f2cce43274272a0eef98a2a7f2b83",
+          "description": "initial free-surface elevation",
+          "dimensions": [
+            "y",
+            "x"
+          ],
+          "dtype": "float64",
+          "shape": [
+            60,
+            120
+          ],
+          "unit": "m"
+        },
+        "initial_velocity_x_m_s": {
+          "array_sha256": "1c0bdf12eb9ee42340e07d4ed6665211a673a079f299a5777d9c5579623eccee",
+          "description": "initial x velocity",
+          "dimensions": [
+            "y",
+            "x"
+          ],
+          "dtype": "float64",
+          "shape": [
+            60,
+            120
+          ],
+          "unit": "m s-1"
+        },
+        "initial_velocity_y_m_s": {
+          "array_sha256": "1c0bdf12eb9ee42340e07d4ed6665211a673a079f299a5777d9c5579623eccee",
+          "description": "initial y velocity",
+          "dimensions": [
+            "y",
+            "x"
+          ],
+          "dtype": "float64",
+          "shape": [
+            60,
+            120
+          ],
+          "unit": "m s-1"
+        },
+        "x_center_m": {
+          "array_sha256": "81c797df6ea865738c527addbe1508c6285060e820bdc3d28b9186ae0aefa48f",
+          "description": "x cell-center coordinate",
+          "dimensions": [
+            "x"
+          ],
+          "dtype": "float64",
+          "shape": [
+            120
+          ],
+          "unit": "m"
+        },
+        "y_center_m": {
+          "array_sha256": "fb312ab51f10ad6300469ac15be40794d67449f7575e60da48f75339019d296d",
+          "description": "y cell-center coordinate",
+          "dimensions": [
+            "y"
+          ],
+          "dtype": "float64",
+          "shape": [
+            60
+          ],
+          "unit": "m"
+        }
+      },
+      "path": "synthetic_topographic_wave_v0_1_context.npz",
+      "sha256": "f76b716b60588e08a0ca7e3891b2163559d4519b6ad9698152025c36eb299faa",
+      "visibility": "public_input"
+    },
+    "targets": {
+      "arrays": {
+        "arrival_mask": {
+          "array_sha256": "39e9fb4c9d5ceb01fae48bc40bba43ceb643cee297a27c6f27edf57b4b16e291",
+          "description": "finite-arrival indicator",
+          "dimensions": [
+            "y",
+            "x"
+          ],
+          "dtype": "uint8",
+          "shape": [
+            60,
+            120
+          ],
+          "unit": "1"
+        },
+        "arrival_time_s": {
+          "array_sha256": "b53e57ef52df4e6fb181c93bb96552846ecd3d86a2dd7629a45641c2b6ae4741",
+          "description": "first threshold-crossing time",
+          "dimensions": [
+            "y",
+            "x"
+          ],
+          "dtype": "float64",
+          "shape": [
+            60,
+            120
+          ],
+          "unit": "s"
+        },
+        "maximum_absolute_surface_anomaly_m": {
+          "array_sha256": "49b675d1d0875207ea6ec672bd06e9abc5a97bae341489e4484a750ba700ca98",
+          "description": "maximum absolute surface anomaly over time",
+          "dimensions": [
+            "y",
+            "x"
+          ],
+          "dtype": "float64",
+          "shape": [
+            60,
+            120
+          ],
+          "unit": "m"
+        },
+        "maximum_depth_m": {
+          "array_sha256": "c843d29920c0523238013a767b1f5db7b7af8cc0b8240a6eaa8df0020ed48561",
+          "description": "maximum water depth over time",
+          "dimensions": [
+            "y",
+            "x"
+          ],
+          "dtype": "float64",
+          "shape": [
+            60,
+            120
+          ],
+          "unit": "m"
+        },
+        "maximum_speed_m_s": {
+          "array_sha256": "214ff1b415dc625391f313c946b9534abe68b9db3a3f545c1d97a863b98f13d5",
+          "description": "maximum speed over time",
+          "dimensions": [
+            "y",
+            "x"
+          ],
+          "dtype": "float64",
+          "shape": [
+            60,
+            120
+          ],
+          "unit": "m s-1"
+        }
+      },
+      "path": "synthetic_topographic_wave_v0_1_targets.npz",
+      "sha256": "268e3191e5450b267c65bc5a6eaba57ce6c249025c350fcb20cc91bd983d37bb",
+      "visibility": "hidden_evaluation_default"
+    },
+    "trajectory": {
+      "arrays": {
+        "depth_m": {
+          "array_sha256": "5431ba704f3dd355fd6f23c78a1e9c79a7e9a5dd84ce190378d172d623511aa9",
+          "description": "water depth",
+          "dimensions": [
+            "time",
+            "y",
+            "x"
+          ],
+          "dtype": "float64",
+          "shape": [
+            31,
+            60,
+            120
+          ],
+          "unit": "m"
+        },
+        "surface_elevation_m": {
+          "array_sha256": "2d9b5de5031431300453539e9cf962cd542edaefaca52eb4505f116a641061b1",
+          "description": "free-surface elevation",
+          "dimensions": [
+            "time",
+            "y",
+            "x"
+          ],
+          "dtype": "float64",
+          "shape": [
+            31,
+            60,
+            120
+          ],
+          "unit": "m"
+        },
+        "time_s": {
+          "array_sha256": "95abc501504b25ddb25128ef2567b9dcaad2475802b6ee4cef8e69be1e618e44",
+          "description": "output time",
+          "dimensions": [
+            "time"
+          ],
+          "dtype": "float64",
+          "shape": [
+            31
+          ],
+          "unit": "s"
+        },
+        "velocity_x_m_s": {
+          "array_sha256": "2f3b014e327055349ac1d40f8a8136969ec752475cd372e41dfda91d4bdc7e22",
+          "description": "x velocity",
+          "dimensions": [
+            "time",
+            "y",
+            "x"
+          ],
+          "dtype": "float64",
+          "shape": [
+            31,
+            60,
+            120
+          ],
+          "unit": "m s-1"
+        },
+        "velocity_y_m_s": {
+          "array_sha256": "e2873489a75b561b43c79d5a8cbbee3c0d2f916971935aa475d27eadb35577fb",
+          "description": "y velocity",
+          "dimensions": [
+            "time",
+            "y",
+            "x"
+          ],
+          "dtype": "float64",
+          "shape": [
+            31,
+            60,
+            120
+          ],
+          "unit": "m s-1"
+        }
+      },
+      "path": "synthetic_topographic_wave_v0_1_trajectory.npz",
+      "sha256": "228b48914198d0001019e1084db95e6273bdbab6b6b44e09377fe19fc70b158f",
+      "visibility": "task_dependent_input_or_hidden_target"
+    }
+  },
+  "quality": {
+    "all_dynamic_arrays_finite": true,
+    "arrived_cell_fraction": 1.0,
+    "initial_volume_m3": 13.81314742630281,
+    "maximum_absolute_relative_volume_drift": 3.8579697687532144e-16,
+    "maximum_cfl_fraction": 0.35,
+    "minimum_depth_m": 0.5980541962073012
+  },
+  "scenario_id": "synthetic_topographic_wave",
+  "schema_version": "0.1",
+  "solver_id": "SWE2D_WELL_BALANCED_SURFACE_MUSCL_SSPRK2_WET_V0_4",
+  "source_semantics": "synthetic_numerical_simulation",
+  "time": {
+    "end_s": 1.5,
+    "frame_count": 31,
+    "start_s": 0.0,
+    "strictly_increasing": true
+  },
+  "truth_role": "model_generated_not_observation"
+}

@@ -203,3 +203,8 @@
 | 2026-12-06 | generated visualization | artifacts/solver/topographic_swe2d_second_order_comparison_v0.4.png | visualization | 合成bathymetry、初始扰动和一/二阶最终二维场比较 |
 | 2026-12-06 | experiment synthesis | artifacts/solver/R029_second_order_topographic_swe2d_v0.4.md | findings | 方法、数值自检、耗散比较、限制和下一门槛 |
 | 2026-12-06 | direct validation | tests/test_topographic_shallow_water_2d.py; tests/test_topographic_second_order_artifacts.py | validation | 二阶静水、质量、配置、产物和主张边界测试 |
+| 2026-12-06 | direct implementation | src/glof_pipeline/spatiotemporal_field.py | implementation/data contract | 输出时刻采样、context/trajectory/targets分离、单位/维度、数组/文件哈希和质量门控 |
+| 2026-12-06 | direct implementation | scripts/build_spatiotemporal_field_bundle_v0_1.py | data processing/visualization | R029合成算例31帧时空包和两张诊断图一键生成 |
+| 2026-12-06 | generated field bundle | artifacts/solver/field_bundle_v0.1/ | data/benchmark prototype | 公开初始上下文、任务依赖轨迹、默认隐藏空间目标及机器manifest |
+| 2026-12-06 | experiment synthesis | artifacts/solver/R030_spatiotemporal_field_bundle_v0.1.md | findings | 求解器—Benchmark桥接、防泄漏规则、质量结果和下一任务 |
+| 2026-12-06 | direct validation | tests/test_spatiotemporal_field.py; tests/test_spatiotemporal_field_artifacts.py | validation | 输出时间、形状、单位、哈希篡改、目标掩膜、可见性和主张边界测试 |

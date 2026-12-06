@@ -31,4 +31,5 @@
 | R027 | M5 | 建立带固定bathymetry的静水保持传播基线 | Hydrostatic reconstruction SWE2D v0.3 | 120×60二维合成起伏湖底＋局部自由面扰动 | lake-at-rest、质量、CFL、正性、平底一致性和真实网格场 | MUST | DONE | 静水自由面误差0、最大伪速度1.22e-15m/s、动态体积残差0、31帧查看器；当前一阶湿床，不标物理验证 |
 | R028 | M5 | 建立真实bathymetry网格接入契约与阻塞门控 | EPSG:32645＋凸包/距离门控IDW | Tsho Rolpa 2019实测6,651点 | 哈希、CRS、NoData、插值距离、垂直语义和solver readiness | MUST | DONE | 51×50网格、455有效格；来源哈希通过；垂直基准、岸线掩膜、相对零点和表面DSM拼接未闭合，保持solver_ready=false |
 | R029 | M5 | 降低带地形传播的数值耗散并保持静水平衡 | 自由水面/速度MUSCL＋hydrostatic reconstruction＋SSP-RK2 v0.4 | 120×60二维合成起伏湖底＋局部扰动 | lake-at-rest、质量、CFL、正性和一/二阶耗散比较 | MUST | DONE | 静水误差1.11e-16m、质量残差−1.29e-16；同算例二阶保留峰值0.00837m、一阶0.00295m；属于合成数值自检，不标物理验证或形式精度证明 |
+| R030 | M6 | 将二维求解网格封装为防泄漏的可评测时空场 | context/trajectory/targets三包＋manifest v0.1 | R029合成二阶地形算例31帧 | 单位、维度、形状、文件/数组哈希、质量、可见性和证据角色 | MUST | DONE | 31×60×120 h/u/v/eta轨迹；最大体积漂移3.86e-16；公开上下文、任务依赖轨迹、默认隐藏目标；模拟非观测语义明确 |
 

@@ -4,10 +4,10 @@
 
 ## 当前状态
 
-- 当前阶段：R001—R019、R022—R029 已完成，主线首版闭环；R020/R021 前置包均已完成，但真实场址外部复核和跨区域运行仍未完成；
+- 当前阶段：R001—R019、R022—R030 已完成，主线首版闭环；R020/R021 前置包均已完成，但真实场址外部复核和跨区域运行仍未完成；
 - 已完成：研究计划、核心论文精读、67 个过程变量、状态约束、模型注册表、场景 Schema和低成本弱耦合闭环；
 - 自动校验：合法场景通过，5 类非法场景均被正确拒绝；
-- 软件验证：P0—P4、反事实、同步可视化、场景库、Benchmark、高保真契约、跨区域 intake、公开参考过程线解析、Tsho Rolpa 查看器、验证证据门控、独立阶段评测、二维传播、二阶地形静水保持和bathymetry网格门控全部可运行，143项自动测试通过；
+- 软件验证：P0—P4、反事实、同步可视化、场景库、Benchmark、高保真契约、跨区域 intake、公开参考过程线解析、Tsho Rolpa 查看器、验证证据门控、独立阶段评测、二维传播、二阶地形静水保持、bathymetry网格门控和时空场数据包全部可运行，153项自动测试通过；
 - 已接入首个有文献依据的低成本物理模块：P3 宽顶堰漫顶适配器；
 - P3 参数包络与速度水头消融已完成，10 次运行和 7 项检查全部通过；
 - 已接入 P1 Heller–Hager 近场初始涌浪适配器，并完成八项有效域检查；
@@ -27,7 +27,8 @@
 - R027 已建立v0.3 bathymetry静水保持框架：起伏湖底静水误差为0、动态周期体积残差为0，并生成31帧真实二维网格场查看器；
 - R028 已为Tsho Rolpa实测点建立50 m相对网格契约；51×50格中455格满足凸包与距离门槛，垂直基准/岸线未闭合使`solver_ready=false`；
 - R029 已完成二阶静水保持地形重构；合成动态算例中二阶保留峰值0.00837m、一阶仅0.00295m，且静水和质量门控通过；
-- 下一任务：把求解网格封装为可评测时空场数据契约；闭合真实bathymetry垂直基准、岸线和表面DSM；独立传播数据继续搜索。
+- R030 已完成可评测时空场数据契约；31帧轨迹与空间目标分包保存，公开/隐藏角色、单位、维度、哈希和先切分后渲染规则明确；
+- 下一任务：在R030契约上冻结首个时空多模态任务和场景级划分；闭合真实bathymetry垂直基准、岸线和表面DSM；独立传播数据继续搜索。
 
 ## 快速入口
 
@@ -46,6 +47,8 @@
 - [R028 Tsho Rolpa bathymetry接入门控](artifacts/s7/R028_Tsho_Rolpa_bathymetry_intake_v0.1.md)
 - [R029 二阶静水保持地形求解器](artifacts/solver/R029_second_order_topographic_swe2d_v0.4.md)
 - [R029 一阶—二阶二维场对比](artifacts/solver/topographic_swe2d_second_order_comparison_v0.4.png)
+- [R030 可评测时空场数据契约](artifacts/solver/R030_spatiotemporal_field_bundle_v0.1.md)
+- [R030 时空场manifest](artifacts/solver/field_bundle_v0.1/synthetic_topographic_wave_v0_1_manifest.json)
 - [项目总体说明](PROJECT_OVERVIEW.md)
 - [总体规划与当前进度](PROJECT_ROADMAP.md)
 - [原型论文与技术依据](literature/PROTOTYPE_PAPERS.md)
