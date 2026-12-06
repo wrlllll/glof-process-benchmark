@@ -295,6 +295,34 @@ class HellerHagerP2RadialPropagationModule(BaseProcessModule):
     PROPAGATION_ANGLE_DOMAIN = (-90.0, 90.0)
     SOLITARY_BREAKING_LIMIT = 0.78
 
+    @classmethod
+    def radial_wave_amplitude_m(
+        cls,
+        *,
+        impulse_product_parameter: float,
+        water_depth_m: float,
+        radial_distance_m: float,
+        propagation_angle_deg: float,
+    ) -> float:
+        """Return the scalar amplitude from the adapter's radial decay law.
+
+        Keeping this relation as a small public kernel lets an external
+        experiment supply a measured near-field boundary without inventing
+        the slide variables needed by the full P1-P2 chain.
+        """
+
+        relative_distance = radial_distance_m / water_depth_m
+        angle_factor = math.cos(
+            math.radians((2.0 / 3.0) * propagation_angle_deg)
+        ) ** 2
+        relative_wave_height = (
+            (3.0 / 2.0)
+            * impulse_product_parameter ** (4.0 / 5.0)
+            * angle_factor
+            * relative_distance ** (-2.0 / 3.0)
+        )
+        return (4.0 / 5.0) * relative_wave_height * water_depth_m
+
     def collect_inputs(self, context: PipelineContext) -> dict[str, Any]:
         lake = context.scenario["environment"]["lake"]
         dam = context.scenario["environment"]["dam"]
@@ -411,7 +439,12 @@ class HellerHagerP2RadialPropagationModule(BaseProcessModule):
             * relative_distance ** (-2.0 / 3.0)
         )
         wave_height = relative_wave_height * depth
-        amplitude = (4.0 / 5.0) * wave_height
+        amplitude = self.radial_wave_amplitude_m(
+            impulse_product_parameter=impulse,
+            water_depth_m=depth,
+            radial_distance_m=distance,
+            propagation_angle_deg=propagation_angle,
+        )
         period = (
             15.0
             * relative_wave_height ** (1.0 / 4.0)
@@ -603,6 +636,21 @@ class BroadCrestedWeirP3Module(BaseProcessModule):
     REFERENCE_COEFFICIENT_RANGE_SI = (1.38, 1.71)
     GRAVITY_M_S2 = 9.80665
 
+    @staticmethod
+    def discharge_from_energy_head_m3_s(
+        *,
+        energy_head_m: float,
+        effective_weir_length_m: float,
+        weir_coefficient_si: float,
+    ) -> float:
+        """Evaluate the adapter's quasi-steady broad-crested rating kernel."""
+
+        return (
+            weir_coefficient_si
+            * effective_weir_length_m
+            * max(0.0, energy_head_m) ** 1.5
+        )
+
     def __init__(
         self,
         *,
@@ -708,7 +756,11 @@ class BroadCrestedWeirP3Module(BaseProcessModule):
             energy_level = water_level + velocity_head
             signed_head = energy_level - crest
             head = max(0.0, signed_head)
-            discharge = coefficient * length * head**1.5
+            discharge = self.discharge_from_energy_head_m3_s(
+                energy_head_m=head,
+                effective_weir_length_m=length,
+                weir_coefficient_si=coefficient,
+            )
             signed_heads.append(signed_head)
             discharge_series.append(
                 {

@@ -20,14 +20,18 @@
 - R022 Benchmark v0.1 已完成：冻结 3 个任务、51 条任务样本、体积层隔离划分、18 张无答案输入卡、透明基线和统一评测器；
 - R020 高保真复核前置包已完成：分层选出 9 个审计案例，冻结外部结果契约和比较器；准备度审计为 0/9，明确缺少真实 DEM、bathymetry、垂直基准、触发体和坝料观测，因此 R020 保持进行中；
 - R021 第二案例持续推进：Tsho Rolpa 已冻结为 test-only，3 个小型开放资产通过 SHA-256，12 组过程线已提取为共享 P3 指标，24 条证据覆盖 21 个 P0 目标变量；新增 6,651 点 bathymetry＋12 情景＋564 帧离线动态查看器；准备度仍为 3/9，R021 保持进行中；
-- R023 阶段级验证设计已完成：建立25条P0—P4验证证据、A1/A2/B/C/D/X分级、独立性和真值角色，并显式保留完整同步现场真值缺口；阶段误差评估尚未开始；
-- 当前自动测试 81/81 通过；当前优先提取独立实验/事件数据并运行阶段级比较，求解器开发暂缓，R020/R021 数据准备并行推进。
+- R023 阶段级验证设计已完成：建立25条P0—P4验证证据、A1/A2/B/C/D/X分级、独立性和真值角色，并显式保留完整同步现场真值缺口；
+- R024 独立阶段评测已完成：P1 98条、P2 246条、P3 7条和P4 4条，共355条；351条可数值评分，P4 4条因同步水力/材料缺失保持不可评分；
+- P2自由径向衰减被外部水槽数据明确识别为系统性过衰减：总体MAPE 47.43%、平均偏差 -0.0812 m，且误差随探头距离扩大；
+- 当前自动测试 100/100 通过；阶段案例门槛允许开始二维深度平均传播求解器，P4数值标定继续等待同步观测。
 
 ## 入口
 
 - [当前研究路线：空间物理仿真、Benchmark 与多模态模型](RESEARCH_ROUTE_CURRENT.md)
 - [P0—P4 阶段级验证协议](artifacts/validation/R023_stagewise_validation_protocol_v0.1.md)
 - [P0—P4 验证证据矩阵](artifacts/validation/P0_P4_validation_evidence_matrix_v0.1.csv)
+- [R024 P1—P4独立阶段评测](artifacts/validation/R024_independent_stage_evaluation_v0.1.md)
+- [P1—P4评测与求解器门槛索引](artifacts/validation/stage_evaluation_index_v0.1.json)
 - [项目总体说明](PROJECT_OVERVIEW.md)
 - [总体规划与当前进度](PROJECT_ROADMAP.md)
 - [完整工作区导航](WORKSPACE.md)
@@ -89,6 +93,10 @@ python scripts/build_benchmark_v0_1.py
 python scripts/build_s6_high_fidelity_audit.py
 python scripts/build_s7_cross_region_intake.py
 python scripts/extract_tsho_rolpa_reference_metrics.py
+python scripts/build_stage_evaluation_cases.py
+python scripts/build_p2_stage_evaluation_cases.py
+python scripts/build_p3_p4_stage_evaluation_cases.py
+python scripts/build_stage_evaluation_index.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```

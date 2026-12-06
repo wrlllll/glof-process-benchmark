@@ -1,0 +1,274 @@
+{
+  "case_content_sha256": "e4ca672fa7923691f77f1e565671ed196a056288948d4ec5bd0df9dcf5d9e238",
+  "case_count": 7,
+  "cases": [
+    {
+      "case_id": "P3_DABRAL_2014_BROAD_WEIR_RUN_01",
+      "evidence_grade": "B",
+      "executable": true,
+      "independence": "independent",
+      "inputs": {
+        "effective_weir_length_m": 0.0775,
+        "include_velocity_head": true,
+        "measured_approach_velocity_m_s": 0.3431,
+        "measured_static_head_m": 0.0344,
+        "weir_coefficient_si": 1.45
+      },
+      "observed_auxiliary": {
+        "crest_length_in_flow_direction_m": 0.3,
+        "reported_dimensionless_discharge_coefficient": 0.45,
+        "weir_height_m": 0.0985
+      },
+      "provenance": {
+        "source_sha256": "3678a21518b6dae63fbe8864b487b626179db491fb0a42a4739d56af20e7a72f",
+        "source_table": "Table 2, journal page 44",
+        "source_title": "Determination of Discharge Coefficient and Head-Discharge Relationships of Different Hydraulic Structures",
+        "source_uri": "https://irrigation.sindh.gov.pk/files/Books/reports/27.pdf",
+        "source_year": 2014,
+        "target_origin": "measured_broad_crested_weir_discharge_not_model_output"
+      },
+      "split": "external_test_only",
+      "stage": "P3",
+      "target": {
+        "name": "steady_free_overflow_discharge_m3_s",
+        "source_role": "measured_physical_experiment",
+        "unit": "m3/s",
+        "value": 0.001
+      },
+      "truth_role": "physical_experiment"
+    },
+    {
+      "case_id": "P3_DABRAL_2014_BROAD_WEIR_RUN_02",
+      "evidence_grade": "B",
+      "executable": true,
+      "independence": "independent",
+      "inputs": {
+        "effective_weir_length_m": 0.0775,
+        "include_velocity_head": true,
+        "measured_approach_velocity_m_s": 0.3431,
+        "measured_static_head_m": 0.0385,
+        "weir_coefficient_si": 1.45
+      },
+      "observed_auxiliary": {
+        "crest_length_in_flow_direction_m": 0.3,
+        "reported_dimensionless_discharge_coefficient": 0.44,
+        "weir_height_m": 0.0985
+      },
+      "provenance": {
+        "source_sha256": "3678a21518b6dae63fbe8864b487b626179db491fb0a42a4739d56af20e7a72f",
+        "source_table": "Table 2, journal page 44",
+        "source_title": "Determination of Discharge Coefficient and Head-Discharge Relationships of Different Hydraulic Structures",
+        "source_uri": "https://irrigation.sindh.gov.pk/files/Books/reports/27.pdf",
+        "source_year": 2014,
+        "target_origin": "measured_broad_crested_weir_discharge_not_model_output"
+      },
+      "split": "external_test_only",
+      "stage": "P3",
+      "target": {
+        "name": "steady_free_overflow_discharge_m3_s",
+        "source_role": "measured_physical_experiment",
+        "unit": "m3/s",
+        "value": 0.0011666666666666668
+      },
+      "truth_role": "physical_experiment"
+    },
+    {
+      "case_id": "P3_DABRAL_2014_BROAD_WEIR_RUN_03",
+      "evidence_grade": "B",
+      "executable": true,
+      "independence": "independent",
+      "inputs": {
+        "effective_weir_length_m": 0.0775,
+        "include_velocity_head": true,
+        "measured_approach_velocity_m_s": 0.37060000000000004,
+        "measured_static_head_m": 0.042699999999999995,
+        "weir_coefficient_si": 1.45
+      },
+      "observed_auxiliary": {
+        "crest_length_in_flow_direction_m": 0.3,
+        "reported_dimensionless_discharge_coefficient": 0.44,
+        "weir_height_m": 0.0985
+      },
+      "provenance": {
+        "source_sha256": "3678a21518b6dae63fbe8864b487b626179db491fb0a42a4739d56af20e7a72f",
+        "source_table": "Table 2, journal page 44",
+        "source_title": "Determination of Discharge Coefficient and Head-Discharge Relationships of Different Hydraulic Structures",
+        "source_uri": "https://irrigation.sindh.gov.pk/files/Books/reports/27.pdf",
+        "source_year": 2014,
+        "target_origin": "measured_broad_crested_weir_discharge_not_model_output"
+      },
+      "split": "external_test_only",
+      "stage": "P3",
+      "target": {
+        "name": "steady_free_overflow_discharge_m3_s",
+        "source_role": "measured_physical_experiment",
+        "unit": "m3/s",
+        "value": 0.0013333333333333333
+      },
+      "truth_role": "physical_experiment"
+    },
+    {
+      "case_id": "P3_DABRAL_2014_BROAD_WEIR_RUN_04",
+      "evidence_grade": "B",
+      "executable": true,
+      "independence": "independent",
+      "inputs": {
+        "effective_weir_length_m": 0.0775,
+        "include_velocity_head": true,
+        "measured_approach_velocity_m_s": 0.37060000000000004,
+        "measured_static_head_m": 0.04650000000000001,
+        "weir_coefficient_si": 1.45
+      },
+      "observed_auxiliary": {
+        "crest_length_in_flow_direction_m": 0.3,
+        "reported_dimensionless_discharge_coefficient": 0.43,
+        "weir_height_m": 0.0985
+      },
+      "provenance": {
+        "source_sha256": "3678a21518b6dae63fbe8864b487b626179db491fb0a42a4739d56af20e7a72f",
+        "source_table": "Table 2, journal page 44",
+        "source_title": "Determination of Discharge Coefficient and Head-Discharge Relationships of Different Hydraulic Structures",
+        "source_uri": "https://irrigation.sindh.gov.pk/files/Books/reports/27.pdf",
+        "source_year": 2014,
+        "target_origin": "measured_broad_crested_weir_discharge_not_model_output"
+      },
+      "split": "external_test_only",
+      "stage": "P3",
+      "target": {
+        "name": "steady_free_overflow_discharge_m3_s",
+        "source_role": "measured_physical_experiment",
+        "unit": "m3/s",
+        "value": 0.0015
+      },
+      "truth_role": "physical_experiment"
+    },
+    {
+      "case_id": "P3_DABRAL_2014_BROAD_WEIR_RUN_05",
+      "evidence_grade": "B",
+      "executable": true,
+      "independence": "independent",
+      "inputs": {
+        "effective_weir_length_m": 0.0775,
+        "include_velocity_head": true,
+        "measured_approach_velocity_m_s": 0.37060000000000004,
+        "measured_static_head_m": 0.0492,
+        "weir_coefficient_si": 1.45
+      },
+      "observed_auxiliary": {
+        "crest_length_in_flow_direction_m": 0.3,
+        "reported_dimensionless_discharge_coefficient": 0.44,
+        "weir_height_m": 0.0985
+      },
+      "provenance": {
+        "source_sha256": "3678a21518b6dae63fbe8864b487b626179db491fb0a42a4739d56af20e7a72f",
+        "source_table": "Table 2, journal page 44",
+        "source_title": "Determination of Discharge Coefficient and Head-Discharge Relationships of Different Hydraulic Structures",
+        "source_uri": "https://irrigation.sindh.gov.pk/files/Books/reports/27.pdf",
+        "source_year": 2014,
+        "target_origin": "measured_broad_crested_weir_discharge_not_model_output"
+      },
+      "split": "external_test_only",
+      "stage": "P3",
+      "target": {
+        "name": "steady_free_overflow_discharge_m3_s",
+        "source_role": "measured_physical_experiment",
+        "unit": "m3/s",
+        "value": 0.0016666666666666668
+      },
+      "truth_role": "physical_experiment"
+    },
+    {
+      "case_id": "P3_DABRAL_2014_BROAD_WEIR_RUN_06",
+      "evidence_grade": "B",
+      "executable": true,
+      "independence": "independent",
+      "inputs": {
+        "effective_weir_length_m": 0.0775,
+        "include_velocity_head": true,
+        "measured_approach_velocity_m_s": 0.3962,
+        "measured_static_head_m": 0.0524,
+        "weir_coefficient_si": 1.45
+      },
+      "observed_auxiliary": {
+        "crest_length_in_flow_direction_m": 0.3,
+        "reported_dimensionless_discharge_coefficient": 0.44,
+        "weir_height_m": 0.0985
+      },
+      "provenance": {
+        "source_sha256": "3678a21518b6dae63fbe8864b487b626179db491fb0a42a4739d56af20e7a72f",
+        "source_table": "Table 2, journal page 44",
+        "source_title": "Determination of Discharge Coefficient and Head-Discharge Relationships of Different Hydraulic Structures",
+        "source_uri": "https://irrigation.sindh.gov.pk/files/Books/reports/27.pdf",
+        "source_year": 2014,
+        "target_origin": "measured_broad_crested_weir_discharge_not_model_output"
+      },
+      "split": "external_test_only",
+      "stage": "P3",
+      "target": {
+        "name": "steady_free_overflow_discharge_m3_s",
+        "source_role": "measured_physical_experiment",
+        "unit": "m3/s",
+        "value": 0.0018333333333333333
+      },
+      "truth_role": "physical_experiment"
+    },
+    {
+      "case_id": "P3_DABRAL_2014_BROAD_WEIR_RUN_07",
+      "evidence_grade": "B",
+      "executable": true,
+      "independence": "independent",
+      "inputs": {
+        "effective_weir_length_m": 0.0775,
+        "include_velocity_head": true,
+        "measured_approach_velocity_m_s": 0.3962,
+        "measured_static_head_m": 0.0552,
+        "weir_coefficient_si": 1.45
+      },
+      "observed_auxiliary": {
+        "crest_length_in_flow_direction_m": 0.3,
+        "reported_dimensionless_discharge_coefficient": 0.44,
+        "weir_height_m": 0.0985
+      },
+      "provenance": {
+        "source_sha256": "3678a21518b6dae63fbe8864b487b626179db491fb0a42a4739d56af20e7a72f",
+        "source_table": "Table 2, journal page 44",
+        "source_title": "Determination of Discharge Coefficient and Head-Discharge Relationships of Different Hydraulic Structures",
+        "source_uri": "https://irrigation.sindh.gov.pk/files/Books/reports/27.pdf",
+        "source_year": 2014,
+        "target_origin": "measured_broad_crested_weir_discharge_not_model_output"
+      },
+      "split": "external_test_only",
+      "stage": "P3",
+      "target": {
+        "name": "steady_free_overflow_discharge_m3_s",
+        "source_role": "measured_physical_experiment",
+        "unit": "m3/s",
+        "value": 0.002
+      },
+      "truth_role": "physical_experiment"
+    }
+  ],
+  "mapping_protocol": {
+    "current_coefficient": "frozen pipeline default C_SI=1.45; no fitting to these cases",
+    "effective_weir_length": "reported 7.75 cm flume/weir breadth",
+    "energy_head": "reported static head plus reported approach velocity head",
+    "limit": "steady free-flow component data do not validate transient impulse-wave overtopping, changing crest geometry, or breach feedback"
+  },
+  "schema_version": "0.1",
+  "source": {
+    "authors": [
+      "P. P. Dabral",
+      "P. K. Pandey",
+      "Tushar Kumar",
+      "Sourav Chakraborty"
+    ],
+    "extraction_method": "manual_transcription_from_numeric_table_not_plot_digitization",
+    "raw_sha256": "3678a21518b6dae63fbe8864b487b626179db491fb0a42a4739d56af20e7a72f",
+    "reuse_license": "not_stated",
+    "uri": "https://irrigation.sindh.gov.pk/files/Books/reports/27.pdf",
+    "year": 2014
+  },
+  "stage": "P3",
+  "suite_id": "P3_DABRAL_2014_STEADY_BROAD_WEIR_EXTERNAL_V0_1",
+  "suite_semantics": "independent_steady_component_test_not_transient_moraine_breach_validation"
+}

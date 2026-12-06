@@ -1,0 +1,21 @@
+{
+  "all_quality_checks_passed": true,
+  "case_count": 98,
+  "quality_checks": {
+    "case_content_hash_matches": true,
+    "case_count_matches": true,
+    "case_ids_unique": true,
+    "cases_present": true,
+    "external_test_split_only": true,
+    "finite_numeric_inputs": true,
+    "independent_grade_b_experiments": true,
+    "measured_targets_positive": true,
+    "model_outputs_never_used_as_truth": true,
+    "required_case_fields_present": true,
+    "required_positive_inputs": true,
+    "source_hashes_present": true,
+    "stage_inputs_complete": true
+  },
+  "schema_version": "0.1",
+  "suite_id": "P1_DARVENNE_2024_EXTERNAL_V0_1"
+}

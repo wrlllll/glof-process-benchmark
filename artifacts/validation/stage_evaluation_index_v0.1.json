@@ -1,0 +1,173 @@
+{
+  "all_quality_checks_passed": true,
+  "claim_boundary": {
+    "end_to_end_p0_p4_validation_complete": false,
+    "natural_lake_validation_complete": false,
+    "p1_p2_p3_external_numeric_evaluation_executed": true,
+    "p4_external_numeric_evaluation_executed": false,
+    "stage_cases_created": true
+  },
+  "index_id": "P1_P4_STAGE_EVALUATION_INDEX_V0_1",
+  "index_semantics": "independent_stage_cases_and_solver_development_gate_not_end_to_end_validation",
+  "numeric_scorable_case_count": 351,
+  "qualitative_or_blocked_case_count": 4,
+  "quality_checks": {
+    "all_four_stages_have_independent_cases": true,
+    "all_source_suite_quality_audits_pass": true,
+    "no_end_to_end_validation_claim": true,
+    "p1_p2_p3_numeric_evaluations_executed": true,
+    "p2_systematic_over_decay_detected": true,
+    "p4_numeric_gap_is_explicit": true
+  },
+  "schema_version": "0.1",
+  "solver_development_gate": {
+    "benchmark_case_gate_passed": true,
+    "development_evidence": "P2 x^(-2/3) law systematically underpredicts measured downstream amplitudes and error grows with probe distance",
+    "first_solver_scope": "two_dimensional_depth_averaged_wave_propagation_with_mass_conservation",
+    "first_solver_target_stage": "P2",
+    "p4_erosion_solver_status": "defer_numeric_calibration_until_synchronized_hydraulic_and_material_data_exist",
+    "primary_objective": "replace free-radial scalar decay with a spatially resolved conservative baseline",
+    "solver_success_must_be_measured_against": [
+      "mass_conservation_residual",
+      "arrival_time_error",
+      "probe_amplitude_error",
+      "spatial_field_reproducibility",
+      "stability_and_cfl_report"
+    ],
+    "start_solver_development": true
+  },
+  "source_result_sha256": {
+    "P1": "5f1b64dc0e5c661ecaf1a8ef79b19b875a5b6cbc9443a22006e304cb9ff1ebb6",
+    "P2": "079f486b9b5f642ff5aaef0ffb43823b5411ff8c7b75ef183641424c077e7132",
+    "P3": "bc13aab3a1752742b8347e3e4a5ab3d63906353585ad9938c4c4ad619b74a0a9",
+    "P4": "e236c97b256ac82b83b39653aed3ee03c72a9111c514ca5daa62a4f73485613b"
+  },
+  "stage_summary": {
+    "P1": {
+      "case_count": 98,
+      "domain_counts": {
+        "in_domain": 7,
+        "out_of_domain": 91
+      },
+      "evidence_role": "independent_continuous_granular_flow_experiment",
+      "numeric_scorable_count": 98,
+      "primary_metrics": {
+        "count": 98,
+        "mae_m": 0.006394804013834693,
+        "mape": 0.44095321961570455,
+        "mean_bias_m": 0.005268351476514918,
+        "median_absolute_percentage_error": 0.2645138397901672,
+        "r2": 0.7670636976951151,
+        "rmse_m": 0.0075164805678015045,
+        "within_30_percent_fraction": 0.5816326530612245
+      }
+    },
+    "P2": {
+      "by_target_probe": {
+        "P2": {
+          "count": 41,
+          "mae_m": 0.06127131524589026,
+          "mape": 0.25114494363479156,
+          "mean_bias_m": -0.06127131524589026,
+          "median_absolute_percentage_error": 0.26507359334313835,
+          "r2": 0.32054197769392245,
+          "rmse_m": 0.06670526759256815,
+          "within_30_percent_fraction": 0.7317073170731707
+        },
+        "P3": {
+          "count": 41,
+          "mae_m": 0.06593804885781333,
+          "mape": 0.35432269239641684,
+          "mean_bias_m": -0.06593804885781333,
+          "median_absolute_percentage_error": 0.3456089269293255,
+          "r2": -0.22656196790886796,
+          "rmse_m": 0.07356922864766068,
+          "within_30_percent_fraction": 0.24390243902439024
+        },
+        "P4": {
+          "count": 41,
+          "mae_m": 0.09082436614295708,
+          "mape": 0.491917390113595,
+          "mean_bias_m": -0.09082436614295708,
+          "median_absolute_percentage_error": 0.5058652655542419,
+          "r2": -1.2728434311210912,
+          "rmse_m": 0.1000865917136294,
+          "within_30_percent_fraction": 0.04878048780487805
+        },
+        "P5": {
+          "count": 41,
+          "mae_m": 0.08093517797689755,
+          "mape": 0.5016984030575428,
+          "mean_bias_m": -0.08093517797689755,
+          "median_absolute_percentage_error": 0.5219246238587357,
+          "r2": -1.3200889832490685,
+          "rmse_m": 0.08998233702694358,
+          "within_30_percent_fraction": 0.04878048780487805
+        },
+        "P6": {
+          "count": 41,
+          "mae_m": 0.09272877043110654,
+          "mape": 0.5998690820177495,
+          "mean_bias_m": -0.09272877043110654,
+          "median_absolute_percentage_error": 0.6271882549598535,
+          "r2": -2.1029288734763067,
+          "rmse_m": 0.1015363223536421,
+          "within_30_percent_fraction": 0.0
+        },
+        "P7": {
+          "count": 41,
+          "mae_m": 0.09553333244578867,
+          "mape": 0.6465516980794835,
+          "mean_bias_m": -0.09553333244578867,
+          "median_absolute_percentage_error": 0.6802124664424969,
+          "r2": -2.5108204837730317,
+          "rmse_m": 0.10473673730426625,
+          "within_30_percent_fraction": 0.0
+        }
+      },
+      "case_count": 246,
+      "domain_counts": {
+        "in_domain": 44,
+        "out_of_domain": 202
+      },
+      "evidence_role": "independent_flume_geometry_stress_test",
+      "numeric_scorable_count": 246,
+      "primary_metrics": {
+        "count": 246,
+        "mae_m": 0.08120516851674224,
+        "mape": 0.4742507015499299,
+        "mean_bias_m": -0.08120516851674224,
+        "median_absolute_percentage_error": 0.49640662504676225,
+        "r2": -0.5501921336015094,
+        "rmse_m": 0.09060498500297387,
+        "within_30_percent_fraction": 0.17886178861788618
+      }
+    },
+    "P3": {
+      "case_count": 7,
+      "domain_counts": {
+        "conditional": 7,
+        "out_of_domain": 0
+      },
+      "evidence_role": "independent_steady_broad_crested_weir_component_test",
+      "numeric_scorable_count": 7,
+      "primary_metrics": {
+        "count": 7,
+        "mae_m3_s": 0.00013506133299105456,
+        "mape": 0.08871557369651417,
+        "mean_bias_m3_s": -0.00013506133299105456,
+        "median_absolute_percentage_error": 0.09004253452576516,
+        "r2": 0.817752910641561,
+        "rmse_m3_s": 0.00014230135837504191,
+        "within_30_percent_fraction": 1.0
+      }
+    },
+    "P4": {
+      "case_count": 4,
+      "coverage_fraction": 0.0,
+      "evidence_role": "independent_qualitative_multi_overtopping_experiment",
+      "numeric_scorable_count": 0
+    }
+  },
+  "total_case_count": 355
+}

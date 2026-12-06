@@ -154,3 +154,18 @@
 | 2026-12-05 | direct implementation | scripts/build_validation_evidence_matrix.py | implementation | R023验证矩阵质量报告一键重建入口 |
 | 2026-12-05 | generated validation | artifacts/validation/quality_report_v0.1.json | validation | 记录数、阶段/等级统计、严格外部候选覆盖和14项语义质量门控 |
 | 2026-12-05 | direct validation | tests/test_validation_evidence.py | validation | 防止参考模型、合成输入和公式来源被误标为独立现场真值 |
+| 2026-12-06 | experiment-bridge + direct implementation | src/glof_pipeline/stage_evaluation.py | implementation/evaluation | P1—P4独立案例构建、质量审计、分层指标和统一开发门槛 |
+| 2026-12-06 | public data acquisition | scripts/download_darvenne_2024_data.py | data acquisition | Darvenne 2024 CC BY 4.0颗粒流实验表下载与SHA-256核验 |
+| 2026-12-06 | public data acquisition | scripts/download_bullard_2019_data.py | data acquisition | Bullard 2019 CC0 README与41个九探头时序表下载及本地清单 |
+| 2026-12-06 | generated evaluation suite | artifacts/validation/stage_evaluation_cases_v0.1.json | validation data | 98条Darvenne P1连续颗粒流独立实验案例 |
+| 2026-12-06 | generated evaluation suite | artifacts/validation/p2_stage_evaluation_cases_v0.1.json | validation data | 41次Bullard实验×P2—P7探头的246条传播压力测试案例 |
+| 2026-12-06 | generated evaluation suite | artifacts/validation/p3_stage_evaluation_cases_v0.1.json | validation data | 7条Dabral稳态宽顶堰独立组件案例 |
+| 2026-12-06 | generated evaluation suite | artifacts/validation/p4_stage_evaluation_cases_v0.1.json | validation data | 4条Balmforth单次/多次越顶侵蚀过程案例及显式输入缺口 |
+| 2026-12-06 | experiment run | artifacts/validation/p1_darvenne_2024_results_v0.1.json | results | P1 98条外部实验逐例预测、误差和适用域分层 |
+| 2026-12-06 | experiment run | artifacts/validation/p2_bullard_2019_results_v0.1.json | results | P2 246条多探头传播结果，识别随距离增长的系统过衰减 |
+| 2026-12-06 | experiment run | artifacts/validation/p3_dabral_2014_results_v0.1.json | results | P3冻结C=1.45的7条稳态流量外部测试 |
+| 2026-12-06 | coverage audit | artifacts/validation/p4_balmforth_2008_coverage_v0.1.json | validation | P4四案例数值覆盖率0%，拒绝插补同步水力与材料参数 |
+| 2026-12-06 | generated validation index | artifacts/validation/stage_evaluation_index_v0.1.json | validation/decision | 355条案例统一索引和二维传播求解器开发门槛 |
+| 2026-12-06 | experiment synthesis | artifacts/validation/R024_independent_stage_evaluation_v0.1.md | findings | P1—P4映射、误差、证据边界与求解器验收要求 |
+| 2026-12-06 | direct validation | tests/test_stage_evaluation.py; tests/test_p2_stage_evaluation.py; tests/test_p3_p4_stage_evaluation.py; tests/test_stage_evaluation_index.py | validation | 19项真值、防泄漏、哈希、单位、公式和门槛测试 |
+| 2026-12-06 | local-only code review | refine-logs/EXPERIMENT_CODE_REVIEW.md | review | R024目标泄漏、测试集调参、单位和缺失值处理复核 |

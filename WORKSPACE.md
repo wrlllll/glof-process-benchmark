@@ -4,10 +4,10 @@
 
 ## 当前状态
 
-- 当前阶段：R001—R019、R022 和 R023 已完成，主线首版闭环；R020/R021 前置包均已完成，但真实外部复核、阶段误差评估和跨区域运行仍未完成；
+- 当前阶段：R001—R019、R022—R024 已完成，主线首版闭环；R020/R021 前置包均已完成，但真实场址外部复核和跨区域运行仍未完成；
 - 已完成：研究计划、核心论文精读、67 个过程变量、状态约束、模型注册表、场景 Schema和低成本弱耦合闭环；
 - 自动校验：合法场景通过，5 类非法场景均被正确拒绝；
-- 软件验证：P0—P4、反事实、同步可视化、场景库、Benchmark、高保真契约、跨区域 intake、公开参考过程线解析、Tsho Rolpa 查看器和验证证据门控全部可运行，81 项自动测试通过；
+- 软件验证：P0—P4、反事实、同步可视化、场景库、Benchmark、高保真契约、跨区域 intake、公开参考过程线解析、Tsho Rolpa 查看器、验证证据门控和独立阶段评测全部可运行，100 项自动测试通过；
 - 已接入首个有文献依据的低成本物理模块：P3 宽顶堰漫顶适配器；
 - P3 参数包络与速度水头消融已完成，10 次运行和 7 项检查全部通过；
 - 已接入 P1 Heller–Hager 近场初始涌浪适配器，并完成八项有效域检查；
@@ -20,8 +20,9 @@
 - Benchmark v0.1 已冻结 3 个任务、51 条任务样本、无泄漏体积层划分、18 张输入卡、基线与统一评测器；
 - R020 已选出 9 个分层审计案例并冻结结果 Schema、提交校验器和差异指标，但 9/9 缺真实 DEM、bathymetry、垂直基准、触发体及坝料观测；
 - R021 已选择 Tsho Rolpa 作为 test-only 第二案例，核验 3 个开放小型资产，完成 21 个 P0 目标变量的证据/缺口映射，并提取 12 组 P3 参考指标和参考数据查看器；9 项适用要求中仍只有 3 项 ready；
-- R023 已建立25条阶段级验证证据和比较协议，明确A1/A2/B/C/D/X等级、独立性、真值角色和主张上限；当前只有验证设计，尚无阶段误差结果；
-- 下一任务：优先把P1—P4各至少一个独立A2/B级候选转成机器可读评测案例并运行当前降阶模块；二维求解器开发暂缓，Tsho Rolpa缺失数据继续并行准备。
+- R023 已建立25条阶段级验证证据和比较协议，明确A1/A2/B/C/D/X等级、独立性、真值角色和主张上限；
+- R024 已把独立证据转换为355条机器可读案例：P1—P3共351条完成数值评分，P4 4条保留明确观测输入缺口；P2径向律的系统过衰减已量化；
+- 下一任务：开始二维深度平均传播求解器，以P2多探头实验、质量守恒、CFL和到达时间作为开发验收；Tsho Rolpa缺失数据继续并行准备。
 
 ## 快速入口
 
@@ -30,6 +31,8 @@
 - [当前研究路线：空间物理仿真、Benchmark 与多模态模型](RESEARCH_ROUTE_CURRENT.md)
 - [P0—P4 阶段级验证协议](artifacts/validation/R023_stagewise_validation_protocol_v0.1.md)
 - [P0—P4 验证证据矩阵](artifacts/validation/P0_P4_validation_evidence_matrix_v0.1.csv)
+- [R024 独立阶段评测与求解器门槛](artifacts/validation/R024_independent_stage_evaluation_v0.1.md)
+- [阶段评测统一索引](artifacts/validation/stage_evaluation_index_v0.1.json)
 - [项目总体说明](PROJECT_OVERVIEW.md)
 - [总体规划与当前进度](PROJECT_ROADMAP.md)
 - [原型论文与技术依据](literature/PROTOTYPE_PAPERS.md)
@@ -167,6 +170,10 @@ python scripts/build_benchmark_v0_1.py
 python scripts/build_s6_high_fidelity_audit.py
 python scripts/build_s7_cross_region_intake.py
 python scripts/extract_tsho_rolpa_reference_metrics.py
+python scripts/build_stage_evaluation_cases.py
+python scripts/build_p2_stage_evaluation_cases.py
+python scripts/build_p3_p4_stage_evaluation_cases.py
+python scripts/build_stage_evaluation_index.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```

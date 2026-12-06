@@ -1,0 +1,100 @@
+{
+  "case_count": 4,
+  "claim_boundary": {
+    "current_adapter_already_abstains_on_breach_formed": true,
+    "end_to_end_p0_p4_validation": false,
+    "external_p4_numeric_evaluation_executed": false,
+    "external_p4_process_cases_created": true,
+    "reason": "required synchronized hydraulic and material observations are absent"
+  },
+  "coverage_fraction": 0.0,
+  "evaluation_semantics": "coverage_audit_no_parameter_imputation",
+  "model_id": "P4_EXCESS_SHEAR_EROSION_SCREEN_V0_1",
+  "quality_audit": {
+    "all_quality_checks_passed": true,
+    "case_count": 4,
+    "quality_checks": {
+      "case_content_hash_matches": true,
+      "case_count_matches": true,
+      "case_ids_unique": true,
+      "cases_present": true,
+      "external_test_split_only": true,
+      "finite_numeric_inputs": true,
+      "independent_grade_b_experiments": true,
+      "measured_targets_positive": true,
+      "model_outputs_never_used_as_truth": true,
+      "required_case_fields_present": true,
+      "required_positive_inputs": true,
+      "source_hashes_present": true,
+      "stage_inputs_complete": true
+    },
+    "schema_version": "0.1",
+    "suite_id": "P4_BALMFORTH_2008_QUALITATIVE_EXTERNAL_V0_1"
+  },
+  "records": [
+    {
+      "case_id": "P4_BALMFORTH_2008_SINGLE_FIRST_PASS",
+      "current_adapter_can_score": false,
+      "current_adapter_prediction": null,
+      "missing_observed_inputs": [
+        "overtopping_discharge_or_depth_time_series",
+        "case_specific_freeboard",
+        "saturated_density",
+        "void_ratio",
+        "uniformity_coefficient",
+        "internal_friction_angle"
+      ],
+      "observed_catastrophic_incision": false,
+      "score_status": "insufficient_observed_inputs"
+    },
+    {
+      "case_id": "P4_BALMFORTH_2008_SEICHE_5_TO_6",
+      "current_adapter_can_score": false,
+      "current_adapter_prediction": null,
+      "missing_observed_inputs": [
+        "overtopping_discharge_or_depth_time_series",
+        "case_specific_freeboard",
+        "saturated_density",
+        "void_ratio",
+        "uniformity_coefficient",
+        "internal_friction_angle"
+      ],
+      "observed_catastrophic_incision": true,
+      "score_status": "insufficient_observed_inputs"
+    },
+    {
+      "case_id": "P4_BALMFORTH_2008_SEICHE_ABOUT_10",
+      "current_adapter_can_score": false,
+      "current_adapter_prediction": null,
+      "missing_observed_inputs": [
+        "overtopping_discharge_or_depth_time_series",
+        "case_specific_freeboard",
+        "saturated_density",
+        "void_ratio",
+        "uniformity_coefficient",
+        "internal_friction_angle"
+      ],
+      "observed_catastrophic_incision": true,
+      "score_status": "insufficient_observed_inputs"
+    },
+    {
+      "case_id": "P4_BALMFORTH_2008_SEICHE_OVER_20",
+      "current_adapter_can_score": false,
+      "current_adapter_prediction": null,
+      "missing_observed_inputs": [
+        "overtopping_discharge_or_depth_time_series",
+        "case_specific_freeboard",
+        "saturated_density",
+        "void_ratio",
+        "uniformity_coefficient",
+        "internal_friction_angle"
+      ],
+      "observed_catastrophic_incision": true,
+      "score_status": "insufficient_observed_inputs"
+    }
+  ],
+  "schema_version": "0.1",
+  "scorable_case_count": 0,
+  "suite_case_content_sha256": "0c7ce962320e7d1bd6664d2033016405afe05aefe81920d870ed13cc1ef7c13a",
+  "suite_id": "P4_BALMFORTH_2008_QUALITATIVE_EXTERNAL_V0_1"
+}

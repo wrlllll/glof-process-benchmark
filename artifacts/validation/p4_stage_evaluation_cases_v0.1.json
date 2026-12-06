@@ -1,0 +1,183 @@
+{
+  "case_content_sha256": "0c7ce962320e7d1bd6664d2033016405afe05aefe81920d870ed13cc1ef7c13a",
+  "case_count": 4,
+  "cases": [
+    {
+      "case_id": "P4_BALMFORTH_2008_SINGLE_FIRST_PASS",
+      "evidence_grade": "B",
+      "executable": false,
+      "execution_block": {
+        "current_adapter_can_score": false,
+        "missing_observed_inputs": [
+          "overtopping_discharge_or_depth_time_series",
+          "case_specific_freeboard",
+          "saturated_density",
+          "void_ratio",
+          "uniformity_coefficient",
+          "internal_friction_angle"
+        ],
+        "reason": "publication reports outcome and event counts but not the synchronized overtopping-depth series and material inputs required by P4"
+      },
+      "independence": "independent",
+      "inputs": {
+        "dam_material_description": "roughly_equal_fine_sand_0.25mm_and_angular_grit_about_1mm",
+        "forcing_type": "single_launched_wave",
+        "overtopping_event_count_max": 1,
+        "overtopping_event_count_min": 1
+      },
+      "provenance": {
+        "paper_doi": "https://doi.org/10.1029/2007JF000756",
+        "source_locator": "paragraph_9",
+        "source_sha256": "5347d7c2bac54c324be98f8bf4ad8b694dc46edc56b542303bfb86040f2b2596",
+        "target_origin": "measured_qualitative_dam_outcome_not_model_output"
+      },
+      "split": "external_test_only",
+      "stage": "P4",
+      "target": {
+        "name": "catastrophic_erosional_incision_observed",
+        "source_role": "measured_physical_experiment",
+        "unit": "boolean",
+        "value": false
+      },
+      "truth_role": "physical_experiment"
+    },
+    {
+      "case_id": "P4_BALMFORTH_2008_SEICHE_5_TO_6",
+      "evidence_grade": "B",
+      "executable": false,
+      "execution_block": {
+        "current_adapter_can_score": false,
+        "missing_observed_inputs": [
+          "overtopping_discharge_or_depth_time_series",
+          "case_specific_freeboard",
+          "saturated_density",
+          "void_ratio",
+          "uniformity_coefficient",
+          "internal_friction_angle"
+        ],
+        "reason": "publication reports outcome and event counts but not the synchronized overtopping-depth series and material inputs required by P4"
+      },
+      "independence": "independent",
+      "inputs": {
+        "dam_material_description": "roughly_equal_fine_sand_0.25mm_and_angular_grit_about_1mm",
+        "forcing_type": "reflected_seiche",
+        "overtopping_event_count_max": 6,
+        "overtopping_event_count_min": 5
+      },
+      "provenance": {
+        "paper_doi": "https://doi.org/10.1029/2007JF000756",
+        "source_locator": "paragraph_10",
+        "source_sha256": "5347d7c2bac54c324be98f8bf4ad8b694dc46edc56b542303bfb86040f2b2596",
+        "target_origin": "measured_qualitative_dam_outcome_not_model_output"
+      },
+      "split": "external_test_only",
+      "stage": "P4",
+      "target": {
+        "name": "catastrophic_erosional_incision_observed",
+        "source_role": "measured_physical_experiment",
+        "unit": "boolean",
+        "value": true
+      },
+      "truth_role": "physical_experiment"
+    },
+    {
+      "case_id": "P4_BALMFORTH_2008_SEICHE_ABOUT_10",
+      "evidence_grade": "B",
+      "executable": false,
+      "execution_block": {
+        "current_adapter_can_score": false,
+        "missing_observed_inputs": [
+          "overtopping_discharge_or_depth_time_series",
+          "case_specific_freeboard",
+          "saturated_density",
+          "void_ratio",
+          "uniformity_coefficient",
+          "internal_friction_angle"
+        ],
+        "reason": "publication reports outcome and event counts but not the synchronized overtopping-depth series and material inputs required by P4"
+      },
+      "independence": "independent",
+      "inputs": {
+        "dam_material_description": "roughly_equal_fine_sand_0.25mm_and_angular_grit_about_1mm",
+        "forcing_type": "reflected_seiche",
+        "overtopping_event_count_max": 11,
+        "overtopping_event_count_min": 9
+      },
+      "provenance": {
+        "paper_doi": "https://doi.org/10.1029/2007JF000756",
+        "source_locator": "paragraph_11",
+        "source_sha256": "5347d7c2bac54c324be98f8bf4ad8b694dc46edc56b542303bfb86040f2b2596",
+        "target_origin": "measured_qualitative_dam_outcome_not_model_output"
+      },
+      "split": "external_test_only",
+      "stage": "P4",
+      "target": {
+        "name": "catastrophic_erosional_incision_observed",
+        "source_role": "measured_physical_experiment",
+        "unit": "boolean",
+        "value": true
+      },
+      "truth_role": "physical_experiment"
+    },
+    {
+      "case_id": "P4_BALMFORTH_2008_SEICHE_OVER_20",
+      "evidence_grade": "B",
+      "executable": false,
+      "execution_block": {
+        "current_adapter_can_score": false,
+        "missing_observed_inputs": [
+          "overtopping_discharge_or_depth_time_series",
+          "case_specific_freeboard",
+          "saturated_density",
+          "void_ratio",
+          "uniformity_coefficient",
+          "internal_friction_angle"
+        ],
+        "reason": "publication reports outcome and event counts but not the synchronized overtopping-depth series and material inputs required by P4"
+      },
+      "independence": "independent",
+      "inputs": {
+        "dam_material_description": "roughly_equal_fine_sand_0.25mm_and_angular_grit_about_1mm",
+        "forcing_type": "reflected_seiche",
+        "overtopping_event_count_max": null,
+        "overtopping_event_count_min": 21
+      },
+      "provenance": {
+        "paper_doi": "https://doi.org/10.1029/2007JF000756",
+        "source_locator": "paragraph_10_figure_2",
+        "source_sha256": "5347d7c2bac54c324be98f8bf4ad8b694dc46edc56b542303bfb86040f2b2596",
+        "target_origin": "measured_qualitative_dam_outcome_not_model_output"
+      },
+      "split": "external_test_only",
+      "stage": "P4",
+      "target": {
+        "name": "catastrophic_erosional_incision_observed",
+        "source_role": "measured_physical_experiment",
+        "unit": "boolean",
+        "value": true
+      },
+      "truth_role": "physical_experiment"
+    }
+  ],
+  "mapping_protocol": {
+    "future_solver_requirement": "retain reflected multi-wave loading and cumulative erosion memory",
+    "non_mapping_rule": "no hydraulic or material parameter is imputed from approximate apparatus ranges",
+    "observable": "reported overtopping-event count and catastrophic-incision outcome"
+  },
+  "schema_version": "0.1",
+  "source": {
+    "authors": [
+      "N. J. Balmforth",
+      "J. von Hardenberg",
+      "A. Provenzale",
+      "R. Zammett"
+    ],
+    "paper_doi": "https://doi.org/10.1029/2007JF000756",
+    "raw_sha256": "5347d7c2bac54c324be98f8bf4ad8b694dc46edc56b542303bfb86040f2b2596",
+    "title": "Dam breaking by wave-induced erosional incision",
+    "year": 2008
+  },
+  "stage": "P4",
+  "suite_id": "P4_BALMFORTH_2008_QUALITATIVE_EXTERNAL_V0_1",
+  "suite_semantics": "independent_physical_experiment_process_outcomes_with_explicit_numeric_input_gap"
+}
