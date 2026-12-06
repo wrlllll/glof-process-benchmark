@@ -169,3 +169,14 @@
 | 2026-12-06 | experiment synthesis | artifacts/validation/R024_independent_stage_evaluation_v0.1.md | findings | P1—P4映射、误差、证据边界与求解器验收要求 |
 | 2026-12-06 | direct validation | tests/test_stage_evaluation.py; tests/test_p2_stage_evaluation.py; tests/test_p3_p4_stage_evaluation.py; tests/test_stage_evaluation_index.py | validation | 19项真值、防泄漏、哈希、单位、公式和门槛测试 |
 | 2026-12-06 | local-only code review | refine-logs/EXPERIMENT_CODE_REVIEW.md | review | R024目标泄漏、测试集调参、单位和缺失值处理复核 |
+| 2026-12-06 | experiment-bridge + direct implementation | src/glof_pipeline/shallow_water_2d.py | implementation/solver | 湿床平底二维浅水一阶Rusanov与二阶MUSCL–SSPRK2、边界、CFL、正性和诊断 |
+| 2026-12-06 | direct implementation | src/glof_pipeline/solver_evaluation.py | implementation/evaluation | Bullard实测P1边界、简单波速度闭合、多探头时序与振幅/到达时间评分 |
+| 2026-12-06 | direct implementation | scripts/run_swe2d_sanity.py | software verification | 静水、周期质量守恒、CFL、水深正性和状态演化自检 |
+| 2026-12-06 | experiment run | artifacts/solver/bullard_swe2d_diagnostic_v0.1.json | results | 一阶0.20m在冻结24目标上的开发诊断 |
+| 2026-12-06 | experiment run | artifacts/solver/bullard_swe2d_second_order_diagnostic_v0.2.json | results | 二阶0.10m在相同24目标上的开发诊断和到达时间误差 |
+| 2026-12-06 | numerical convergence | artifacts/solver/swe2d_convergence_v0.2.json | validation | H45/V03一阶六级和二阶四级网格收敛矩阵 |
+| 2026-12-06 | generated visualization | artifacts/solver/bullard_h45_v03_timeseries_v0.2.png | visualization | P2—P7实测与二阶模拟水位过程线 |
+| 2026-12-06 | generated visualization | artifacts/solver/bullard_amplitude_comparison_v0.2.png | visualization | 4次运行上实测、径向、一阶与二阶振幅比较 |
+| 2026-12-06 | generated visualization | artifacts/solver/swe2d_convergence_v0.2.png | visualization | 一阶与二阶网格加密误差趋势 |
+| 2026-12-06 | experiment synthesis | artifacts/solver/R025_swe2d_solver_development_v0.2.md | findings | 求解器范围、数值自检、实验适配、开发结果、主张边界和下一门槛 |
+| 2026-12-06 | direct validation | tests/test_shallow_water_2d.py; tests/test_solver_evaluation.py | validation | 守恒、边界、二阶格式、实测数据读取、幅值和时刻指标测试 |

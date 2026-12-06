@@ -23,7 +23,9 @@
 - R023 阶段级验证设计已完成：建立25条P0—P4验证证据、A1/A2/B/C/D/X分级、独立性和真值角色，并显式保留完整同步现场真值缺口；
 - R024 独立阶段评测已完成：P1 98条、P2 246条、P3 7条和P4 4条，共355条；351条可数值评分，P4 4条因同步水力/材料缺失保持不可评分；
 - P2自由径向衰减被外部水槽数据明确识别为系统性过衰减：总体MAPE 47.43%、平均偏差 -0.0812 m，且误差随探头距离扩大；
-- 当前自动测试 100/100 通过；阶段案例门槛允许开始二维深度平均传播求解器，P4数值标定继续等待同步观测。
+- R025 二维浅水传播原型已完成：湿床平底有限体积核心支持一阶 Rusanov 和二阶 MUSCL–SSPRK2、时变实测边界、CFL/正性/质量诊断和探头输出；
+- Bullard 冻结开发切片的24个目标上，二阶0.10 m网格的振幅MAPE为32.19%，低于一阶的52.56%和径向公式的55.48%；峰值时刻MAE为0.343 s；
+- 当前自动测试 119/119 通过；R025结果是开发诊断而非独立验证，P4数值标定继续等待同步观测。
 
 ## 入口
 
@@ -32,6 +34,9 @@
 - [P0—P4 验证证据矩阵](artifacts/validation/P0_P4_validation_evidence_matrix_v0.1.csv)
 - [R024 P1—P4独立阶段评测](artifacts/validation/R024_independent_stage_evaluation_v0.1.md)
 - [P1—P4评测与求解器门槛索引](artifacts/validation/stage_evaluation_index_v0.1.json)
+- [R025 二维浅水求解器开发报告](artifacts/solver/R025_swe2d_solver_development_v0.2.md)
+- [R025 实测—模拟过程线](artifacts/solver/bullard_h45_v03_timeseries_v0.2.png)
+- [R025 多方法振幅比较](artifacts/solver/bullard_amplitude_comparison_v0.2.png)
 - [项目总体说明](PROJECT_OVERVIEW.md)
 - [总体规划与当前进度](PROJECT_ROADMAP.md)
 - [完整工作区导航](WORKSPACE.md)
@@ -97,6 +102,11 @@ python scripts/build_stage_evaluation_cases.py
 python scripts/build_p2_stage_evaluation_cases.py
 python scripts/build_p3_p4_stage_evaluation_cases.py
 python scripts/build_stage_evaluation_index.py
+python scripts/run_swe2d_sanity.py
+python scripts/run_bullard_swe2d_diagnostic.py
+python scripts/run_bullard_swe2d_v0_2_diagnostic.py
+python scripts/run_swe2d_convergence.py
+python scripts/plot_swe2d_diagnostics.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```

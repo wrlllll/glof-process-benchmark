@@ -1,0 +1,52 @@
+{
+  "all_quality_checks_passed": true,
+  "claim_boundary": {
+    "bathymetry_supported": false,
+    "dispersion_supported": false,
+    "dry_bed_supported": false,
+    "erosion_supported": false,
+    "physical_experiment_validation": false,
+    "software_verification": true
+  },
+  "config": {
+    "boundary_x": "periodic",
+    "boundary_y": "reflective",
+    "cfl_target": 0.35,
+    "gravity_m_s2": 9.81,
+    "minimum_depth_m": 1e-06
+  },
+  "grid": {
+    "dx_m": 0.1,
+    "dy_m": 0.1,
+    "nx": 80,
+    "ny": 12
+  },
+  "periodic_gaussian_wave": {
+    "final_maximum_depth_m": 0.5240915063533398,
+    "final_state_sha256": "64f545a08d2aadd8b6afbb7e09ddbfa0e97c8757db41efdee7528134d1fe1221",
+    "final_water_volume_m3": 4.85263919350822,
+    "initial_maximum_depth_m": 0.5494923901689367,
+    "initial_state_sha256": "4cc4ebd2d8db2c6c1e86caad1aa8dcdc0197d7a80d91317119494c50310f3354",
+    "initial_water_volume_m3": 4.85263919350822,
+    "maximum_cfl_fraction": 0.35,
+    "relative_mass_residual": 0.0,
+    "step_count": 270
+  },
+  "quality_checks": {
+    "all_reported_cfl_values_within_target": true,
+    "depth_remained_positive": true,
+    "periodic_wave_mass_relative_residual_below_1e_12": true,
+    "still_water_depth_preserved": true,
+    "still_water_velocity_preserved": true,
+    "wave_evolved": true
+  },
+  "schema_version": "0.1",
+  "semantics": "flat_bed_wet_only_2d_shallow_water_numerical_sanity_not_physical_validation",
+  "solver_id": "SWE2D_RUSANOV_FLAT_WET_V0_1",
+  "still_water": {
+    "final_state_sha256": "9940d3b5be2a1ff6a04e7a88ff2d7284916356e5b840570ab8e0d5af62498699",
+    "maximum_depth_deviation_m": 0.0,
+    "maximum_speed_m_s": 0.0,
+    "step_count": 127
+  }
+}
