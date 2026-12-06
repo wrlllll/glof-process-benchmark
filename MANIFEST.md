@@ -184,3 +184,10 @@
 | 2026-12-06 | generated visualization | artifacts/solver/bullard_all41_locked_overview_v0.2.png | visualization | 观测—预测、分探头MAPE、到达时间和残差总览 |
 | 2026-12-06 | experiment synthesis | artifacts/solver/R026_locked_all41_evaluation_v0.2.md | findings | 全量指标、分探头误差、质量门控和已知数据集主张边界 |
 | 2026-12-06 | direct validation | tests/test_locked_solver_evaluation.py | validation | 冻结提交、41次覆盖、246案例、质量门控、基线比较和主张边界测试 |
+| 2026-12-06 | direct implementation | src/glof_pipeline/topographic_shallow_water_2d.py | implementation/solver | 固定bathymetry hydrostatic reconstruction、压力修正、静水保持和地形探头 |
+| 2026-12-06 | direct implementation | scripts/run_topographic_swe2d_sanity.py | software verification/visualization | 起伏湖底静水和二维扰动自检、31帧查看器与静态面板生成 |
+| 2026-12-06 | generated validation | artifacts/solver/topographic_swe2d_sanity_v0.3.json | validation | lake-at-rest、质量、CFL、正性、帧完整性和主张边界 |
+| 2026-12-06 | generated visualization | artifacts/solver/topographic_swe2d_sanity_v0.3.png | visualization | bathymetry、初始/最终自由面和中心线科学面板 |
+| 2026-12-06 | generated visualization | artifacts/solver/topographic_swe2d_viewer_v0.3.html | visualization | 31帧真实二维求解场离线播放查看器 |
+| 2026-12-06 | experiment synthesis | artifacts/solver/R027_topographic_well_balanced_swe2d_v0.3.md | findings | 方法、自检、可视化语义、限制和下一门槛 |
+| 2026-12-06 | direct validation | tests/test_topographic_shallow_water_2d.py; tests/test_topographic_solver_artifacts.py | validation | 静水、质量、平底一致性、输入拒绝、探头和产物语义测试 |

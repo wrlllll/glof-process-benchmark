@@ -256,7 +256,7 @@ v0.1 协议 pilot 已完成，包含 3 个任务和 51 条任务样本。但其�
 | Benchmark | 3 个任务、51 条样本和评测器已建立 | 协议 pilot 完成 |
 | 高保真复核 | 9 个案例和结果契约已准备 | 外部实际运行数为 0 |
 | Tsho Rolpa | 测深、参考曲线和证据映射已接入 | 本项目 P0—P4 场址运行尚未开始 |
-| 二维/三维空间物理仿真 | 平底湿床二维浅水v0.2、24目标开发诊断和246目标冻结评测已完成 | 传播基线可运行；真实地形、湿干和独立验证待做 |
+| 二维/三维空间物理仿真 | 平底v0.2评测和带地形静水保持v0.3已完成 | 真实PDE网格场可运行；二阶地形、真实bathymetry、湿干和独立验证待做 |
 | 多模态大模型系统评测 | 尚无正式实验 | 尚未开始 |
 
 项目此前“约完成 90%”一类数字只适用于原定的软件和 Benchmark pilot 任务数，不能解释为物理仿真或博士论文完成度。后续不再用单一百分比混合描述不同工作层次。
@@ -375,12 +375,12 @@ v0.1 协议 pilot 已完成，包含 3 个任务和 51 条任务样本。但其�
 
 R024的独立案例门槛和R025的二维传播开发基线均已完成。当前优先级调整为：
 
-> Bullard全41次锁定评测已经完成。现在并行推进两个互不污染的方向：为v0.3建立bathymetry静水保持框架；搜索并冻结一个未参与架构和网格选择的传播数据集，作为真正外部测试。
+> Bullard全41次锁定评测和v0.3 bathymetry静水保持框架已经完成。现在并行推进：二阶静水保持地形重构、真实bathymetry接入契约，以及未参与架构和网格选择的独立传播数据。
 
 其完成标志是：
 
 - v0.2代码、配置和41次结果保持固定Git版本，不再用Bullard回调格式；
-- v0.3地形版本必须先通过lake-at-rest、质量、CFL和正性测试；
+- v0.3一阶地形版本已通过lake-at-rest、质量、CFL和正性测试；二阶版本必须维持同等门槛；
 - 已知数据集评测与独立外部测试在语义上分开；
 - 网格误差、边界闭合误差和模型物理缺项能够分层报告；
 - bathymetry升级仍保留质量、CFL、水深正性和探头回归门控；
@@ -396,6 +396,8 @@ R024的独立案例门槛和R025的二维传播开发基线均已完成。当前
 - [R025 多方法振幅比较](artifacts/solver/bullard_amplitude_comparison_v0.2.png)
 - [R026 全41次冻结评测](artifacts/solver/R026_locked_all41_evaluation_v0.2.md)
 - [R026 全量评测总览](artifacts/solver/bullard_all41_locked_overview_v0.2.png)
+- [R027 带地形静水保持求解器](artifacts/solver/R027_topographic_well_balanced_swe2d_v0.3.md)
+- [R027 可播放二维网格场](artifacts/solver/topographic_swe2d_viewer_v0.3.html)
 - [降阶 P0—P4 动态查看器](visualization/outputs/s4_counterfactual_process_viewer_v0.1.html)
 - [降阶全过程静态面板](visualization/outputs/s4_counterfactual_process_overview_v0.1.png)
 - [Tsho Rolpa 参考数据查看器](visualization/outputs/tsho_rolpa_reference_viewer_v0.1.html)

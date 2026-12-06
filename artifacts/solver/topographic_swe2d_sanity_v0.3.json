@@ -1,0 +1,55 @@
+{
+  "all_quality_checks_passed": true,
+  "bathymetry": {
+    "maximum_m": 0.19966700638144042,
+    "minimum_m": 1.5993162031291973e-08,
+    "type": "deterministic_synthetic_two_dimensional_hills"
+  },
+  "claim_boundary": {
+    "dry_bed_supported": false,
+    "friction_supported": false,
+    "physical_experiment_validation": false,
+    "real_bathymetry_used": false,
+    "second_order_topographic_reconstruction_supported": false,
+    "software_verification": true,
+    "well_balanced_lake_at_rest_verified": true
+  },
+  "dynamic_wave": {
+    "final_state_sha256": "45d423609902f9e3e58d9fb9b698847c23a8f3c1412daa9f2981c25e94a48404",
+    "final_volume_m3": 13.81314742630281,
+    "frame_count": 31,
+    "initial_state_sha256": "ed2c0876c78f63130265f8443443813b18c2ee39f362c46f4a39e67b33208752",
+    "initial_volume_m3": 13.81314742630281,
+    "maximum_cfl_fraction": 0.35,
+    "minimum_depth_m": 0.5991023294726623,
+    "relative_mass_residual": 0.0,
+    "step_count": 510
+  },
+  "grid": {
+    "dx_m": 0.05,
+    "dy_m": 0.05,
+    "nx": 120,
+    "ny": 60
+  },
+  "lake_at_rest": {
+    "maximum_free_surface_error_m": 0.0,
+    "maximum_speed_m_s": 1.2227163310748778e-15,
+    "step_count": 321
+  },
+  "outputs": {
+    "interactive_viewer": "artifacts\\solver\\topographic_swe2d_viewer_v0.3.html",
+    "static_panel": "artifacts\\solver\\topographic_swe2d_sanity_v0.3.png"
+  },
+  "quality_checks": {
+    "all_cfl_values_within_target": true,
+    "all_output_frames_present": true,
+    "depth_remained_positive": true,
+    "dynamic_periodic_mass_residual_below_1e_12": true,
+    "dynamic_state_evolved": true,
+    "lake_at_rest_speed_below_1e_12": true,
+    "lake_at_rest_surface_error_below_1e_12": true
+  },
+  "schema_version": "0.3",
+  "semantics": "well_balanced_wet_topographic_2d_shallow_water_numerical_sanity_not_physical_validation",
+  "solver_id": "SWE2D_HYDROSTATIC_RECONSTRUCTION_WELL_BALANCED_WET_V0_3"
+}

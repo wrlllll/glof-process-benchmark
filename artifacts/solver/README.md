@@ -11,6 +11,10 @@
 - [R026 全41次锁定评测报告](R026_locked_all41_evaluation_v0.2.md)
 - [全41次机器可读结果](bullard_swe2d_locked_all41_v0.2.json)
 - [全41次评测总览图](bullard_all41_locked_overview_v0.2.png)
+- [R027 带地形静水保持求解器](R027_topographic_well_balanced_swe2d_v0.3.md)
+- [v0.3 地形数值自检](topographic_swe2d_sanity_v0.3.json)
+- [v0.3 二维网格场面板](topographic_swe2d_sanity_v0.3.png)
+- [v0.3 可播放二维网格场](topographic_swe2d_viewer_v0.3.html)
 - [H45/V03 网格收敛矩阵](swe2d_convergence_v0.2.json)
 - [实测—模拟过程线](bullard_h45_v03_timeseries_v0.2.png)
 - [多方法振幅比较](bullard_amplitude_comparison_v0.2.png)
@@ -26,6 +30,7 @@ python scripts/run_swe2d_convergence.py
 python scripts/plot_swe2d_diagnostics.py
 python scripts/run_bullard_swe2d_locked_evaluation.py
 python scripts/plot_locked_solver_evaluation.py
+python scripts/run_topographic_swe2d_sanity.py
 python -m pytest -q tests/test_shallow_water_2d.py tests/test_solver_evaluation.py
 ```
 

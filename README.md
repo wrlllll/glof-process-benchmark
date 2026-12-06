@@ -26,7 +26,8 @@
 - R025 二维浅水传播原型已完成：湿床平底有限体积核心支持一阶 Rusanov 和二阶 MUSCL–SSPRK2、时变实测边界、CFL/正性/质量诊断和探头输出；
 - Bullard 冻结开发切片的24个目标上，二阶0.10 m网格的振幅MAPE为32.19%，低于一阶的52.56%和径向公式的55.48%；峰值时刻MAE为0.343 s；
 - R026 在提交`a16afe6`冻结后完成Bullard全部41次、246目标的一次性评测：MAPE 24.56%、MAE 0.03997 m、R² 0.545，峰值时刻MAE 0.305 s；
-- 当前自动测试 124/124 通过；R026是已知数据集上的冻结评测而非完全独立验证，P4数值标定继续等待同步观测。
+- R027 带地形v0.3已完成：hydrostatic reconstruction在120×60起伏湖底上将静水自由面误差保持为0、最大伪速度约1.2×10⁻¹⁵ m/s，并生成真实二维网格场查看器；
+- 当前自动测试 133/133 通过；R026是已知数据集冻结评测，R027是合成地形数值自检，均不提升为自然场址验证。
 
 ## 入口
 
@@ -40,6 +41,8 @@
 - [R025 多方法振幅比较](artifacts/solver/bullard_amplitude_comparison_v0.2.png)
 - [R026 全41次冻结评测](artifacts/solver/R026_locked_all41_evaluation_v0.2.md)
 - [R026 全量评测总览](artifacts/solver/bullard_all41_locked_overview_v0.2.png)
+- [R027 带地形静水保持求解器](artifacts/solver/R027_topographic_well_balanced_swe2d_v0.3.md)
+- [R027 可播放二维网格场](artifacts/solver/topographic_swe2d_viewer_v0.3.html)
 - [项目总体说明](PROJECT_OVERVIEW.md)
 - [总体规划与当前进度](PROJECT_ROADMAP.md)
 - [完整工作区导航](WORKSPACE.md)
@@ -112,6 +115,7 @@ python scripts/run_swe2d_convergence.py
 python scripts/plot_swe2d_diagnostics.py
 python scripts/run_bullard_swe2d_locked_evaluation.py
 python scripts/plot_locked_solver_evaluation.py
+python scripts/run_topographic_swe2d_sanity.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```

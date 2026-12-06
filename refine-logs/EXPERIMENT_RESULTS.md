@@ -45,3 +45,18 @@
 - 边界：Bullard总体误差曾影响架构决策，故标记为已知数据集冻结评测，不标完全独立外部验证。
 
 报告：`artifacts/solver/R026_locked_all41_evaluation_v0.2.md`。
+
+## R027 — 带地形静水保持 SWE2D v0.3
+
+日期：2026-12-06
+
+- 新建独立地形求解器，不修改冻结v0.2；
+- 方法：一阶Rusanov＋hydrostatic reconstruction＋左右单元压力修正；
+- 网格：120×60，dx=dy=0.05m，二维合成丘陵/脊bathymetry；
+- lake-at-rest自由面最大误差0m，最大伪速度1.22e-15m/s；
+- 动态周期算例相对质量残差0，最大CFL 0.35，最小水深0.5991m；
+- 平底单步与原一阶求解器逐单元一致；
+- 输出31帧真实二维求解网格场、静态面板和离线交互查看器；
+- 边界：一阶、全湿、无摩阻/频散/波破碎，使用合成地形，不是自然场址验证。
+
+报告：`artifacts/solver/R027_topographic_well_balanced_swe2d_v0.3.md`。

@@ -4,10 +4,10 @@
 
 ## 当前状态
 
-- 当前阶段：R001—R019、R022—R026 已完成，主线首版闭环；R020/R021 前置包均已完成，但真实场址外部复核和跨区域运行仍未完成；
+- 当前阶段：R001—R019、R022—R027 已完成，主线首版闭环；R020/R021 前置包均已完成，但真实场址外部复核和跨区域运行仍未完成；
 - 已完成：研究计划、核心论文精读、67 个过程变量、状态约束、模型注册表、场景 Schema和低成本弱耦合闭环；
 - 自动校验：合法场景通过，5 类非法场景均被正确拒绝；
-- 软件验证：P0—P4、反事实、同步可视化、场景库、Benchmark、高保真契约、跨区域 intake、公开参考过程线解析、Tsho Rolpa 查看器、验证证据门控、独立阶段评测和二维传播核心全部可运行，124 项自动测试通过；
+- 软件验证：P0—P4、反事实、同步可视化、场景库、Benchmark、高保真契约、跨区域 intake、公开参考过程线解析、Tsho Rolpa 查看器、验证证据门控、独立阶段评测、二维传播和地形静水保持核心全部可运行，133 项自动测试通过；
 - 已接入首个有文献依据的低成本物理模块：P3 宽顶堰漫顶适配器；
 - P3 参数包络与速度水头消融已完成，10 次运行和 7 项检查全部通过；
 - 已接入 P1 Heller–Hager 近场初始涌浪适配器，并完成八项有效域检查；
@@ -24,7 +24,8 @@
 - R024 已把独立证据转换为355条机器可读案例：P1—P3共351条完成数值评分，P4 4条保留明确观测输入缺口；P2径向律的系统过衰减已量化；
 - R025 已形成二维浅水传播 v0.2：一阶/二阶有限体积、实测边界、CFL/质量/正性门控和多探头评分均可运行；冻结24目标开发切片上二阶MAPE为32.19%，峰值时刻MAE为0.343 s；
 - R026 已在v0.2冻结后一次性运行Bullard全部41次、246目标：MAPE 24.56%、R² 0.545、峰值时刻MAE 0.305 s，所有运行通过CFL和正性门控；
-- 下一任务：另找未参与架构决策的独立传播数据；同时为v0.3建立bathymetry静水保持框架，之后才加入摩阻和湿干边界。
+- R027 已建立v0.3 bathymetry静水保持框架：起伏湖底静水误差为0、动态周期体积残差为0，并生成31帧真实二维网格场查看器；
+- 下一任务：开发二阶静水保持地形重构并建立真实bathymetry的CRS、垂直基准、NoData和重采样契约；独立传播数据继续搜索。
 
 ## 快速入口
 
@@ -38,6 +39,8 @@
 - [R025 二维浅水求解器开发报告](artifacts/solver/R025_swe2d_solver_development_v0.2.md)
 - [二维求解器产物入口](artifacts/solver/README.md)
 - [R026 全41次锁定评测](artifacts/solver/R026_locked_all41_evaluation_v0.2.md)
+- [R027 带地形静水保持求解器](artifacts/solver/R027_topographic_well_balanced_swe2d_v0.3.md)
+- [R027 可播放二维网格场](artifacts/solver/topographic_swe2d_viewer_v0.3.html)
 - [项目总体说明](PROJECT_OVERVIEW.md)
 - [总体规划与当前进度](PROJECT_ROADMAP.md)
 - [原型论文与技术依据](literature/PROTOTYPE_PAPERS.md)
@@ -191,6 +194,7 @@ python scripts/run_swe2d_convergence.py
 python scripts/plot_swe2d_diagnostics.py
 python scripts/run_bullard_swe2d_locked_evaluation.py
 python scripts/plot_locked_solver_evaluation.py
+python scripts/run_topographic_swe2d_sanity.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```
