@@ -15,6 +15,9 @@
 - [v0.3 地形数值自检](topographic_swe2d_sanity_v0.3.json)
 - [v0.3 二维网格场面板](topographic_swe2d_sanity_v0.3.png)
 - [v0.3 可播放二维网格场](topographic_swe2d_viewer_v0.3.html)
+- [R029 二阶静水保持地形求解器](R029_second_order_topographic_swe2d_v0.4.md)
+- [v0.4 二阶数值自检](topographic_swe2d_second_order_sanity_v0.4.json)
+- [v0.4 一阶—二阶场对比](topographic_swe2d_second_order_comparison_v0.4.png)
 - [H45/V03 网格收敛矩阵](swe2d_convergence_v0.2.json)
 - [实测—模拟过程线](bullard_h45_v03_timeseries_v0.2.png)
 - [多方法振幅比较](bullard_amplitude_comparison_v0.2.png)
@@ -31,6 +34,7 @@ python scripts/plot_swe2d_diagnostics.py
 python scripts/run_bullard_swe2d_locked_evaluation.py
 python scripts/plot_locked_solver_evaluation.py
 python scripts/run_topographic_swe2d_sanity.py
+python scripts/run_topographic_swe2d_v0_4_sanity.py
 python -m pytest -q tests/test_shallow_water_2d.py tests/test_solver_evaluation.py
 ```
 

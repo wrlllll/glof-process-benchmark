@@ -16,7 +16,7 @@ from .shallow_water_2d import (
 
 
 class TopographicShallowWater2DSolver(ShallowWater2DSolver):
-    """Wet-bed, first-order well-balanced SWE solver over fixed bathymetry.
+    """Wet-bed well-balanced SWE solver over fixed bathymetry.
 
     Hydrostatic reconstruction and cell-side pressure corrections preserve a
     lake-at-rest state over nonuniform bed elevation. Dry cells, friction,
@@ -32,11 +32,6 @@ class TopographicShallowWater2DSolver(ShallowWater2DSolver):
         config: ShallowWater2DConfig | None = None,
     ) -> None:
         selected_config = config or ShallowWater2DConfig()
-        if selected_config.spatial_order != 1:
-            raise ValueError(
-                "Topographic v0.3 currently requires spatial_order=1; "
-                "second-order well-balanced reconstruction is not yet implemented."
-            )
         super().__init__(grid, selected_config)
         bed = np.asarray(bed_elevation_m, dtype=float)
         expected = (grid.ny, grid.nx)
@@ -47,6 +42,8 @@ class TopographicShallowWater2DSolver(ShallowWater2DSolver):
         self.bed_elevation_m = bed.copy()
         self.solver_id = (
             "SWE2D_HYDROSTATIC_RECONSTRUCTION_WELL_BALANCED_WET_V0_3"
+            if selected_config.spatial_order == 1
+            else "SWE2D_WELL_BALANCED_SURFACE_MUSCL_SSPRK2_WET_V0_4"
         )
 
     def state_from_free_surface(
@@ -163,16 +160,40 @@ class TopographicShallowWater2DSolver(ShallowWater2DSolver):
             left_boundary_primitive=left_boundary_primitive,
         )
         bed_padded = self._ghost_bed()
+        if self.config.spatial_order == 1:
+            x_state_left = state_padded[1:-1, :-1]
+            x_state_right = state_padded[1:-1, 1:]
+            y_state_lower = state_padded[:-1, 1:-1]
+            y_state_upper = state_padded[1:, 1:-1]
+        else:
+            primitive = self._surface_velocity_primitive(state_padded, bed_padded)
+            slope_x, slope_y = self._limited_primitive_slopes(primitive)
+            x_state_left = self._primitive_to_conserved(
+                primitive[1:-1, :-1] + 0.5 * slope_x[1:-1, :-1],
+                bed_padded[1:-1, :-1],
+            )
+            x_state_right = self._primitive_to_conserved(
+                primitive[1:-1, 1:] - 0.5 * slope_x[1:-1, 1:],
+                bed_padded[1:-1, 1:],
+            )
+            y_state_lower = self._primitive_to_conserved(
+                primitive[:-1, 1:-1] + 0.5 * slope_y[:-1, 1:-1],
+                bed_padded[:-1, 1:-1],
+            )
+            y_state_upper = self._primitive_to_conserved(
+                primitive[1:, 1:-1] - 0.5 * slope_y[1:, 1:-1],
+                bed_padded[1:, 1:-1],
+            )
         x_left, x_right = self._hydrostatic_interface_fluxes(
-            state_padded[1:-1, :-1],
-            state_padded[1:-1, 1:],
+            x_state_left,
+            x_state_right,
             bed_padded[1:-1, :-1],
             bed_padded[1:-1, 1:],
             axis=0,
         )
         y_lower, y_upper = self._hydrostatic_interface_fluxes(
-            state_padded[:-1, 1:-1],
-            state_padded[1:, 1:-1],
+            y_state_lower,
+            y_state_upper,
             bed_padded[:-1, 1:-1],
             bed_padded[1:, 1:-1],
             axis=1,
@@ -184,6 +205,67 @@ class TopographicShallowWater2DSolver(ShallowWater2DSolver):
             - 1.0
             / self.grid.dy_m
             * (y_lower[1:] - y_upper[:-1])
+        )
+
+    def _surface_velocity_primitive(
+        self,
+        conserved: np.ndarray,
+        bed_elevation_m: np.ndarray,
+    ) -> np.ndarray:
+        depth = conserved[..., 0]
+        return np.stack(
+            [
+                depth + bed_elevation_m,
+                conserved[..., 1] / depth,
+                conserved[..., 2] / depth,
+            ],
+            axis=-1,
+        )
+
+    def _limited_primitive_slopes(
+        self, primitive: np.ndarray
+    ) -> tuple[np.ndarray, np.ndarray]:
+        slope_x = np.zeros_like(primitive)
+        slope_x[:, 1:-1] = self._minmod(
+            primitive[:, 1:-1] - primitive[:, :-2],
+            primitive[:, 2:] - primitive[:, 1:-1],
+        )
+        slope_y = np.zeros_like(primitive)
+        slope_y[1:-1] = self._minmod(
+            primitive[1:-1] - primitive[:-2],
+            primitive[2:] - primitive[1:-1],
+        )
+        if self.config.boundary_x == "periodic":
+            slope_x[:, 0] = slope_x[:, -2]
+            slope_x[:, -1] = slope_x[:, 1]
+        elif self.config.boundary_x == "reflective":
+            slope_x[:, 1] = 0.0
+            slope_x[:, -2] = 0.0
+        if self.config.boundary_y == "periodic":
+            slope_y[0] = slope_y[-2]
+            slope_y[-1] = slope_y[1]
+        elif self.config.boundary_y == "reflective":
+            slope_y[1] = 0.0
+            slope_y[-2] = 0.0
+        return slope_x, slope_y
+
+    def _primitive_to_conserved(
+        self,
+        primitive: np.ndarray,
+        bed_elevation_m: np.ndarray,
+    ) -> np.ndarray:
+        depth = primitive[..., 0] - bed_elevation_m
+        if np.any(depth < self.config.minimum_depth_m):
+            raise FloatingPointError(
+                "Second-order free-surface reconstruction created a dry interface."
+            )
+        return np.stack(
+            [
+                depth,
+                depth * primitive[..., 1],
+                depth * primitive[..., 2],
+            ],
+            axis=-1,
         )
 
     def step(
@@ -218,8 +300,23 @@ class TopographicShallowWater2DSolver(ShallowWater2DSolver):
             state.conserved,
             left_boundary_primitive=left_boundary_primitive,
         )
-        updated = state.conserved + selected_step * operator
-        self._validate_updated_conserved(updated)
+        first_stage = state.conserved + selected_step * operator
+        self._validate_updated_conserved(first_stage)
+        if self.config.spatial_order == 1:
+            updated = first_stage
+        else:
+            end_operator = self._topographic_spatial_operator(
+                first_stage,
+                left_boundary_primitive=(
+                    left_boundary_primitive_end
+                    if left_boundary_primitive_end is not None
+                    else left_boundary_primitive
+                ),
+            )
+            updated = 0.5 * state.conserved + 0.5 * (
+                first_stage + selected_step * end_operator
+            )
+            self._validate_updated_conserved(updated)
         next_state = ShallowWater2DState(
             conserved=updated,
             time_s=state.time_s + selected_step,
@@ -260,10 +357,16 @@ class TopographicShallowWater2DSolver(ShallowWater2DSolver):
                 left_boundary_primitive=boundary,
             )
             selected_step = min(stable_step, end_time_s - current.time_s)
+            boundary_end = (
+                left_boundary_function(current.time_s + selected_step)
+                if left_boundary_function is not None
+                else None
+            )
             current, diagnostic = self.step(
                 current,
                 time_step_s=selected_step,
                 left_boundary_primitive=boundary,
+                left_boundary_primitive_end=boundary_end,
             )
             history.append(diagnostic)
         return current, history

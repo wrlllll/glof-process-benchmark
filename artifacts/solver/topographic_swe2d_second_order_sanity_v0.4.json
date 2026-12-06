@@ -1,0 +1,52 @@
+{
+  "all_quality_checks_passed": true,
+  "claim_boundary": {
+    "dry_bed_supported": false,
+    "formal_spatial_order_measured": false,
+    "friction_supported": false,
+    "less_diffusive_than_first_order_on_this_synthetic_case": true,
+    "physical_experiment_validation": false,
+    "real_bathymetry_used": false,
+    "software_verification": true,
+    "well_balanced_lake_at_rest_verified": true
+  },
+  "dynamic_comparison": {
+    "end_time_s": 1.5,
+    "first_order_maximum_absolute_anomaly_m": 0.0029480684613715225,
+    "first_order_mean_absolute_anomaly_m": 0.0012272904969751058,
+    "first_order_step_count": 483,
+    "second_order_maximum_absolute_anomaly_m": 0.008367646527072115,
+    "second_order_maximum_cfl_fraction": 0.35,
+    "second_order_mean_absolute_anomaly_m": 0.002013339323732728,
+    "second_order_minimum_depth_m": 0.5980527354890146,
+    "second_order_relative_mass_residual": -1.2859899229177382e-16,
+    "second_order_step_count": 485
+  },
+  "grid": {
+    "dx_m": 0.05,
+    "dy_m": 0.05,
+    "nx": 120,
+    "ny": 60
+  },
+  "lake_at_rest": {
+    "maximum_cfl_fraction": 0.35,
+    "maximum_free_surface_error_m": 1.1102230246251565e-16,
+    "maximum_speed_m_s": 2.180896512318159e-15,
+    "step_count": 321
+  },
+  "outputs": {
+    "comparison_panel": "artifacts\\solver\\topographic_swe2d_second_order_comparison_v0.4.png"
+  },
+  "quality_checks": {
+    "second_order_cfl_within_target": true,
+    "second_order_depth_positive": true,
+    "second_order_lake_at_rest_speed_below_1e_12": true,
+    "second_order_lake_at_rest_surface_error_below_1e_12": true,
+    "second_order_periodic_mass_residual_below_1e_12": true,
+    "second_order_retains_larger_peak_than_first_order": true,
+    "second_order_solver_id_is_v0_4": true
+  },
+  "schema_version": "0.4",
+  "semantics": "second_order_well_balanced_wet_topographic_numerical_sanity_not_physical_validation",
+  "solver_id": "SWE2D_WELL_BALANCED_SURFACE_MUSCL_SSPRK2_WET_V0_4"
+}

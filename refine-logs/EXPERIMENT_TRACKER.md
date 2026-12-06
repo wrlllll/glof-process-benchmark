@@ -30,4 +30,5 @@
 | R026 | M5 | 冻结求解器后执行已知数据集全量评测 | SWE2D v0.2固定提交a16afe6 | Bullard全部41次×P2—P7共246目标 | 全覆盖、同配置、CFL、正性、振幅、到达时间和主张边界 | MUST | DONE | 41/41运行、246/246目标；MAPE 24.56%、R² 0.545、峰值时刻MAE 0.305s，优于径向MAPE 47.43%；属于已知数据集冻结评测，不标完全独立验证 |
 | R027 | M5 | 建立带固定bathymetry的静水保持传播基线 | Hydrostatic reconstruction SWE2D v0.3 | 120×60二维合成起伏湖底＋局部自由面扰动 | lake-at-rest、质量、CFL、正性、平底一致性和真实网格场 | MUST | DONE | 静水自由面误差0、最大伪速度1.22e-15m/s、动态体积残差0、31帧查看器；当前一阶湿床，不标物理验证 |
 | R028 | M5 | 建立真实bathymetry网格接入契约与阻塞门控 | EPSG:32645＋凸包/距离门控IDW | Tsho Rolpa 2019实测6,651点 | 哈希、CRS、NoData、插值距离、垂直语义和solver readiness | MUST | DONE | 51×50网格、455有效格；来源哈希通过；垂直基准、岸线掩膜、相对零点和表面DSM拼接未闭合，保持solver_ready=false |
+| R029 | M5 | 降低带地形传播的数值耗散并保持静水平衡 | 自由水面/速度MUSCL＋hydrostatic reconstruction＋SSP-RK2 v0.4 | 120×60二维合成起伏湖底＋局部扰动 | lake-at-rest、质量、CFL、正性和一/二阶耗散比较 | MUST | DONE | 静水误差1.11e-16m、质量残差−1.29e-16；同算例二阶保留峰值0.00837m、一阶0.00295m；属于合成数值自检，不标物理验证或形式精度证明 |
 

@@ -28,7 +28,8 @@
 - R026 在提交`a16afe6`冻结后完成Bullard全部41次、246目标的一次性评测：MAPE 24.56%、MAE 0.03997 m、R² 0.545，峰值时刻MAE 0.305 s；
 - R027 带地形v0.3已完成：hydrostatic reconstruction在120×60起伏湖底上将静水自由面误差保持为0、最大伪速度约1.2×10⁻¹⁵ m/s，并生成真实二维网格场查看器；
 - R028 已把Tsho Rolpa 6,651个实测点转换为带CRS、NoData和插值距离的50 m相对网格；因垂直基准和岸线未闭合，明确保持`solver_ready=false`；
-- 当前自动测试 138/138 通过；R026是已知数据集冻结评测，R027是合成地形数值自检，R028只完成真实数据接入契约，均不提升为自然场址验证。
+- R029 地形v0.4已完成：自由水面/速度MUSCL重构与SSP-RK2在保持静水平衡的同时显著减弱一阶耗散；合成算例静水误差1.11×10⁻¹⁶ m、质量残差−1.29×10⁻¹⁶；
+- 当前自动测试 143/143 通过；R026是已知数据集冻结评测，R027/R029是合成地形数值自检，R028只完成真实数据接入契约，均不提升为自然场址验证。
 
 ## 入口
 
@@ -46,6 +47,8 @@
 - [R027 可播放二维网格场](artifacts/solver/topographic_swe2d_viewer_v0.3.html)
 - [R028 Tsho Rolpa bathymetry接入门控](artifacts/s7/R028_Tsho_Rolpa_bathymetry_intake_v0.1.md)
 - [R028 相对bathymetry网格预览](artifacts/s7/tsho_rolpa_relative_bathymetry_grid_v0.1.png)
+- [R029 二阶静水保持地形求解器](artifacts/solver/R029_second_order_topographic_swe2d_v0.4.md)
+- [R029 一阶—二阶二维场对比](artifacts/solver/topographic_swe2d_second_order_comparison_v0.4.png)
 - [项目总体说明](PROJECT_OVERVIEW.md)
 - [总体规划与当前进度](PROJECT_ROADMAP.md)
 - [完整工作区导航](WORKSPACE.md)
@@ -120,6 +123,7 @@ python scripts/run_bullard_swe2d_locked_evaluation.py
 python scripts/plot_locked_solver_evaluation.py
 python scripts/run_topographic_swe2d_sanity.py
 python scripts/build_tsho_bathymetry_intake.py
+python scripts/run_topographic_swe2d_v0_4_sanity.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```

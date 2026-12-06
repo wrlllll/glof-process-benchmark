@@ -256,7 +256,7 @@ v0.1 协议 pilot 已完成，包含 3 个任务和 51 条任务样本。但其�
 | Benchmark | 3 个任务、51 条样本和评测器已建立 | 协议 pilot 完成 |
 | 高保真复核 | 9 个案例和结果契约已准备 | 外部实际运行数为 0 |
 | Tsho Rolpa | 测深、参考曲线、证据映射和50m相对网格契约已接入 | 垂直基准/岸线未闭合，solver_ready=false，场址运行尚未开始 |
-| 二维/三维空间物理仿真 | 平底v0.2评测和带地形静水保持v0.3已完成 | 真实PDE网格场可运行；二阶地形、真实bathymetry、湿干和独立验证待做 |
+| 二维/三维空间物理仿真 | 平底v0.2评测和二阶静水保持地形v0.4已完成 | 真实PDE网格场可运行；时空场Benchmark契约、真实bathymetry、湿干和独立验证待做 |
 | 多模态大模型系统评测 | 尚无正式实验 | 尚未开始 |
 
 项目此前“约完成 90%”一类数字只适用于原定的软件和 Benchmark pilot 任务数，不能解释为物理仿真或博士论文完成度。后续不再用单一百分比混合描述不同工作层次。
@@ -400,6 +400,8 @@ R024的独立案例门槛和R025的二维传播开发基线均已完成。当前
 - [R027 可播放二维网格场](artifacts/solver/topographic_swe2d_viewer_v0.3.html)
 - [R028 Tsho Rolpa bathymetry接入门控](artifacts/s7/R028_Tsho_Rolpa_bathymetry_intake_v0.1.md)
 - [R028 相对bathymetry网格预览](artifacts/s7/tsho_rolpa_relative_bathymetry_grid_v0.1.png)
+- [R029 二阶静水保持地形求解器](artifacts/solver/R029_second_order_topographic_swe2d_v0.4.md)
+- [R029 一阶—二阶二维场对比](artifacts/solver/topographic_swe2d_second_order_comparison_v0.4.png)
 - [降阶 P0—P4 动态查看器](visualization/outputs/s4_counterfactual_process_viewer_v0.1.html)
 - [降阶全过程静态面板](visualization/outputs/s4_counterfactual_process_overview_v0.1.png)
 - [Tsho Rolpa 参考数据查看器](visualization/outputs/tsho_rolpa_reference_viewer_v0.1.html)

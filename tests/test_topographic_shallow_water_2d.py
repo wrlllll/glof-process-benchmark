@@ -95,13 +95,50 @@ class TestTopographicShallowWater2D(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.solver.state_from_free_surface(0.0)
 
-    def test_second_order_configuration_is_rejected_until_well_balanced(self) -> None:
-        with self.assertRaises(ValueError):
-            TopographicShallowWater2DSolver(
-                self.grid,
-                self.bed,
-                ShallowWater2DConfig(spatial_order=2),
-            )
+    def test_second_order_lake_at_rest_is_well_balanced(self) -> None:
+        solver = TopographicShallowWater2DSolver(
+            self.grid,
+            self.bed,
+            ShallowWater2DConfig(
+                cfl_target=0.35,
+                boundary_x="periodic",
+                boundary_y="reflective",
+                spatial_order=2,
+            ),
+        )
+        initial = solver.state_from_free_surface(0.7)
+        final, _ = solver.run(initial, end_time_s=1.0)
+        free_surface = solver.free_surface_elevation_m(final)
+        _, velocity_x, velocity_y = solver.primitive(final)
+        np.testing.assert_allclose(free_surface, 0.7, atol=2.0e-14, rtol=0)
+        np.testing.assert_allclose(velocity_x, 0.0, atol=2.0e-14, rtol=0)
+        np.testing.assert_allclose(velocity_y, 0.0, atol=2.0e-14, rtol=0)
+        self.assertEqual(
+            solver.solver_id,
+            "SWE2D_WELL_BALANCED_SURFACE_MUSCL_SSPRK2_WET_V0_4",
+        )
+
+    def test_second_order_dynamic_state_conserves_volume(self) -> None:
+        solver = TopographicShallowWater2DSolver(
+            self.grid,
+            self.bed,
+            ShallowWater2DConfig(
+                cfl_target=0.35,
+                boundary_x="periodic",
+                boundary_y="periodic",
+                spatial_order=2,
+            ),
+        )
+        x = self.grid.x_centers_m[None, :]
+        y = self.grid.y_centers_m[:, None]
+        surface = 0.7 + 0.02 * np.exp(
+            -((x - 1.0) ** 2) / 0.08 - ((y - 0.6) ** 2) / 0.06
+        )
+        initial = solver.state_from_free_surface(surface)
+        initial_volume = solver.diagnostics(initial)["water_volume_m3"]
+        final, _ = solver.run(initial, end_time_s=0.5)
+        final_volume = solver.diagnostics(final)["water_volume_m3"]
+        self.assertLess(abs(final_volume - initial_volume) / initial_volume, 1.0e-12)
 
     def test_topographic_probe_reports_bed_depth_and_surface(self) -> None:
         state = self.solver.state_from_free_surface(0.7)

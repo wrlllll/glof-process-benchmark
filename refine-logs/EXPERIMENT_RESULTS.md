@@ -74,3 +74,17 @@
 - 禁止将该网格用于自然场址预测或Benchmark真值。
 
 报告：`artifacts/s7/R028_Tsho_Rolpa_bathymetry_intake_v0.1.md`。
+
+## R029 — 二阶静水保持地形 SWE2D v0.4
+
+日期：2026-12-06
+
+- 方法：自由水面/速度 MUSCL 限制重构、hydrostatic reconstruction 和 SSP-RK2；
+- 网格：120×60，`dx=dy=0.05 m`，与 v0.3 相同的合成起伏湖底；
+- lake-at-rest 自由面最大误差 `1.11e-16 m`，最大伪速度 `2.18e-15 m/s`；
+- 动态周期算例相对质量残差 `−1.29e-16`，最大 CFL 0.35，最小水深 0.5981 m；
+- 1.5 s 时二阶最大绝对扰动 0.00837 m，一阶为 0.00295 m，二阶在该算例保留约 2.84 倍峰值；
+- 全部质量检查通过并生成一/二阶二维场对比图；
+- 边界：合成数值自检，不是自然场址验证，也尚未测量形式空间收敛阶。
+
+报告：`artifacts/solver/R029_second_order_topographic_swe2d_v0.4.md`。

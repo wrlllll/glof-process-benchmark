@@ -197,3 +197,9 @@
 | 2026-12-06 | generated visualization | artifacts/s7/tsho_rolpa_relative_bathymetry_grid_v0.1.png | visualization | 相对bathymetry网格和数值分布预览 |
 | 2026-12-06 | experiment synthesis | artifacts/s7/R028_Tsho_Rolpa_bathymetry_intake_v0.1.md | findings | 实测点网格化、NoData策略、solver_ready=false和下一数据门槛 |
 | 2026-12-06 | direct validation | tests/test_bathymetry_intake.py | validation | 来源、CRS、NoData、垂直门控、确定性和配置拒绝测试 |
+| 2026-12-06 | direct implementation | src/glof_pipeline/topographic_shallow_water_2d.py | implementation/solver | 自由水面/速度MUSCL重构、hydrostatic reconstruction和SSP-RK2二阶地形格式 |
+| 2026-12-06 | direct implementation | scripts/run_topographic_swe2d_v0_4_sanity.py | software verification/visualization | 二阶静水、质量、CFL、正性和一/二阶耗散比较一键运行 |
+| 2026-12-06 | generated validation | artifacts/solver/topographic_swe2d_second_order_sanity_v0.4.json | validation | v0.4数值诊断、质量门控与主张边界 |
+| 2026-12-06 | generated visualization | artifacts/solver/topographic_swe2d_second_order_comparison_v0.4.png | visualization | 合成bathymetry、初始扰动和一/二阶最终二维场比较 |
+| 2026-12-06 | experiment synthesis | artifacts/solver/R029_second_order_topographic_swe2d_v0.4.md | findings | 方法、数值自检、耗散比较、限制和下一门槛 |
+| 2026-12-06 | direct validation | tests/test_topographic_shallow_water_2d.py; tests/test_topographic_second_order_artifacts.py | validation | 二阶静水、质量、配置、产物和主张边界测试 |
