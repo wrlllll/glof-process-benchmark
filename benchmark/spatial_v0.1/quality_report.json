@@ -1,0 +1,56 @@
+{
+  "all_quality_checks_passed": true,
+  "benchmark_id": "GLOF_SPATIAL_DYNAMICS_PILOT_V0_1",
+  "claim_boundary": {
+    "multimodal_model_evaluated": false,
+    "natural_site_generalization": false,
+    "physical_observation_truth": false,
+    "spatial_benchmark_protocol_pilot": true
+  },
+  "quality_checks": {
+    "all_cfl_values_within_target": true,
+    "all_input_and_image_hashes_verify": true,
+    "all_inputs_stop_at_prefix": true,
+    "all_splits_cover_both_speed_labels": true,
+    "all_volume_drifts_below_1e_12": true,
+    "each_family_stays_in_one_split": true,
+    "family_sets_are_disjoint": true,
+    "scenario_count_is_12": true
+  },
+  "scenario_count": 12,
+  "speed_band_label_counts": {
+    "test": {
+      "high": 1,
+      "low": 1
+    },
+    "train": {
+      "high": 4,
+      "low": 4
+    },
+    "validation": {
+      "high": 1,
+      "low": 1
+    }
+  },
+  "split_family_counts": {
+    "test": 1,
+    "train": 4,
+    "validation": 1
+  },
+  "split_scenario_counts": {
+    "test": 2,
+    "train": 8,
+    "validation": 2
+  },
+  "target_ranges": {
+    "future_maximum_absolute_surface_anomaly_m": [
+      0.005472953762447386,
+      0.01012850826539502
+    ],
+    "future_maximum_speed_m_s": [
+      0.012622017015049048,
+      0.02465130936813485
+    ]
+  },
+  "task_sample_count": 36
+}

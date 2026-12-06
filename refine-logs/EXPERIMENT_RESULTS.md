@@ -102,3 +102,17 @@
 - 明确规定先按场景切分再抽帧，目标默认隐藏，所有输出均为模拟而非观测真值。
 
 报告：`artifacts/solver/R030_spatiotemporal_field_bundle_v0.1.md`。
+
+## R031 — Spatial Dynamics Benchmark Pilot v0.1
+
+日期：2026-12-06
+
+- 6个源位置族、每族2个振幅，共12个二阶SWE2D合成场景；
+- 每个场景公开bathymetry和0—0.40s的9帧前缀，0.40—1.20s为预测区间；
+- 冻结未来最大速度、未来最大绝对水面扰动和未来速度分级3项任务，共36条样本；
+- train/validation/test按完整源位置族隔离为8/2/2场景，family集合无交集；
+- 每个split均覆盖low/high，输入不含未来数组，CFL/守恒/哈希等8项门控全部通过；
+- 透明前缀摘要测试基线：速度MAE 0.001303m/s，水面扰动MAE 0.000115m，速度分级Macro-F1 1.0；
+- 基线过强揭示当前单bathymetry、两振幅pilot偏易，不用于模型优越性或论文排名主张。
+
+数据卡：`benchmark/spatial_v0.1/DATA_CARD.md`。

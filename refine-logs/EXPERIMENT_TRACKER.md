@@ -32,4 +32,5 @@
 | R028 | M5 | 建立真实bathymetry网格接入契约与阻塞门控 | EPSG:32645＋凸包/距离门控IDW | Tsho Rolpa 2019实测6,651点 | 哈希、CRS、NoData、插值距离、垂直语义和solver readiness | MUST | DONE | 51×50网格、455有效格；来源哈希通过；垂直基准、岸线掩膜、相对零点和表面DSM拼接未闭合，保持solver_ready=false |
 | R029 | M5 | 降低带地形传播的数值耗散并保持静水平衡 | 自由水面/速度MUSCL＋hydrostatic reconstruction＋SSP-RK2 v0.4 | 120×60二维合成起伏湖底＋局部扰动 | lake-at-rest、质量、CFL、正性和一/二阶耗散比较 | MUST | DONE | 静水误差1.11e-16m、质量残差−1.29e-16；同算例二阶保留峰值0.00837m、一阶0.00295m；属于合成数值自检，不标物理验证或形式精度证明 |
 | R030 | M6 | 将二维求解网格封装为防泄漏的可评测时空场 | context/trajectory/targets三包＋manifest v0.1 | R029合成二阶地形算例31帧 | 单位、维度、形状、文件/数组哈希、质量、可见性和证据角色 | MUST | DONE | 31×60×120 h/u/v/eta轨迹；最大体积漂移3.86e-16；公开上下文、任务依赖轨迹、默认隐藏目标；模拟非观测语义明确 |
+| R031 | M6 | 冻结首个二维前缀—未来多模态Benchmark | Spatial Dynamics Pilot v0.1 | 6源位置族×2振幅＝12场景 | 场景族隔离、前缀截止、目标覆盖、CFL/守恒、哈希、基线和评测器 | MUST | DONE | 3任务36样本，8/2/2场景按4/1/1族隔离；8项门控通过；测试基线速度MAE0.001303m/s、分级F1=1，说明pilot偏易且只用于协议验证 |
 

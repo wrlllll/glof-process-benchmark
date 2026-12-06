@@ -1,0 +1,118 @@
+{
+  "benchmark_id": "GLOF_SPATIAL_DYNAMICS_PILOT_V0_1",
+  "data_scope": "synthetic_spatial_dynamics_protocol_pilot",
+  "forbidden_inputs": [
+    "any_state_after_prefix_end_s",
+    "future_maximum_speed_m_s",
+    "future_maximum_absolute_surface_anomaly_m",
+    "future_speed_band"
+  ],
+  "forecast_end_s": 1.2,
+  "limitations": [
+    "Twelve synthetic scenarios from one bathymetry family.",
+    "Validation and test contain one held-out source family each.",
+    "Targets are v0.4 solver outputs, not physical observations.",
+    "The pilot validates spatial task and leakage protocols, not model superiority."
+  ],
+  "prefix_end_s": 0.4,
+  "split_policy": {
+    "frame_rule": "Split complete trajectories before extracting frames.",
+    "group_key": "source_family_id",
+    "rule": "All amplitude variants of a source center stay in one split.",
+    "test_families": [
+      "FAMILY_F"
+    ],
+    "train_families": [
+      "FAMILY_A",
+      "FAMILY_B",
+      "FAMILY_C",
+      "FAMILY_D"
+    ],
+    "validation_families": [
+      "FAMILY_E"
+    ]
+  },
+  "tasks": [
+    {
+      "input_modalities": {
+        "array": [
+          "bed_elevation_m",
+          "prefix_time_s",
+          "prefix_surface_anomaly_m",
+          "prefix_speed_m_s"
+        ],
+        "image": "input card rendered only from bathymetry and prefix frames",
+        "structured": [
+          "grid_shape",
+          "prefix_end_s"
+        ]
+      },
+      "primary_metric": "mae_m_s",
+      "question": "Predict maximum speed after the observed prefix.",
+      "secondary_metrics": [
+        "rmse_m_s",
+        "r2"
+      ],
+      "target": "future_maximum_speed_m_s",
+      "target_unit": "m s-1",
+      "task_id": "ST1_FUTURE_MAX_SPEED",
+      "type": "nonnegative_regression"
+    },
+    {
+      "input_modalities": {
+        "array": [
+          "bed_elevation_m",
+          "prefix_time_s",
+          "prefix_surface_anomaly_m",
+          "prefix_speed_m_s"
+        ],
+        "image": "input card rendered only from bathymetry and prefix frames",
+        "structured": [
+          "grid_shape",
+          "prefix_end_s"
+        ]
+      },
+      "primary_metric": "mae_m",
+      "question": "Predict maximum absolute surface anomaly after the prefix.",
+      "secondary_metrics": [
+        "rmse_m",
+        "r2"
+      ],
+      "target": "future_maximum_absolute_surface_anomaly_m",
+      "target_unit": "m",
+      "task_id": "ST2_FUTURE_MAX_SURFACE_ANOMALY",
+      "type": "nonnegative_regression"
+    },
+    {
+      "input_modalities": {
+        "array": [
+          "bed_elevation_m",
+          "prefix_time_s",
+          "prefix_surface_anomaly_m",
+          "prefix_speed_m_s"
+        ],
+        "image": "input card rendered only from bathymetry and prefix frames",
+        "structured": [
+          "grid_shape",
+          "prefix_end_s"
+        ]
+      },
+      "labels": [
+        "low",
+        "high"
+      ],
+      "primary_metric": "macro_f1",
+      "question": "Classify future speed as low or high.",
+      "secondary_metrics": [
+        "accuracy",
+        "confusion_matrix"
+      ],
+      "target": "future_speed_band",
+      "task_id": "ST3_FUTURE_SPEED_BAND",
+      "threshold_m_s": 0.018,
+      "type": "binary_classification"
+    }
+  ],
+  "truth_role": "model_generated_not_observation",
+  "version": "0.1"
+}

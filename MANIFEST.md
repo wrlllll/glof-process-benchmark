@@ -208,3 +208,9 @@
 | 2026-12-06 | generated field bundle | artifacts/solver/field_bundle_v0.1/ | data/benchmark prototype | 公开初始上下文、任务依赖轨迹、默认隐藏空间目标及机器manifest |
 | 2026-12-06 | experiment synthesis | artifacts/solver/R030_spatiotemporal_field_bundle_v0.1.md | findings | 求解器—Benchmark桥接、防泄漏规则、质量结果和下一任务 |
 | 2026-12-06 | direct validation | tests/test_spatiotemporal_field.py; tests/test_spatiotemporal_field_artifacts.py | validation | 输出时间、形状、单位、哈希篡改、目标掩膜、可见性和主张边界测试 |
+| 2026-12-06 | direct implementation | src/glof_pipeline/spatial_benchmark.py | implementation/benchmark | 12个场景规格、二维前缀模拟、任务目标、分组策略和严格评分函数 |
+| 2026-12-06 | direct implementation | scripts/build_spatial_benchmark_v0_1.py | benchmark/data generation | 12场景、36样本、输入NPZ/PNG、质量、基线和JSONL一键构建 |
+| 2026-12-06 | direct implementation | scripts/evaluate_spatial_benchmark_predictions.py | evaluation | 三项空间任务的严格外部预测评分入口 |
+| 2026-12-06 | generated benchmark | benchmark/spatial_v0.1/ | benchmark/data | 3个二维前缀—未来任务、场景族隔离划分、12张输入卡、基线和质量报告 |
+| 2026-12-06 | experiment synthesis | artifacts/solver/R031_spatial_dynamics_benchmark_pilot_v0.1.md | findings | 空间任务结果、基线难度诊断和主张边界 |
+| 2026-12-06 | direct validation | tests/test_spatial_benchmark.py; tests/test_spatial_benchmark_artifacts.py | validation | 场景族隔离、前缀截止、目标覆盖、哈希、评分和主张边界测试 |

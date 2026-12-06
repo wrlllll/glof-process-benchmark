@@ -27,3 +27,22 @@ python scripts/evaluate_benchmark_predictions.py `
 ```
 
 预测文件每行至少包含 `sample_id` 和 `prediction`。首版是协议与数据接口 pilot，不是大规模训练集，也不代表跨湖泊泛化已经成立。
+
+## 空间动力学 pilot v0.1
+
+[GLOF Spatial Dynamics Pilot v0.1](spatial_v0.1/DATA_CARD.md)首次直接使用二维PDE网格场：
+
+- 12个合成场景、6个源位置族、3个前缀—未来任务、36条样本；
+- bathymetry＋0—0.40s前缀数组和五时刻PNG输入卡；
+- 预测0.40—1.20s未来最大速度、最大水面扰动和速度分级；
+- 按完整源位置族隔离train/validation/test，先切分轨迹再抽帧；
+- 公开输入不含未来状态，输入与图像哈希、CFL和体积漂移均通过门控；
+- 透明前缀摘要基线较强，说明当前pilot用于协议验证而非模型排名。
+
+```powershell
+python scripts/build_spatial_benchmark_v0_1.py
+python scripts/evaluate_spatial_benchmark_predictions.py `
+  --task-id ST1_FUTURE_MAX_SPEED `
+  --split test `
+  --predictions path/to/predictions.jsonl
+```

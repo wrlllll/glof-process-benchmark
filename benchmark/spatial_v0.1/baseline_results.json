@@ -1,0 +1,125 @@
+{
+  "baseline": "linear_prefix_summary_for_regression_and_train_threshold_for_classification",
+  "benchmark_id": "GLOF_SPATIAL_DYNAMICS_PILOT_V0_1",
+  "features": [
+    "intercept",
+    "prefix_max_abs_surface_anomaly",
+    "prefix_max_speed"
+  ],
+  "tasks": {
+    "ST1_FUTURE_MAX_SPEED": {
+      "coefficients": [
+        -0.000184632172023881,
+        -0.12037674803570675,
+        0.5276415825308592
+      ],
+      "splits": {
+        "test": {
+          "mae": 0.0013026908423588038,
+          "r2": 0.9293776007440088,
+          "rmse": 0.0013581299834707595,
+          "sample_count": 2,
+          "task_id": "ST1_FUTURE_MAX_SPEED"
+        },
+        "train": {
+          "mae": 2.0505860232082054e-05,
+          "r2": 0.9999777602494494,
+          "rmse": 2.3905837748896105e-05,
+          "sample_count": 8,
+          "task_id": "ST1_FUTURE_MAX_SPEED"
+        },
+        "validation": {
+          "mae": 0.0003979018218544534,
+          "r2": 0.9943840325722897,
+          "rmse": 0.00040981069899181905,
+          "sample_count": 2,
+          "task_id": "ST1_FUTURE_MAX_SPEED"
+        }
+      }
+    },
+    "ST2_FUTURE_MAX_SURFACE_ANOMALY": {
+      "coefficients": [
+        -1.6184344672309475e-05,
+        0.18606684784794444,
+        0.03651439961140573
+      ],
+      "splits": {
+        "test": {
+          "mae": 0.00011512452922752799,
+          "r2": 0.9970786834294965,
+          "rmse": 0.00011948550378055087,
+          "sample_count": 2,
+          "task_id": "ST2_FUTURE_MAX_SURFACE_ANOMALY"
+        },
+        "train": {
+          "mae": 3.0227615441434435e-05,
+          "r2": 0.9996749353731352,
+          "rmse": 3.990812123236343e-05,
+          "sample_count": 8,
+          "task_id": "ST2_FUTURE_MAX_SURFACE_ANOMALY"
+        },
+        "validation": {
+          "mae": 6.0455176108494164e-05,
+          "r2": 0.9992092563360393,
+          "rmse": 6.335531944801018e-05,
+          "sample_count": 2,
+          "task_id": "ST2_FUTURE_MAX_SURFACE_ANOMALY"
+        }
+      }
+    },
+    "ST3_FUTURE_SPEED_BAND": {
+      "prefix_max_speed_threshold_m_s": 0.041682026226092676,
+      "splits": {
+        "test": {
+          "accuracy": 1.0,
+          "confusion_matrix": {
+            "high": {
+              "high": 1,
+              "low": 0
+            },
+            "low": {
+              "high": 0,
+              "low": 1
+            }
+          },
+          "macro_f1": 1.0,
+          "sample_count": 2,
+          "task_id": "ST3_FUTURE_SPEED_BAND"
+        },
+        "train": {
+          "accuracy": 1.0,
+          "confusion_matrix": {
+            "high": {
+              "high": 4,
+              "low": 0
+            },
+            "low": {
+              "high": 0,
+              "low": 4
+            }
+          },
+          "macro_f1": 1.0,
+          "sample_count": 8,
+          "task_id": "ST3_FUTURE_SPEED_BAND"
+        },
+        "validation": {
+          "accuracy": 1.0,
+          "confusion_matrix": {
+            "high": {
+              "high": 1,
+              "low": 0
+            },
+            "low": {
+              "high": 0,
+              "low": 1
+            }
+          },
+          "macro_f1": 1.0,
+          "sample_count": 2,
+          "task_id": "ST3_FUTURE_SPEED_BAND"
+        }
+      },
+      "train_selection_accuracy": 1.0
+    }
+  }
+}

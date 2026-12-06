@@ -253,7 +253,7 @@ v0.1 协议 pilot 已完成，包含 3 个任务和 51 条任务样本。但其�
 | 降阶 P1—P4 | 经验关系和低维时间序列可连续运行 | 首版完成，但不是空间仿真 |
 | 过程可视化 | 191 帧同步查看器可运行 | 完成的是结果表达，不是 CFD |
 | 场景库 | 18 场景和临界搜索可复现 | pilot 完成 |
-| Benchmark | 3 个低维任务、51 条样本和评测器已建立；二维时空场数据契约已完成 | 协议 pilot 完成，首个空间任务待冻结 |
+| Benchmark | 3个低维任务＋3个二维前缀—未来任务；共51＋36条样本 | 两类协议pilot完成；空间pilot偏易，待多地形扩展 |
 | 高保真复核 | 9 个案例和结果契约已准备 | 外部实际运行数为 0 |
 | Tsho Rolpa | 测深、参考曲线、证据映射和50m相对网格契约已接入 | 垂直基准/岸线未闭合，solver_ready=false，场址运行尚未开始 |
 | 二维/三维空间物理仿真 | 平底v0.2评测、二阶静水保持地形v0.4和31帧时空场契约已完成 | 真实PDE网格场可运行；正式空间任务、真实bathymetry、湿干和独立验证待做 |
@@ -404,6 +404,8 @@ R024的独立案例门槛和R025的二维传播开发基线均已完成。当前
 - [R029 一阶—二阶二维场对比](artifacts/solver/topographic_swe2d_second_order_comparison_v0.4.png)
 - [R030 可评测时空场数据契约](artifacts/solver/R030_spatiotemporal_field_bundle_v0.1.md)
 - [R030 六时刻固定色标场](artifacts/solver/field_bundle_v0.1/synthetic_topographic_wave_v0_1_frame_strip.png)
+- [R031 空间动力学Benchmark数据卡](benchmark/spatial_v0.1/DATA_CARD.md)
+- [R031 空间任务总结](artifacts/solver/R031_spatial_dynamics_benchmark_pilot_v0.1.md)
 - [降阶 P0—P4 动态查看器](visualization/outputs/s4_counterfactual_process_viewer_v0.1.html)
 - [降阶全过程静态面板](visualization/outputs/s4_counterfactual_process_overview_v0.1.png)
 - [Tsho Rolpa 参考数据查看器](visualization/outputs/tsho_rolpa_reference_viewer_v0.1.html)

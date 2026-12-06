@@ -30,7 +30,8 @@
 - R028 已把Tsho Rolpa 6,651个实测点转换为带CRS、NoData和插值距离的50 m相对网格；因垂直基准和岸线未闭合，明确保持`solver_ready=false`；
 - R029 地形v0.4已完成：自由水面/速度MUSCL重构与SSP-RK2在保持静水平衡的同时显著减弱一阶耗散；合成算例静水误差1.11×10⁻¹⁶ m、质量残差−1.29×10⁻¹⁶；
 - R030 已将31帧、60×120的h/u/v/eta网格轨迹拆分为公开上下文、任务依赖轨迹和默认隐藏目标，单位、维度、哈希与模拟非观测语义齐全；
-- 当前自动测试 153/153 通过；R026是已知数据集冻结评测，R027/R029是合成地形数值自检，R028只完成真实数据接入契约，R030是Benchmark数据接口，均不提升为自然场址验证。
+- R031 首个空间动力学pilot已完成：12个二维场景、6个源位置族、3个前缀—未来任务和36条样本按完整轨迹族隔离；透明基线显示当前设计偏易，只用于协议验证；
+- 当前自动测试 162/162 通过；R026是已知数据集冻结评测，R027/R029是合成地形数值自检，R028只完成真实数据接入契约，R030/R031是Benchmark接口与pilot，均不提升为自然场址验证。
 
 ## 入口
 
@@ -52,6 +53,8 @@
 - [R029 一阶—二阶二维场对比](artifacts/solver/topographic_swe2d_second_order_comparison_v0.4.png)
 - [R030 可评测时空场数据契约](artifacts/solver/R030_spatiotemporal_field_bundle_v0.1.md)
 - [R030 六时刻固定色标场](artifacts/solver/field_bundle_v0.1/synthetic_topographic_wave_v0_1_frame_strip.png)
+- [R031 空间动力学Benchmark数据卡](benchmark/spatial_v0.1/DATA_CARD.md)
+- [R031 空间任务总结](artifacts/solver/R031_spatial_dynamics_benchmark_pilot_v0.1.md)
 - [项目总体说明](PROJECT_OVERVIEW.md)
 - [总体规划与当前进度](PROJECT_ROADMAP.md)
 - [完整工作区导航](WORKSPACE.md)
@@ -128,6 +131,7 @@ python scripts/run_topographic_swe2d_sanity.py
 python scripts/build_tsho_bathymetry_intake.py
 python scripts/run_topographic_swe2d_v0_4_sanity.py
 python scripts/build_spatiotemporal_field_bundle_v0_1.py
+python scripts/build_spatial_benchmark_v0_1.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```
