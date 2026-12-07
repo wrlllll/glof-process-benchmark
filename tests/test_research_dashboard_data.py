@@ -1,0 +1,49 @@
+import importlib.util
+import json
+import unittest
+from pathlib import Path
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SCRIPT_PATH = REPO_ROOT / "scripts" / "build_research_dashboard_data.py"
+
+
+def load_builder():
+    spec = importlib.util.spec_from_file_location("research_dashboard_builder", SCRIPT_PATH)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
+
+
+class ResearchDashboardDataTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.builder = load_builder()
+
+    def test_process_chain_is_complete_and_ordered(self):
+        rows = self.builder.process_stage_rows()
+        self.assertEqual([row["stage"] for row in rows], ["P0", "P1", "P2", "P3", "P4"])
+        self.assertTrue(all(row["question"] and row["limitation"] for row in rows))
+
+    def test_research_content_has_contributions(self):
+        rows = self.builder.research_content_rows()
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(rows[0]["title"], "全过程知识表示与场景构建")
+        self.assertTrue(all(row["contribution"] and row["deliverable"] for row in rows))
+
+    def test_simulation_catalog_exposes_three_viewers(self):
+        rows = self.builder.simulation_rows()
+        self.assertEqual({row["id"] for row in rows}, {"process", "pde", "reference"})
+        self.assertEqual(next(row for row in rows if row["id"] == "process")["frames"], "191帧")
+
+    def test_generated_snapshot_contains_research_queries(self):
+        self.assertEqual(self.builder.main(), 0)
+        snapshot = json.loads(self.builder.OUTPUT_PATH.read_text(encoding="utf-8"))
+        for query_id in ("process_stages", "research_content", "simulations", "r033", "r034"):
+            self.assertIn(query_id, snapshot["queries"])
+        self.assertEqual(snapshot["buildStatus"], "creating")
+
+
+if __name__ == "__main__":
+    unittest.main()

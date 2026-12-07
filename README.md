@@ -38,6 +38,8 @@
 
 ## 入口
 
+- [研究展示前端源码](frontend/research-dashboard/README.md)：按“研究总览—全过程仿真—研究内容—评测证据”浏览本项目；
+- [研究展示前端构建产物](frontend/research-dashboard/dist/index.html)：包含 P0—P4、二维地形场与 Tsho Rolpa 三种交互查看器；
 - [当前研究路线：空间物理仿真、Benchmark 与多模态模型](RESEARCH_ROUTE_CURRENT.md)
 - [P0—P4 阶段级验证协议](artifacts/validation/R023_stagewise_validation_protocol_v0.1.md)
 - [P0—P4 验证证据矩阵](artifacts/validation/P0_P4_validation_evidence_matrix_v0.1.csv)
@@ -103,6 +105,14 @@
 - [核心论文精读与过程矩阵](outputs/研究内容1_核心论文精读与过程矩阵_v0.1.md)
 
 ## 快速校验
+
+启动研究展示前端：
+
+```powershell
+python scripts/serve_research_dashboard.py
+```
+
+浏览器访问 `http://127.0.0.1:4173/`。页面里的仿真结果均保留“模型生成/参考数据”边界，不作为自然场址真值。
 
 ```powershell
 python scripts/validate_s1.py
