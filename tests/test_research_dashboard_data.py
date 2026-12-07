@@ -44,6 +44,20 @@ class ResearchDashboardDataTests(unittest.TestCase):
             self.assertIn(query_id, snapshot["queries"])
         self.assertEqual(snapshot["buildStatus"], "creating")
 
+    def test_simulation_viewers_are_embedded_instead_of_downloaded(self):
+        dashboard_source = (
+            REPO_ROOT
+            / "frontend"
+            / "research-dashboard"
+            / "src"
+            / "content"
+            / "dashboard"
+            / "DashboardContent.jsx"
+        ).read_text(encoding="utf-8")
+        self.assertEqual(dashboard_source.count(".html?raw"), 3)
+        self.assertIn("srcDoc={simulationAssets[selected.id]}", dashboard_source)
+        self.assertNotIn("src={simulationAssets[selected.id]}", dashboard_source)
+
 
 if __name__ == "__main__":
     unittest.main()

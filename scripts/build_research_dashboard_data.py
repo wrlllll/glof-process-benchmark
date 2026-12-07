@@ -211,7 +211,12 @@ def main() -> int:
     tasks = read_tasks()
     statuses = Counter(row["status"] for row in tasks)
     generated_at = datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(timespec="seconds")
-    build_status = "complete" if "--complete" in sys.argv[1:] else "creating"
+    if "--complete" in sys.argv[1:]:
+        build_status = "complete"
+    elif "--updating" in sys.argv[1:]:
+        build_status = "updating"
+    else:
+        build_status = "creating"
     snapshot = {
         "id": "glof-research-workbench",
         "title": "GLOF 研究工作台",

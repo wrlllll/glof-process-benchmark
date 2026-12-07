@@ -12,9 +12,9 @@ import {
 import processOverview from "../assets/process-overview.png";
 import topographicComparison from "../assets/topographic-comparison.png";
 import rasterAblation from "../assets/raster-ablation.png";
-import processViewer from "../assets/process-viewer.html";
-import topographicViewer from "../assets/topographic-viewer.html";
-import tshoRolpaViewer from "../assets/tsho-rolpa-viewer.html";
+import processViewer from "../assets/process-viewer.html?raw";
+import topographicViewer from "../assets/topographic-viewer.html?raw";
+import tshoRolpaViewer from "../assets/tsho-rolpa-viewer.html?raw";
 import "./dashboard.css";
 
 const tabs = [
@@ -124,7 +124,7 @@ function SimulationWorkspace({ rows }) {
         <div><span>{selected.kind} · {selected.frames}</span><h2>{selected.title}</h2></div>
         <p>{selected.coverage}</p>
       </div>
-      <iframe key={selected.id} src={simulationAssets[selected.id]} title={selected.title}
+      <iframe key={selected.id} srcDoc={simulationAssets[selected.id]} title={selected.title}
         loading="eager" allowFullScreen />
       <div className="simulation-caption"><p><strong>你在观察：</strong>{selected.meaning}</p>
         <p><strong>解释边界：</strong>{selected.boundary}</p></div>
