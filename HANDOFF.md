@@ -358,4 +358,3 @@ python scripts/serve_research_dashboard.py
 下一阶段的唯一物理目标是：
 
 > 将参数化移动质量体以经过推导和验证的方式接入SWE2D，使涌浪由求解器产生，而不是由动画代理；完成后冻结P0—P4底座，转向Benchmark和多模态模型诊断。
-
