@@ -38,6 +38,7 @@
 
 ## 入口
 
+- [新会话开发交接](HANDOFF.md)：当前范围冻结、已有资产、唯一优先断点、R035下一步和科学边界；
 - [当前全部工作总结](CURRENT_WORK_SUMMARY.md)：集中说明已完成工作、定量结果、四类可视化、科学边界和下一步优先级；
 - [研究展示前端源码](frontend/research-dashboard/README.md)：按“研究总览—全过程仿真—研究内容—评测证据”浏览本项目；
 - [研究展示前端构建产物](frontend/research-dashboard/dist/index.html)：包含质量体入湖、P0—P4、二维地形场与 Tsho Rolpa 四种交互查看器；

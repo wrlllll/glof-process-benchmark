@@ -4,6 +4,7 @@
 
 | Timestamp | Skill | File | Stage | Description |
 |-----------|-------|------|-------|-------------|
+| 2026-12-07 | direct synthesis | HANDOFF.md | documentation | 新会话交接：范围收敛、资产分类、R035下一步、冻结项与科学边界 |
 | 2026-12-07 | direct synthesis | CURRENT_WORK_SUMMARY.md | documentation | 当前全部工作的统一总结：完成度、定量结果、可视化、科学边界与下一步路线 |
 | 2026-11-27 12:00 | /experiment-plan | refine-logs/EXPERIMENT_PLAN_20261127_120020.md | implementation | 研究内容一分阶段执行与实验计划 |
 | 2026-11-27 12:00 | /experiment-plan | refine-logs/EXPERIMENT_PLAN.md | implementation | latest copy |
