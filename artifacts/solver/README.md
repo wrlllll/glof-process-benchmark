@@ -22,6 +22,7 @@
 - [R030 时空场 manifest](field_bundle_v0.1/synthetic_topographic_wave_v0_1_manifest.json)
 - [R030 六时刻固定色标场](field_bundle_v0.1/synthetic_topographic_wave_v0_1_frame_strip.png)
 - [R030 派生空间指标诊断图](field_bundle_v0.1/synthetic_topographic_wave_v0_1_quicklook.png)
+- [R034 训练地形扩充与原始栅格遮蔽](R034_training_expansion_and_raster_masking_v0.2.md)
 - [H45/V03 网格收敛矩阵](swe2d_convergence_v0.2.json)
 - [实测—模拟过程线](bullard_h45_v03_timeseries_v0.2.png)
 - [多方法振幅比较](bullard_amplitude_comparison_v0.2.png)

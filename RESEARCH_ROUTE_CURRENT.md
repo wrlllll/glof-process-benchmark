@@ -253,7 +253,7 @@ v0.1 协议 pilot 已完成，包含 3 个任务和 51 条任务样本。但其�
 | 降阶 P1—P4 | 经验关系和低维时间序列可连续运行 | 首版完成，但不是空间仿真 |
 | 过程可视化 | 191 帧同步查看器可运行 | 完成的是结果表达，不是 CFD |
 | 场景库 | 18 场景和临界搜索可复现 | pilot 完成 |
-| Benchmark | 3个低维任务＋两版二维前缀—未来任务；v0.2含32场景/96样本及四级捷径消融 | 跨合成地形协议与透明消融完成；图像遮蔽/真实地形待做 |
+| Benchmark | 3个低维任务＋两版二维前缀—未来任务；v0.2含32场景/96样本、6类扩充训练地形及两轮捷径消融 | 原始栅格审计完成；早截止反事实/真实地形待做 |
 | 高保真复核 | 9 个案例和结果契约已准备 | 外部实际运行数为 0 |
 | Tsho Rolpa | 测深、参考曲线、证据映射和50m相对网格契约已接入 | 垂直基准/岸线未闭合，solver_ready=false，场址运行尚未开始 |
 | 二维/三维空间物理仿真 | 平底v0.2评测、二阶静水保持地形v0.4和31帧时空场契约已完成 | 真实PDE网格场可运行；正式空间任务、真实bathymetry、湿干和独立验证待做 |
@@ -409,6 +409,7 @@ R024的独立案例门槛和R025的二维传播开发基线均已完成。当前
 - [R032 跨bathymetry空间Benchmark数据卡](benchmark/spatial_v0.2/DATA_CARD.md)
 - [R032 扩难总结](artifacts/solver/R032_cross_bathymetry_spatial_benchmark_v0.2.md)
 - [R033 空间模态与捷径消融](benchmark/spatial_v0.2/ABLATION.md)
+- [R034 训练地形扩充与原始栅格遮蔽](benchmark/spatial_v0.2/RASTER_ABLATION.md)
 - [降阶 P0—P4 动态查看器](visualization/outputs/s4_counterfactual_process_viewer_v0.1.html)
 - [降阶全过程静态面板](visualization/outputs/s4_counterfactual_process_overview_v0.1.png)
 - [Tsho Rolpa 参考数据查看器](visualization/outputs/tsho_rolpa_reference_viewer_v0.1.html)

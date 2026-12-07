@@ -225,3 +225,8 @@
 | 2026-12-07 | generated results | benchmark/spatial_v0.2/ablation_results.json; benchmark/spatial_v0.2/ablation_overview.png | results/visualization | 常数、全局、源区几何和完整空间特征对照 |
 | 2026-12-07 | experiment synthesis | benchmark/spatial_v0.2/ABLATION.md; artifacts/solver/R033_spatial_modality_ablation_v0.2.md | findings | 空间增益、过拟合、主张边界和下一步 |
 | 2026-12-07 | direct validation | tests/test_spatial_ablation.py; tests/test_spatial_ablation_artifacts.py | validation | 特征、分组正则、源区增益、完整空间回归退化和声明边界测试 |
+| 2026-12-07 | ablation-planner + direct implementation | src/glof_pipeline/spatial_raster_ablation.py; scripts/run_spatial_raster_ablation_v0_2.py | experiment/evaluation | 训练地形扩充、低分辨率原始栅格和四组同接口通道遮蔽 |
+| 2026-12-07 | generated training expansion | benchmark/spatial_v0.2/training_expansion/ | benchmark/data | 4类新增训练地形、32个前缀NPZ、内容哈希和8项质量检查 |
+| 2026-12-07 | generated results | benchmark/spatial_v0.2/raster_ablation_results.json; benchmark/spatial_v0.2/raster_ablation_overview.png | results/visualization | 完整、无bathymetry、无动态和仅末帧原始栅格对照 |
+| 2026-12-07 | experiment synthesis | benchmark/spatial_v0.2/RASTER_ABLATION_PLAN.md; benchmark/spatial_v0.2/RASTER_ABLATION.md; artifacts/solver/R034_training_expansion_and_raster_masking_v0.2.md | plan/findings | 冻结消融问题、负结果、主张边界和早截止反事实门槛 |
+| 2026-12-07 | direct validation | tests/test_spatial_raster_ablation.py; tests/test_spatial_raster_ablation_artifacts.py | validation | 新地形、块平均、遮蔽接口、哈希、划分和负结果回归测试 |

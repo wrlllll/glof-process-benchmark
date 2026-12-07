@@ -60,3 +60,9 @@ python scripts/build_spatial_benchmark_v0_2.py
 ```
 
 v0.2的[模态与捷径消融](spatial_v0.2/ABLATION.md)比较常数、全局摘要、源区几何和完整工程空间特征：源区几何显著改善到达时刻，但高维bathymetry统计在小样本下使回归变差，因此后续需要增加地形族而非单纯堆特征。
+
+R034进一步把训练扩到6类、48场景，并完成[原始栅格遮蔽](spatial_v0.2/RASTER_ABLATION.md)：动态通道必要，但遮蔽bathymetry或只保留末帧几乎不恶化。该负结果说明下一步应先构造更早prefix与下游地形成对反事实，不宜直接运行大模型。
+
+```powershell
+python scripts/run_spatial_raster_ablation_v0_2.py
+```

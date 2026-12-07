@@ -107,6 +107,30 @@ def terrain_bed(
             + 0.30 * np.exp(-((x - 3.95) ** 2) / 0.11)
             + 0.25 * np.exp(-((x - 4.85) ** 2) / 0.09)
         )
+    if terrain_family_id == "TERRAIN_E":
+        transverse_gap = 1.0 - 0.70 * np.exp(-((y - 0.75) ** 2) / 0.18)
+        return (
+            0.18 * np.exp(-((x - 2.75) ** 2 + (y - 2.05) ** 2) / 0.62)
+            + 0.38 * transverse_gap * np.exp(-((x - 4.30) ** 2) / 0.13)
+        )
+    if terrain_family_id == "TERRAIN_F":
+        curved_center = 4.10 + 0.22 * np.sin(1.8 * (y - 1.5))
+        return (
+            0.16 * np.exp(-((x - 2.55) ** 2 + (y - 0.70) ** 2) / 0.48)
+            + 0.33 * np.exp(-((x - curved_center) ** 2) / 0.14)
+        )
+    if terrain_family_id == "TERRAIN_G":
+        return (
+            0.17 * np.exp(-((x - 2.75) ** 2 + (y - 0.75) ** 2) / 0.40)
+            + 0.21 * np.exp(-((x - 3.25) ** 2 + (y - 2.20) ** 2) / 0.42)
+            + 0.31 * np.exp(-((x - 4.55) ** 2) / 0.16)
+        )
+    if terrain_family_id == "TERRAIN_H":
+        upper_gap = 1.0 - 0.62 * np.exp(-((y - 2.25) ** 2) / 0.16)
+        return (
+            0.20 * np.exp(-((x - 3.10) ** 2 + (y - 1.45) ** 2) / 0.82)
+            + 0.36 * upper_gap * np.exp(-((x - 4.65) ** 2) / 0.11)
+        )
     raise ValueError(f"Unknown terrain family: {terrain_family_id}")
 
 

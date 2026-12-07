@@ -1,0 +1,839 @@
+{
+  "ablations": {
+    "full_raster": {
+      "feature_count": 108,
+      "nonconstant_feature_count": 98,
+      "tasks": {
+        "SV2_T1_FAR_FIELD_PEAK": {
+          "group_selection_trials": [
+            {
+              "mean_group_loss": 0.043535888775069975,
+              "regularization": 0.01
+            },
+            {
+              "mean_group_loss": 0.038494434059129785,
+              "regularization": 0.1
+            },
+            {
+              "mean_group_loss": 0.028407449040701072,
+              "regularization": 1.0
+            },
+            {
+              "mean_group_loss": 0.025728718350705063,
+              "regularization": 10.0
+            },
+            {
+              "mean_group_loss": 0.04786592929367278,
+              "regularization": 100.0
+            },
+            {
+              "mean_group_loss": 0.1285843149459178,
+              "regularization": 1000.0
+            }
+          ],
+          "selected_regularization": 10.0,
+          "splits": {
+            "expanded_train": {
+              "mae": 0.00011694097568792226,
+              "r2": 0.9958677762062493,
+              "rmse": 0.0001487919408887663,
+              "sample_count": 48,
+              "task_id": "SV2_T1_FAR_FIELD_PEAK"
+            },
+            "test": {
+              "mae": 0.0001954558964723396,
+              "r2": 0.9896862909655191,
+              "rmse": 0.0002362090882553087,
+              "sample_count": 8,
+              "task_id": "SV2_T1_FAR_FIELD_PEAK"
+            },
+            "validation": {
+              "mae": 0.00038383116252784286,
+              "r2": 0.9651211521442878,
+              "rmse": 0.0004094120693504559,
+              "sample_count": 8,
+              "task_id": "SV2_T1_FAR_FIELD_PEAK"
+            }
+          }
+        },
+        "SV2_T2_FAR_FIELD_ARRIVAL": {
+          "group_selection_trials": [
+            {
+              "mean_group_loss": 0.18428759610277645,
+              "regularization": 0.01
+            },
+            {
+              "mean_group_loss": 0.13030493325749246,
+              "regularization": 0.1
+            },
+            {
+              "mean_group_loss": 0.11715424986850703,
+              "regularization": 1.0
+            },
+            {
+              "mean_group_loss": 0.10712833238718515,
+              "regularization": 10.0
+            },
+            {
+              "mean_group_loss": 0.11677266122963648,
+              "regularization": 100.0
+            },
+            {
+              "mean_group_loss": 0.16957080303981772,
+              "regularization": 1000.0
+            }
+          ],
+          "selected_regularization": 10.0,
+          "splits": {
+            "expanded_train": {
+              "mae": 0.04297756774543856,
+              "r2": 0.9193453066025863,
+              "rmse": 0.05000768022428105,
+              "sample_count": 48,
+              "task_id": "SV2_T2_FAR_FIELD_ARRIVAL"
+            },
+            "test": {
+              "mae": 0.05282355601536812,
+              "r2": 0.812888208255182,
+              "rmse": 0.07314525135101656,
+              "sample_count": 8,
+              "task_id": "SV2_T2_FAR_FIELD_ARRIVAL"
+            },
+            "validation": {
+              "mae": 0.059773215785058856,
+              "r2": 0.7219582840797947,
+              "rmse": 0.07658291222715308,
+              "sample_count": 8,
+              "task_id": "SV2_T2_FAR_FIELD_ARRIVAL"
+            }
+          }
+        },
+        "SV2_T3_TRANSMISSION_BAND": {
+          "group_selection_trials": [
+            {
+              "mean_group_loss": 0.08333333333333333,
+              "regularization": 0.01
+            },
+            {
+              "mean_group_loss": 0.0,
+              "regularization": 0.1
+            },
+            {
+              "mean_group_loss": 0.0,
+              "regularization": 1.0
+            },
+            {
+              "mean_group_loss": 0.0,
+              "regularization": 10.0
+            },
+            {
+              "mean_group_loss": 0.0,
+              "regularization": 100.0
+            },
+            {
+              "mean_group_loss": 0.125,
+              "regularization": 1000.0
+            }
+          ],
+          "selected_regularization": 0.1,
+          "splits": {
+            "expanded_train": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "high": {
+                  "high": 24,
+                  "low": 0
+                },
+                "low": {
+                  "high": 0,
+                  "low": 24
+                }
+              },
+              "macro_f1": 1.0,
+              "sample_count": 48,
+              "task_id": "SV2_T3_TRANSMISSION_BAND"
+            },
+            "test": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "high": {
+                  "high": 4,
+                  "low": 0
+                },
+                "low": {
+                  "high": 0,
+                  "low": 4
+                }
+              },
+              "macro_f1": 1.0,
+              "sample_count": 8,
+              "task_id": "SV2_T3_TRANSMISSION_BAND"
+            },
+            "validation": {
+              "accuracy": 0.75,
+              "confusion_matrix": {
+                "high": {
+                  "high": 2,
+                  "low": 0
+                },
+                "low": {
+                  "high": 2,
+                  "low": 4
+                }
+              },
+              "macro_f1": 0.7333333333333334,
+              "sample_count": 8,
+              "task_id": "SV2_T3_TRANSMISSION_BAND"
+            }
+          }
+        }
+      }
+    },
+    "last_frame_only": {
+      "feature_count": 108,
+      "nonconstant_feature_count": 54,
+      "tasks": {
+        "SV2_T1_FAR_FIELD_PEAK": {
+          "group_selection_trials": [
+            {
+              "mean_group_loss": 0.04847643618340458,
+              "regularization": 0.01
+            },
+            {
+              "mean_group_loss": 0.041440179672856375,
+              "regularization": 0.1
+            },
+            {
+              "mean_group_loss": 0.026947740646381394,
+              "regularization": 1.0
+            },
+            {
+              "mean_group_loss": 0.02665984584664477,
+              "regularization": 10.0
+            },
+            {
+              "mean_group_loss": 0.05521524102248262,
+              "regularization": 100.0
+            },
+            {
+              "mean_group_loss": 0.15248423509907136,
+              "regularization": 1000.0
+            }
+          ],
+          "selected_regularization": 10.0,
+          "splits": {
+            "expanded_train": {
+              "mae": 0.00013029093939538106,
+              "r2": 0.9950871644214578,
+              "rmse": 0.00016223838205147923,
+              "sample_count": 48,
+              "task_id": "SV2_T1_FAR_FIELD_PEAK"
+            },
+            "test": {
+              "mae": 0.000208613148128862,
+              "r2": 0.9887949903742244,
+              "rmse": 0.0002462041010195946,
+              "sample_count": 8,
+              "task_id": "SV2_T1_FAR_FIELD_PEAK"
+            },
+            "validation": {
+              "mae": 0.00039858932292855084,
+              "r2": 0.9635529257486737,
+              "rmse": 0.000418514887949342,
+              "sample_count": 8,
+              "task_id": "SV2_T1_FAR_FIELD_PEAK"
+            }
+          }
+        },
+        "SV2_T2_FAR_FIELD_ARRIVAL": {
+          "group_selection_trials": [
+            {
+              "mean_group_loss": 0.15709538558975913,
+              "regularization": 0.01
+            },
+            {
+              "mean_group_loss": 0.14472490301085675,
+              "regularization": 0.1
+            },
+            {
+              "mean_group_loss": 0.1162395769798591,
+              "regularization": 1.0
+            },
+            {
+              "mean_group_loss": 0.11314476672561413,
+              "regularization": 10.0
+            },
+            {
+              "mean_group_loss": 0.12455588030675398,
+              "regularization": 100.0
+            },
+            {
+              "mean_group_loss": 0.21755183236831996,
+              "regularization": 1000.0
+            }
+          ],
+          "selected_regularization": 10.0,
+          "splits": {
+            "expanded_train": {
+              "mae": 0.04473421621690223,
+              "r2": 0.912147112712864,
+              "rmse": 0.052191515296192204,
+              "sample_count": 48,
+              "task_id": "SV2_T2_FAR_FIELD_ARRIVAL"
+            },
+            "test": {
+              "mae": 0.05356508791614974,
+              "r2": 0.8050307108252975,
+              "rmse": 0.07466527380475578,
+              "sample_count": 8,
+              "task_id": "SV2_T2_FAR_FIELD_ARRIVAL"
+            },
+            "validation": {
+              "mae": 0.06287847238961003,
+              "r2": 0.6802835983448312,
+              "rmse": 0.08212196933472624,
+              "sample_count": 8,
+              "task_id": "SV2_T2_FAR_FIELD_ARRIVAL"
+            }
+          }
+        },
+        "SV2_T3_TRANSMISSION_BAND": {
+          "group_selection_trials": [
+            {
+              "mean_group_loss": 0.08333333333333333,
+              "regularization": 0.01
+            },
+            {
+              "mean_group_loss": 0.0,
+              "regularization": 0.1
+            },
+            {
+              "mean_group_loss": 0.0,
+              "regularization": 1.0
+            },
+            {
+              "mean_group_loss": 0.0,
+              "regularization": 10.0
+            },
+            {
+              "mean_group_loss": 0.125,
+              "regularization": 100.0
+            },
+            {
+              "mean_group_loss": 0.125,
+              "regularization": 1000.0
+            }
+          ],
+          "selected_regularization": 0.1,
+          "splits": {
+            "expanded_train": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "high": {
+                  "high": 24,
+                  "low": 0
+                },
+                "low": {
+                  "high": 0,
+                  "low": 24
+                }
+              },
+              "macro_f1": 1.0,
+              "sample_count": 48,
+              "task_id": "SV2_T3_TRANSMISSION_BAND"
+            },
+            "test": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "high": {
+                  "high": 4,
+                  "low": 0
+                },
+                "low": {
+                  "high": 0,
+                  "low": 4
+                }
+              },
+              "macro_f1": 1.0,
+              "sample_count": 8,
+              "task_id": "SV2_T3_TRANSMISSION_BAND"
+            },
+            "validation": {
+              "accuracy": 0.75,
+              "confusion_matrix": {
+                "high": {
+                  "high": 2,
+                  "low": 0
+                },
+                "low": {
+                  "high": 2,
+                  "low": 4
+                }
+              },
+              "macro_f1": 0.7333333333333334,
+              "sample_count": 8,
+              "task_id": "SV2_T3_TRANSMISSION_BAND"
+            }
+          }
+        }
+      }
+    },
+    "no_bathymetry": {
+      "feature_count": 108,
+      "nonconstant_feature_count": 80,
+      "tasks": {
+        "SV2_T1_FAR_FIELD_PEAK": {
+          "group_selection_trials": [
+            {
+              "mean_group_loss": 0.03379879757463728,
+              "regularization": 0.01
+            },
+            {
+              "mean_group_loss": 0.02421549780122703,
+              "regularization": 0.1
+            },
+            {
+              "mean_group_loss": 0.022424223297544333,
+              "regularization": 1.0
+            },
+            {
+              "mean_group_loss": 0.024370971694956906,
+              "regularization": 10.0
+            },
+            {
+              "mean_group_loss": 0.04816968110502501,
+              "regularization": 100.0
+            },
+            {
+              "mean_group_loss": 0.12859464640244145,
+              "regularization": 1000.0
+            }
+          ],
+          "selected_regularization": 1.0,
+          "splits": {
+            "expanded_train": {
+              "mae": 0.00011318967235998945,
+              "r2": 0.9954949792769364,
+              "rmse": 0.0001553588108436378,
+              "sample_count": 48,
+              "task_id": "SV2_T1_FAR_FIELD_PEAK"
+            },
+            "test": {
+              "mae": 0.0001958657672295004,
+              "r2": 0.9908147531329466,
+              "rmse": 0.000222912581964187,
+              "sample_count": 8,
+              "task_id": "SV2_T1_FAR_FIELD_PEAK"
+            },
+            "validation": {
+              "mae": 0.0004941110181031654,
+              "r2": 0.9421812234073719,
+              "rmse": 0.0005271254989897843,
+              "sample_count": 8,
+              "task_id": "SV2_T1_FAR_FIELD_PEAK"
+            }
+          }
+        },
+        "SV2_T2_FAR_FIELD_ARRIVAL": {
+          "group_selection_trials": [
+            {
+              "mean_group_loss": 0.24009293279177513,
+              "regularization": 0.01
+            },
+            {
+              "mean_group_loss": 0.11138765329736511,
+              "regularization": 0.1
+            },
+            {
+              "mean_group_loss": 0.10160594390705524,
+              "regularization": 1.0
+            },
+            {
+              "mean_group_loss": 0.09625407800023954,
+              "regularization": 10.0
+            },
+            {
+              "mean_group_loss": 0.11648475916377322,
+              "regularization": 100.0
+            },
+            {
+              "mean_group_loss": 0.16976571470289695,
+              "regularization": 1000.0
+            }
+          ],
+          "selected_regularization": 10.0,
+          "splits": {
+            "expanded_train": {
+              "mae": 0.04562829418075997,
+              "r2": 0.8995771473121219,
+              "rmse": 0.055800509392627304,
+              "sample_count": 48,
+              "task_id": "SV2_T2_FAR_FIELD_ARRIVAL"
+            },
+            "test": {
+              "mae": 0.0461901739703028,
+              "r2": 0.8647402192224085,
+              "rmse": 0.06218990558450187,
+              "sample_count": 8,
+              "task_id": "SV2_T2_FAR_FIELD_ARRIVAL"
+            },
+            "validation": {
+              "mae": 0.0604743669641013,
+              "r2": 0.7135338230083685,
+              "rmse": 0.0777344577450517,
+              "sample_count": 8,
+              "task_id": "SV2_T2_FAR_FIELD_ARRIVAL"
+            }
+          }
+        },
+        "SV2_T3_TRANSMISSION_BAND": {
+          "group_selection_trials": [
+            {
+              "mean_group_loss": 0.041666666666666664,
+              "regularization": 0.01
+            },
+            {
+              "mean_group_loss": 0.0,
+              "regularization": 0.1
+            },
+            {
+              "mean_group_loss": 0.0,
+              "regularization": 1.0
+            },
+            {
+              "mean_group_loss": 0.0,
+              "regularization": 10.0
+            },
+            {
+              "mean_group_loss": 0.0,
+              "regularization": 100.0
+            },
+            {
+              "mean_group_loss": 0.125,
+              "regularization": 1000.0
+            }
+          ],
+          "selected_regularization": 0.1,
+          "splits": {
+            "expanded_train": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "high": {
+                  "high": 24,
+                  "low": 0
+                },
+                "low": {
+                  "high": 0,
+                  "low": 24
+                }
+              },
+              "macro_f1": 1.0,
+              "sample_count": 48,
+              "task_id": "SV2_T3_TRANSMISSION_BAND"
+            },
+            "test": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "high": {
+                  "high": 4,
+                  "low": 0
+                },
+                "low": {
+                  "high": 0,
+                  "low": 4
+                }
+              },
+              "macro_f1": 1.0,
+              "sample_count": 8,
+              "task_id": "SV2_T3_TRANSMISSION_BAND"
+            },
+            "validation": {
+              "accuracy": 0.75,
+              "confusion_matrix": {
+                "high": {
+                  "high": 2,
+                  "low": 0
+                },
+                "low": {
+                  "high": 2,
+                  "low": 4
+                }
+              },
+              "macro_f1": 0.7333333333333334,
+              "sample_count": 8,
+              "task_id": "SV2_T3_TRANSMISSION_BAND"
+            }
+          }
+        }
+      }
+    },
+    "no_dynamics": {
+      "feature_count": 108,
+      "nonconstant_feature_count": 18,
+      "tasks": {
+        "SV2_T1_FAR_FIELD_PEAK": {
+          "group_selection_trials": [
+            {
+              "mean_group_loss": 0.22902414701178586,
+              "regularization": 0.01
+            },
+            {
+              "mean_group_loss": 0.22902457536218293,
+              "regularization": 0.1
+            },
+            {
+              "mean_group_loss": 0.22902882586875403,
+              "regularization": 1.0
+            },
+            {
+              "mean_group_loss": 0.2290681995257262,
+              "regularization": 10.0
+            },
+            {
+              "mean_group_loss": 0.22927389192691902,
+              "regularization": 100.0
+            },
+            {
+              "mean_group_loss": 0.22973060406883636,
+              "regularization": 1000.0
+            }
+          ],
+          "selected_regularization": 0.01,
+          "splits": {
+            "expanded_train": {
+              "mae": 0.0018373390275956275,
+              "r2": 0.002042972144748023,
+              "rmse": 0.0023122959169082483,
+              "sample_count": 48,
+              "task_id": "SV2_T1_FAR_FIELD_PEAK"
+            },
+            "test": {
+              "mae": 0.0018839295397956688,
+              "r2": -0.013340497594241274,
+              "rmse": 0.0023413528342107193,
+              "sample_count": 8,
+              "task_id": "SV2_T1_FAR_FIELD_PEAK"
+            },
+            "validation": {
+              "mae": 0.0018221243678101648,
+              "r2": -0.03060173770418828,
+              "rmse": 0.002225486741628507,
+              "sample_count": 8,
+              "task_id": "SV2_T1_FAR_FIELD_PEAK"
+            }
+          }
+        },
+        "SV2_T2_FAR_FIELD_ARRIVAL": {
+          "group_selection_trials": [
+            {
+              "mean_group_loss": 0.3354166666666667,
+              "regularization": 0.01
+            },
+            {
+              "mean_group_loss": 0.3354166666666667,
+              "regularization": 0.1
+            },
+            {
+              "mean_group_loss": 0.3354166666666667,
+              "regularization": 1.0
+            },
+            {
+              "mean_group_loss": 0.3354166666666667,
+              "regularization": 10.0
+            },
+            {
+              "mean_group_loss": 0.3354166666666667,
+              "regularization": 100.0
+            },
+            {
+              "mean_group_loss": 0.3354166666666667,
+              "regularization": 1000.0
+            }
+          ],
+          "selected_regularization": 0.01,
+          "splits": {
+            "expanded_train": {
+              "mae": 0.16770833333333335,
+              "r2": 0.020892388340778445,
+              "rmse": 0.17423568210931403,
+              "sample_count": 48,
+              "task_id": "SV2_T2_FAR_FIELD_ARRIVAL"
+            },
+            "test": {
+              "mae": 0.16250000000000003,
+              "r2": -0.04787955944499389,
+              "rmse": 0.17309767806900328,
+              "sample_count": 8,
+              "task_id": "SV2_T2_FAR_FIELD_ARRIVAL"
+            },
+            "validation": {
+              "mae": 0.1375,
+              "r2": -0.07929072026386197,
+              "rmse": 0.15088501791286585,
+              "sample_count": 8,
+              "task_id": "SV2_T2_FAR_FIELD_ARRIVAL"
+            }
+          }
+        },
+        "SV2_T3_TRANSMISSION_BAND": {
+          "group_selection_trials": [
+            {
+              "mean_group_loss": 0.5,
+              "regularization": 0.01
+            },
+            {
+              "mean_group_loss": 0.5,
+              "regularization": 0.1
+            },
+            {
+              "mean_group_loss": 0.5,
+              "regularization": 1.0
+            },
+            {
+              "mean_group_loss": 0.5,
+              "regularization": 10.0
+            },
+            {
+              "mean_group_loss": 0.5,
+              "regularization": 100.0
+            },
+            {
+              "mean_group_loss": 0.5,
+              "regularization": 1000.0
+            }
+          ],
+          "selected_regularization": 0.01,
+          "splits": {
+            "expanded_train": {
+              "accuracy": 0.5,
+              "confusion_matrix": {
+                "high": {
+                  "high": 8,
+                  "low": 16
+                },
+                "low": {
+                  "high": 8,
+                  "low": 16
+                }
+              },
+              "macro_f1": 0.4857142857142857,
+              "sample_count": 48,
+              "task_id": "SV2_T3_TRANSMISSION_BAND"
+            },
+            "test": {
+              "accuracy": 0.5,
+              "confusion_matrix": {
+                "high": {
+                  "high": 4,
+                  "low": 0
+                },
+                "low": {
+                  "high": 4,
+                  "low": 0
+                }
+              },
+              "macro_f1": 0.3333333333333333,
+              "sample_count": 8,
+              "task_id": "SV2_T3_TRANSMISSION_BAND"
+            },
+            "validation": {
+              "accuracy": 0.25,
+              "confusion_matrix": {
+                "high": {
+                  "high": 2,
+                  "low": 0
+                },
+                "low": {
+                  "high": 6,
+                  "low": 0
+                }
+              },
+              "macro_f1": 0.2,
+              "sample_count": 8,
+              "task_id": "SV2_T3_TRANSMISSION_BAND"
+            }
+          }
+        }
+      }
+    }
+  },
+  "audit_id": "SPATIAL_V02_RAW_RASTER_MASKING_V0_1",
+  "benchmark_id": "GLOF_SPATIAL_DYNAMICS_PILOT_V0_2",
+  "claim_boundary": {
+    "multimodal_model_evaluated": false,
+    "natural_event_truth": false,
+    "png_pixels_evaluated": false,
+    "transparent_linear_array_baseline_only": true
+  },
+  "masked_vs_full": {
+    "last_frame_only": {
+      "arrival_time_mae_change_fraction": 0.01403790196490906,
+      "far_field_peak_mae_change_fraction": 0.06731570596737857,
+      "transmission_macro_f1_change": 0.0
+    },
+    "no_bathymetry": {
+      "arrival_time_mae_change_fraction": -0.12557621155106347,
+      "far_field_peak_mae_change_fraction": 0.0020969986813306196,
+      "transmission_macro_f1_change": 0.0
+    },
+    "no_dynamics": {
+      "arrival_time_mae_change_fraction": 2.076279074296388,
+      "far_field_peak_mae_change_fraction": 8.63864264930108,
+      "transmission_macro_f1_change": -0.6666666666666667
+    }
+  },
+  "raster_contract": {
+    "channel_count": 6,
+    "channels": [
+      "bed_elevation",
+      "surface_anomaly_t0.0",
+      "surface_anomaly_t0.2",
+      "surface_anomaly_t0.4",
+      "speed_t0.2",
+      "speed_t0.4"
+    ],
+    "feature_count": 108,
+    "pooled_shape_yx": [
+      3,
+      6
+    ]
+  },
+  "selection_policy": "regularization selected only by leave-one-training-terrain-out validation",
+  "test_summary": {
+    "full_raster": {
+      "arrival_time_mae_s": 0.05282355601536812,
+      "far_field_peak_mae_m": 0.0001954558964723396,
+      "transmission_macro_f1": 1.0
+    },
+    "last_frame_only": {
+      "arrival_time_mae_s": 0.05356508791614974,
+      "far_field_peak_mae_m": 0.000208613148128862,
+      "transmission_macro_f1": 1.0
+    },
+    "no_bathymetry": {
+      "arrival_time_mae_s": 0.0461901739703028,
+      "far_field_peak_mae_m": 0.0001958657672295004,
+      "transmission_macro_f1": 1.0
+    },
+    "no_dynamics": {
+      "arrival_time_mae_s": 0.16250000000000003,
+      "far_field_peak_mae_m": 0.0018839295397956688,
+      "transmission_macro_f1": 0.3333333333333333
+    }
+  },
+  "test_terrain_families": [
+    "TERRAIN_D"
+  ],
+  "training_scenarios": 48,
+  "training_terrain_families": [
+    "TERRAIN_A",
+    "TERRAIN_B",
+    "TERRAIN_E",
+    "TERRAIN_F",
+    "TERRAIN_G",
+    "TERRAIN_H"
+  ],
+  "validation_terrain_families": [
+    "TERRAIN_C"
+  ]
+}

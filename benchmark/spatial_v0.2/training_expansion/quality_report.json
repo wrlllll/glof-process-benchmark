@@ -1,0 +1,25 @@
+{
+  "audit_id": "SPATIAL_V02_TRAINING_TERRAIN_EXPANSION_V0_1",
+  "checks": {
+    "both_labels_present": true,
+    "cfl_within_target": true,
+    "prefix_frame_count_9": true,
+    "scenario_count_32": true,
+    "terrain_count_4": true,
+    "training_only": true,
+    "unique_scenario_ids": true,
+    "volume_drift_below_1e_12": true
+  },
+  "scenario_count": 32,
+  "terrain_families": [
+    "TERRAIN_E",
+    "TERRAIN_F",
+    "TERRAIN_G",
+    "TERRAIN_H"
+  ],
+  "transmission_labels": [
+    "high",
+    "low"
+  ],
+  "truth_role": "model_generated_not_observation"
+}
