@@ -88,3 +88,5 @@ python scripts/evaluate_spatial_benchmark_v0_2_predictions.py `
 不能声称：已经评测多模态大模型、合成地形代表真实冰湖、模型输出是观测真值、v0.2足以支撑论文模型排名。
 
 下一步优先加入：真实可用bathymetry子区、地形扰动/噪声、不同边界与前缀长度、多求解器分歧标签，以及图像/数组/文本模态消融。
+
+已完成的透明特征消融见[ABLATION.md](ABLATION.md)：源区几何对远场任务有增益，但完整bathymetry工程特征在当前小训练集上出现回归过拟合。

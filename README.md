@@ -32,7 +32,8 @@
 - R030 已将31帧、60×120的h/u/v/eta网格轨迹拆分为公开上下文、任务依赖轨迹和默认隐藏目标，单位、维度、哈希与模拟非观测语义齐全；
 - R031 首个空间动力学pilot已完成：12个二维场景、6个源位置族、3个前缀—未来任务和36条样本按完整轨迹族隔离；透明基线显示当前设计偏易，只用于协议验证；
 - R032 跨bathymetry v0.2已完成：32场景、4地形族、3个远场任务和96条样本；全局摘要基线在到达任务test仅R²0.352，空间难度显著高于v0.1；
-- 当前自动测试 171/171 通过；R026是已知数据集冻结评测，R027/R029是合成地形数值自检，R028只完成真实数据接入契约，R030—R032是Benchmark接口与pilot，均不提升为自然场址验证。
+- R033 捷径/模态消融已完成：源区几何使到达MAE降低48.4%，但完整bathymetry工程特征在仅2个训练地形族下出现回归过拟合；
+- 当前自动测试 179/179 通过；R026是已知数据集冻结评测，R027/R029是合成地形数值自检，R028只完成真实数据接入契约，R030—R033是Benchmark接口、pilot与透明基线审计，均不提升为自然场址验证。
 
 ## 入口
 
@@ -58,6 +59,8 @@
 - [R031 空间任务总结](artifacts/solver/R031_spatial_dynamics_benchmark_pilot_v0.1.md)
 - [R032 跨bathymetry空间Benchmark数据卡](benchmark/spatial_v0.2/DATA_CARD.md)
 - [R032 扩难总结](artifacts/solver/R032_cross_bathymetry_spatial_benchmark_v0.2.md)
+- [R033 空间模态与捷径消融](benchmark/spatial_v0.2/ABLATION.md)
+- [R033 消融总结](artifacts/solver/R033_spatial_modality_ablation_v0.2.md)
 - [项目总体说明](PROJECT_OVERVIEW.md)
 - [总体规划与当前进度](PROJECT_ROADMAP.md)
 - [完整工作区导航](WORKSPACE.md)
@@ -136,6 +139,7 @@ python scripts/run_topographic_swe2d_v0_4_sanity.py
 python scripts/build_spatiotemporal_field_bundle_v0_1.py
 python scripts/build_spatial_benchmark_v0_1.py
 python scripts/build_spatial_benchmark_v0_2.py
+python scripts/run_spatial_modality_ablation_v0_2.py
 python visualization/render_p1_effect.py
 python visualization/render_p1_p2_p3_effect.py
 ```

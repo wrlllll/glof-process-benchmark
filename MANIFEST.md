@@ -220,3 +220,8 @@
 | 2026-12-06 | generated benchmark | benchmark/spatial_v0.2/ | benchmark/data | 跨bathymetry前缀—远场任务、地形族隔离、质量报告和透明基线 |
 | 2026-12-06 | experiment synthesis | artifacts/solver/R032_cross_bathymetry_spatial_benchmark_v0.2.md | findings | 周期绕行修正、难度提升结果与下一门槛 |
 | 2026-12-06 | direct validation | tests/test_spatial_benchmark_v0_2.py; tests/test_spatial_benchmark_v0_2_artifacts.py | validation | 地形差异、前缀截止、地形隔离、远场目标、哈希、基线难度和主张边界测试 |
+| 2026-12-07 | direct implementation | src/glof_pipeline/spatial_ablation.py | implementation/evaluation | 全局摘要、源区几何、bathymetry路径特征、岭回归和训练地形组交叉验证 |
+| 2026-12-07 | direct implementation | scripts/run_spatial_modality_ablation_v0_2.py | experiment/evaluation | 四级透明基线消融、test指标与对比图一键生成 |
+| 2026-12-07 | generated results | benchmark/spatial_v0.2/ablation_results.json; benchmark/spatial_v0.2/ablation_overview.png | results/visualization | 常数、全局、源区几何和完整空间特征对照 |
+| 2026-12-07 | experiment synthesis | benchmark/spatial_v0.2/ABLATION.md; artifacts/solver/R033_spatial_modality_ablation_v0.2.md | findings | 空间增益、过拟合、主张边界和下一步 |
+| 2026-12-07 | direct validation | tests/test_spatial_ablation.py; tests/test_spatial_ablation_artifacts.py | validation | 特征、分组正则、源区增益、完整空间回归退化和声明边界测试 |
