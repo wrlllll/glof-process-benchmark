@@ -2,6 +2,21 @@
 
 存放统一时空快照规范、PyVista/VTK 可视化代码、ParaView 配置和轻量演示产物。大型渲染视频不直接提交 Git。
 
+## P0–P1 参数化质量体入湖原型
+
+运行：
+
+```powershell
+python visualization/render_mass_entry_visual_prototype.py
+```
+
+输出：
+
+- `visualization/outputs/p0_p1_mass_entry_visual_prototype_v0.1.html`：可调体积、速度、入湖角度和动量传递系数的内嵌动画；
+- `frontend/research-dashboard/src/content/assets/mass-entry-viewer.html`：研究展示前端使用的同步副本。
+
+该原型只展示规定轨迹、浸没比例、排开体积和动量传递代理，尚未把动态占据体积或守恒源项写入 SWE2D，不用于定量涌浪预测。
+
 ## P1 初始涌浪效果面板
 
 运行：

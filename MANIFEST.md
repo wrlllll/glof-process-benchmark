@@ -189,6 +189,8 @@
 | 2026-12-06 | generated validation | artifacts/solver/topographic_swe2d_sanity_v0.3.json | validation | lake-at-rest、质量、CFL、正性、帧完整性和主张边界 |
 | 2026-12-06 | generated visualization | artifacts/solver/topographic_swe2d_sanity_v0.3.png | visualization | bathymetry、初始/最终自由面和中心线科学面板 |
 | 2026-12-06 | generated visualization | artifacts/solver/topographic_swe2d_viewer_v0.3.html | visualization | 31帧真实二维求解场离线播放查看器 |
+| 2026-12-07 | direct implementation | visualization/render_mass_entry_visual_prototype.py | visualization | P0–P1参数化质量体入湖运动学原型生成器 |
+| 2026-12-07 | generated visualization | visualization/outputs/p0_p1_mass_entry_visual_prototype_v0.1.html | visualization | 可调质量体轨迹、浸没和源项代理的离线播放器；非守恒耦合求解 |
 | 2026-12-06 | experiment synthesis | artifacts/solver/R027_topographic_well_balanced_swe2d_v0.3.md | findings | 方法、自检、可视化语义、限制和下一门槛 |
 | 2026-12-06 | direct validation | tests/test_topographic_shallow_water_2d.py; tests/test_topographic_solver_artifacts.py | validation | 静水、质量、平底一致性、输入拒绝、探头和产物语义测试 |
 | 2026-12-06 | direct implementation | src/glof_pipeline/bathymetry_intake.py | data processing/contract | Tsho Rolpa测深哈希读取、凸包/距离门控IDW、NoData和solver readiness |

@@ -73,7 +73,7 @@
 .simulation-caption { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 15px 22px; }
 .simulation-caption p { margin: 0; color: var(--secondary); font-size: 12px; line-height: 1.55; }
 .simulation-caption strong { color: var(--text); }
-.simulation-meaning-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.simulation-meaning-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .simulation-meaning-grid article { padding: 20px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
 .simulation-meaning-grid span { color: var(--chart-3); font-size: 11px; font-weight: 800; }
 .simulation-meaning-grid strong { display: block; margin-top: 12px; font-size: 15px; }
@@ -112,7 +112,7 @@
   .simulation-callout, .evidence-hero { grid-template-columns: 1fr; }
   .simulation-callout img, .evidence-hero img { max-height: 430px; }
   .simulation-workspace { grid-template-columns: 1fr; }
-  .simulation-selector { grid-template-columns: repeat(3, 1fr); border-right: 0; border-bottom: 1px solid var(--border); }
+  .simulation-selector { grid-template-columns: repeat(4, 1fr); border-right: 0; border-bottom: 1px solid var(--border); }
 }
 @container research (max-width: 700px) {
   .research-app { padding-top: 16px; padding-bottom: 48px; }

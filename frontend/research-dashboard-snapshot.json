@@ -1,7 +1,7 @@
 {
   "id": "glof-research-workbench",
   "title": "GLOF 研究工作台",
-  "generatedAt": "2026-12-07T11:49:08+08:00",
+  "generatedAt": "2026-12-07T12:26:26+08:00",
   "status": "reviewed",
   "buildStatus": "complete",
   "surface": "dashboard",
@@ -491,7 +491,7 @@
         "files": [
           "refine-logs/EXPERIMENT_TRACKER.md"
         ],
-        "executedAt": "2026-12-07T11:49:08+08:00",
+        "executedAt": "2026-12-07T12:26:26+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -613,7 +613,7 @@
           "refine-logs/EXPERIMENT_TRACKER.md",
           "PROJECT_ROADMAP.md"
         ],
-        "executedAt": "2026-12-07T11:49:08+08:00",
+        "executedAt": "2026-12-07T12:26:26+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -662,7 +662,7 @@
           "README.md",
           "benchmark/spatial_v0.2/raster_ablation_results.json"
         ],
-        "executedAt": "2026-12-07T11:49:08+08:00",
+        "executedAt": "2026-12-07T12:26:26+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -740,7 +740,7 @@
           "benchmark/spatial_v0.2/DATA_CARD.md",
           "benchmark/spatial_v0.2/RASTER_ABLATION.md"
         ],
-        "executedAt": "2026-12-07T11:49:08+08:00",
+        "executedAt": "2026-12-07T12:26:26+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -812,7 +812,7 @@
         "files": [
           "benchmark/spatial_v0.2/ablation_results.json"
         ],
-        "executedAt": "2026-12-07T11:49:08+08:00",
+        "executedAt": "2026-12-07T12:26:26+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -881,7 +881,7 @@
         "files": [
           "benchmark/spatial_v0.2/raster_ablation_results.json"
         ],
-        "executedAt": "2026-12-07T11:49:08+08:00",
+        "executedAt": "2026-12-07T12:26:26+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -1029,7 +1029,7 @@
           "MANIFEST.md",
           "README.md"
         ],
-        "executedAt": "2026-12-07T11:49:08+08:00",
+        "executedAt": "2026-12-07T12:26:26+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -1105,7 +1105,7 @@
           "visualization/README.md",
           "artifacts/solver/README.md"
         ],
-        "executedAt": "2026-12-07T11:49:08+08:00",
+        "executedAt": "2026-12-07T12:26:26+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -1201,7 +1201,7 @@
           "artifacts/s1/README.md",
           "artifacts/s3/README.md"
         ],
-        "executedAt": "2026-12-07T11:49:08+08:00",
+        "executedAt": "2026-12-07T12:26:26+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -1279,7 +1279,7 @@
           "PROJECT_ROADMAP.md",
           "RESEARCH_ROUTE_CURRENT.md"
         ],
-        "executedAt": "2026-12-07T11:49:08+08:00",
+        "executedAt": "2026-12-07T12:26:26+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -1314,6 +1314,15 @@
     "simulations": {
       "rows": [
         {
+          "id": "mass",
+          "title": "质量体入湖可视化",
+          "kind": "P0–P1运动学原型",
+          "frames": "连续动画",
+          "coverage": "沿坡运动、接触水面、浸没、排水与动量代理",
+          "meaning": "直观看到质量体何时、从哪里、以什么尺度进入湖中，并调节体积、速度、角度和传递系数",
+          "boundary": "仅为参数化运动学与源项概念演示，尚未写入SWE2D守恒方程"
+        },
+        {
           "id": "process",
           "title": "P0—P4 全过程仿真",
           "kind": "弱耦合全过程",
@@ -1344,15 +1353,16 @@
       "source": {
         "label": "仿真与参考查看器",
         "files": [
+          "visualization/outputs/p0_p1_mass_entry_visual_prototype_v0.1.html",
           "artifacts/s4/R014_R016_visualization_v0.1.md",
           "artifacts/solver/R027_topographic_well_balanced_swe2d_v0.3.md",
           "artifacts/s7/R021_Tsho_Rolpa_case_selection_v0.1.md"
         ],
-        "executedAt": "2026-12-07T11:49:08+08:00",
+        "executedAt": "2026-12-07T12:26:26+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
-            "detail": "artifacts/s4/R014_R016_visualization_v0.1.md, artifacts/solver/R027_topographic_well_balanced_swe2d_v0.3.md, artifacts/s7/R021_Tsho_Rolpa_case_selection_v0.1.md"
+            "detail": "visualization/outputs/p0_p1_mass_entry_visual_prototype_v0.1.html, artifacts/s4/R014_R016_visualization_v0.1.md, artifacts/solver/R027_topographic_well_balanced_swe2d_v0.3.md, artifacts/s7/R021_Tsho_Rolpa_case_selection_v0.1.md"
           },
           {
             "title": "Transformation",
@@ -1369,6 +1379,7 @@
             "sourceLineage": [
               {
                 "files": [
+                  "visualization/outputs/p0_p1_mass_entry_visual_prototype_v0.1.html",
                   "artifacts/s4/R014_R016_visualization_v0.1.md",
                   "artifacts/solver/R027_topographic_well_balanced_swe2d_v0.3.md",
                   "artifacts/s7/R021_Tsho_Rolpa_case_selection_v0.1.md"

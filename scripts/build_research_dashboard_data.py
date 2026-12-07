@@ -181,6 +181,7 @@ def research_content_rows() -> list[dict[str, object]]:
 
 def simulation_rows() -> list[dict[str, str]]:
     return [
+        {"id": "mass", "title": "质量体入湖可视化", "kind": "P0–P1运动学原型", "frames": "连续动画", "coverage": "沿坡运动、接触水面、浸没、排水与动量代理", "meaning": "直观看到质量体何时、从哪里、以什么尺度进入湖中，并调节体积、速度、角度和传递系数", "boundary": "仅为参数化运动学与源项概念演示，尚未写入SWE2D守恒方程"},
         {"id": "process", "title": "P0—P4 全过程仿真", "kind": "弱耦合全过程", "frames": "191帧", "coverage": "质量体边界、涌浪、传播、漫顶、侵蚀", "meaning": "观察模块如何连续驱动、状态如何变化以及反事实如何跨阶段传递", "boundary": "降阶筛选链，不是全耦合CFD"},
         {"id": "pde", "title": "二维地形物理场", "kind": "SWE2D真实网格", "frames": "31帧", "coverage": "bathymetry、自由面与速度场", "meaning": "观察P2传播阶段的真实二维求解网格和一/二阶耗散差异", "boundary": "合成全湿地形，不是自然场址预测"},
         {"id": "reference", "title": "Tsho Rolpa参考数据", "kind": "开放实测与参考模型", "frames": "564帧", "coverage": "测深、12组过程线与P0证据", "meaning": "观察第二案例的数据形态、证据覆盖和当前缺口", "boundary": "参考数据预览，不是本项目完整场址仿真"},
@@ -274,7 +275,7 @@ def main() -> int:
             },
             "simulations": {
                 "rows": simulation_rows(),
-                "source": source("仿真与参考查看器", ["artifacts/s4/R014_R016_visualization_v0.1.md", "artifacts/solver/R027_topographic_well_balanced_swe2d_v0.3.md", "artifacts/s7/R021_Tsho_Rolpa_case_selection_v0.1.md"], ["simulation-workspace"]),
+                "source": source("仿真与参考查看器", ["visualization/outputs/p0_p1_mass_entry_visual_prototype_v0.1.html", "artifacts/s4/R014_R016_visualization_v0.1.md", "artifacts/solver/R027_topographic_well_balanced_swe2d_v0.3.md", "artifacts/s7/R021_Tsho_Rolpa_case_selection_v0.1.md"], ["simulation-workspace"]),
             },
         },
     }

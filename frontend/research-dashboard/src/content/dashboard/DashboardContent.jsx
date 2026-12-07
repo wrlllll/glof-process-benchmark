@@ -12,6 +12,7 @@ import {
 import processOverview from "../assets/process-overview.png";
 import topographicComparison from "../assets/topographic-comparison.png";
 import rasterAblation from "../assets/raster-ablation.png";
+import massEntryViewer from "../assets/mass-entry-viewer.html?raw";
 import processViewer from "../assets/process-viewer.html?raw";
 import topographicViewer from "../assets/topographic-viewer.html?raw";
 import tshoRolpaViewer from "../assets/tsho-rolpa-viewer.html?raw";
@@ -25,7 +26,7 @@ const tabs = [
 ];
 
 const stageColors = ["#177d78", "#238a62", "#2773b8", "#b66a2c", "#a33f55"];
-const simulationAssets = { process: processViewer, pde: topographicViewer, reference: tshoRolpaViewer };
+const simulationAssets = { mass: massEntryViewer, process: processViewer, pde: topographicViewer, reference: tshoRolpaViewer };
 const benchmarkSpec = {
   type: "bar", x: "version", y: "samples", showXAxisLabel: false,
   showYAxisLabel: false, showLegend: false, startAtZero: true,
@@ -110,7 +111,7 @@ function ResearchTab({ shell }) {
 }
 
 function SimulationWorkspace({ rows }) {
-  const [selectedId, setSelectedId] = React.useState("process");
+  const [selectedId, setSelectedId] = React.useState("mass");
   const selected = rows.find((row) => row.id === selectedId) ?? rows[0];
   return <div className="simulation-workspace" data-reviewed-rows>
     <nav className="simulation-selector" aria-label="选择仿真查看器">
@@ -142,8 +143,9 @@ function SimulationTab({ shell }) {
       title="仿真工作区" displayRows={simulations} sourceRows={simulations}>
       <SimulationWorkspace rows={simulations} />
     </DataComponent>
-    <Section id="simulation-semantics" title="三个查看器分别代表什么" spacing="section">
+    <Section id="simulation-semantics" title="四个查看器分别代表什么" spacing="section">
       <div className="simulation-meaning-grid">
+        <article><span>入湖原型</span><strong>回答“质量体如何进入湖中”</strong><p>可调质量体沿坡运动并形成排水和动量代理；当前只解决直观观察，不作为定量涌浪模型。</p></article>
         <article><span>全过程</span><strong>回答“流程如何连接”</strong><p>P0—P4弱耦合链在统一时间轴上连续驱动，适合观察状态、接口与反事实。</p></article>
         <article><span>二维物理场</span><strong>回答“P2是否真的在算空间场”</strong><p>动画绑定SWE2D求解网格，显示bathymetry、自由面与速度，不是示意动画。</p></article>
         <article><span>参考案例</span><strong>回答“真实数据长什么样”</strong><p>Tsho Rolpa开放测深和过程线用于数据接入与held-out设计，尚不是完整场址模拟。</p></article>

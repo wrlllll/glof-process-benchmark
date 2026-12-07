@@ -32,9 +32,10 @@ class ResearchDashboardDataTests(unittest.TestCase):
         self.assertEqual(rows[0]["title"], "全过程知识表示与场景构建")
         self.assertTrue(all(row["contribution"] and row["deliverable"] for row in rows))
 
-    def test_simulation_catalog_exposes_three_viewers(self):
+    def test_simulation_catalog_exposes_four_viewers(self):
         rows = self.builder.simulation_rows()
-        self.assertEqual({row["id"] for row in rows}, {"process", "pde", "reference"})
+        self.assertEqual({row["id"] for row in rows}, {"mass", "process", "pde", "reference"})
+        self.assertIn("运动学", next(row for row in rows if row["id"] == "mass")["kind"])
         self.assertEqual(next(row for row in rows if row["id"] == "process")["frames"], "191帧")
 
     def test_generated_snapshot_contains_research_queries(self):
@@ -54,9 +55,20 @@ class ResearchDashboardDataTests(unittest.TestCase):
             / "dashboard"
             / "DashboardContent.jsx"
         ).read_text(encoding="utf-8")
-        self.assertEqual(dashboard_source.count(".html?raw"), 3)
+        self.assertEqual(dashboard_source.count(".html?raw"), 4)
         self.assertIn("srcDoc={simulationAssets[selected.id]}", dashboard_source)
         self.assertNotIn("src={simulationAssets[selected.id]}", dashboard_source)
+
+    def test_mass_entry_visual_prototype_is_explicitly_non_physical(self):
+        viewer = (
+            REPO_ROOT
+            / "visualization"
+            / "outputs"
+            / "p0_p1_mass_entry_visual_prototype_v0.1.html"
+        ).read_text(encoding="utf-8")
+        self.assertIn("P0–P1运动学原型", viewer)
+        self.assertIn("非双向耦合CFD", viewer)
+        self.assertIn("尚未把动态床面或守恒源项写入SWE2D", viewer)
 
 
 if __name__ == "__main__":
