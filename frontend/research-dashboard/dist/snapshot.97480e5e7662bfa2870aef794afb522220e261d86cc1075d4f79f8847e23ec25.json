@@ -1,7 +1,7 @@
 {
   "id": "dashboard:a987e1cb-bc80-40cb-8e73-0e1d02c51c2c",
   "title": "GLOF 研究工作台",
-  "generatedAt": "2026-12-07T12:38:13+08:00",
+  "generatedAt": "2026-12-09T15:44:16+08:00",
   "status": "reviewed",
   "buildStatus": "complete",
   "surface": "dashboard",
@@ -11,479 +11,331 @@
       "rows": [
         {
           "runId": "R001",
+          "runNamespace": "mainline-v2",
+          "legacyRunIds": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
           "runNumber": 1,
-          "milestone": "M0",
-          "milestoneName": "知识与数据规范",
-          "purpose": "建立变量字典",
-          "system": "P0—P4 变量表",
-          "data": "文献证据矩阵",
-          "criterion": "名称、单位、阶段、来源、范围完整",
+          "milestone": "M1",
+          "milestoneName": "P0—P4过程底座",
+          "purpose": "冻结过程语义与输入契约",
+          "system": "变量字典、状态机、Scenario Schema",
+          "data": "文献矩阵与合法/非法场景",
+          "criterion": "变量、单位、约束、错误处理完整",
           "priority": "MUST",
           "status": "DONE",
           "statusLabel": "已完成",
-          "note": "v0.1扩展为67个变量；补充P1/P2接口及P4材料抗蚀、侵蚀区间与阈值状态"
+          "note": "legacy R001—R004；67变量、10约束、5类非法场景"
         },
         {
           "runId": "R002",
+          "runNamespace": "mainline-v2",
+          "legacyRunIds": [
+            "R005",
+            "R006",
+            "R007"
+          ],
           "runNumber": 2,
-          "milestone": "M0",
-          "milestoneName": "知识与数据规范",
-          "purpose": "定义状态机",
-          "system": "过程状态 v0.1",
-          "data": "人工状态序列",
-          "criterion": "合法顺序通过；不可能顺序被拒绝",
+          "milestone": "M1",
+          "milestoneName": "P0—P4过程底座",
+          "purpose": "建立可执行可追溯模块链",
+          "system": "P0—P4执行器、模块替换、provenance",
+          "data": "合成场景",
+          "criterion": "一键运行、失败传播、输入哈希和阶段记录",
           "priority": "MUST",
           "status": "DONE",
           "statusLabel": "已完成",
-          "note": "10条约束；漫顶与溃口分离"
+          "note": "legacy R005—R007"
         },
         {
           "runId": "R003",
+          "runNamespace": "mainline-v2",
+          "legacyRunIds": [
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R013"
+          ],
           "runNumber": 3,
-          "milestone": "M0",
-          "milestoneName": "知识与数据规范",
-          "purpose": "定义场景结构",
-          "system": "Scenario Schema v0.1",
-          "data": "1 个合法场景",
-          "criterion": "JSON Schema 校验通过",
+          "milestone": "M1",
+          "milestoneName": "P0—P4过程底座",
+          "purpose": "建立低成本全过程与反事实",
+          "system": "P1—P4适配器＋P0边界",
+          "data": "基础场景与湖面降低场景",
+          "criterion": "全链运行、适用域、13/13最小性和方向性",
           "priority": "MUST",
           "status": "DONE",
           "statusLabel": "已完成",
-          "note": "合法示例已通过结构与语义检查"
+          "note": "legacy R008—R013；不作为自然事件真值"
         },
         {
           "runId": "R004",
+          "runNamespace": "mainline-v2",
+          "legacyRunIds": [
+            "R017",
+            "R018",
+            "R019"
+          ],
           "runNumber": 4,
-          "milestone": "M0",
-          "milestoneName": "知识与数据规范",
-          "purpose": "测试错误处理",
-          "system": "Scenario Schema v0.1",
-          "data": "≥5 个非法/缺失/域外场景",
-          "criterion": "全部显式失败或降级",
+          "milestone": "M1",
+          "milestoneName": "P0—P4过程底座",
+          "purpose": "建立结构化场景与质量门禁",
+          "system": "分层场景、临界搜索、单变量反事实",
+          "data": "18场景pilot",
+          "criterion": "有效率、状态覆盖、临界精度、provenance完整率",
           "priority": "MUST",
           "status": "DONE",
           "statusLabel": "已完成",
-          "note": "5/5非法变异测试通过"
+          "note": "legacy R017—R019"
         },
         {
           "runId": "R005",
+          "runNamespace": "mainline-v2",
+          "legacyRunIds": [
+            "R023",
+            "R024"
+          ],
           "runNumber": 5,
           "milestone": "M1",
-          "milestoneName": "软件闭环",
-          "purpose": "跑通软件闭环",
-          "system": "P0—P4 模拟模块",
-          "data": "合成场景 A",
-          "criterion": "一条命令完成；中间结果齐全",
+          "milestoneName": "P0—P4过程底座",
+          "purpose": "建立阶段证据与外部评测边界",
+          "system": "P1—P4证据矩阵和阶段评测",
+          "data": "355条外部/缺口案例",
+          "criterion": "独立性、真值角色、误差、缺失值不插补",
           "priority": "MUST",
           "status": "DONE",
           "statusLabel": "已完成",
-          "note": "P0—P4全部成功并生成25帧时间快照"
+          "note": "legacy R023—R024"
         },
         {
           "runId": "R006",
+          "runNamespace": "mainline-v2",
+          "legacyRunIds": [
+            "R025",
+            "R026"
+          ],
           "runNumber": 6,
           "milestone": "M1",
-          "milestoneName": "软件闭环",
-          "purpose": "验证模块可替换",
-          "system": "替换一个模拟模块",
-          "data": "合成场景 A",
-          "criterion": "无需改其他模块即可运行",
+          "milestoneName": "P0—P4过程底座",
+          "purpose": "建立P2二维传播基线",
+          "system": "SWE2D＋冻结配置",
+          "data": "Bullard 41次、246目标",
+          "criterion": "CFL、正性、质量、振幅和到达误差",
           "priority": "MUST",
           "status": "DONE",
           "statusLabel": "已完成",
-          "note": "替换P1后P2/P3自动消费新输出"
+          "note": "legacy R025—R026；已知数据集冻结评测"
         },
         {
           "runId": "R007",
+          "runNamespace": "mainline-v2",
+          "legacyRunIds": [
+            "R027",
+            "R029",
+            "R030"
+          ],
           "runNumber": 7,
           "milestone": "M1",
-          "milestoneName": "软件闭环",
-          "purpose": "验证可追溯性",
-          "system": "provenance 记录器",
-          "data": "合成场景 A",
-          "criterion": "数据、参数、版本、日志完整",
+          "milestoneName": "P0—P4过程底座",
+          "purpose": "建立地形时空场底座",
+          "system": "well-balanced SWE2D＋field contract",
+          "data": "合成bathymetry、31帧",
+          "criterion": "静水、质量、哈希、context/trajectory/target隔离",
           "priority": "MUST",
           "status": "DONE",
           "statusLabel": "已完成",
-          "note": "保存输入哈希、Git版本、模块依赖和逐阶段JSON"
+          "note": "legacy R027、R029—R030；R028作支持证据"
         },
         {
           "runId": "R008",
+          "runNamespace": "mainline-v2",
+          "legacyRunIds": [
+            "R031",
+            "R032"
+          ],
           "runNumber": 8,
           "milestone": "M2",
-          "milestoneName": "真实方法单场景",
-          "purpose": "接入漫顶模块",
-          "system": "P3 低成本方法",
-          "data": "人工坝前过程线",
-          "criterion": "输出 Q(t)、体积、历时和状态",
+          "milestoneName": "Benchmark测量有效性与构建",
+          "purpose": "建立空间任务协议pilot",
+          "system": "前缀—未来任务v0.1/v0.2",
+          "data": "12/32场景",
+          "criterion": "地形族隔离、评测器、难度诊断",
           "priority": "MUST",
           "status": "DONE",
           "statusLabel": "已完成",
-          "note": "宽顶堰适配器v0.1；参数包络10次运行、7项检查通过；自由出流/准稳态/固定坝形为显式假设"
+          "note": "legacy R031—R032；不作为正式Benchmark"
         },
         {
           "runId": "R009",
+          "runNamespace": "mainline-v2",
+          "legacyRunIds": [
+            "R033",
+            "R034"
+          ],
           "runNumber": 9,
           "milestone": "M2",
-          "milestoneName": "真实方法单场景",
-          "purpose": "接入初始涌浪模块",
-          "system": "P1 Heller–Hager经验方法",
-          "data": "Palcacocha 合成基础情景",
-          "criterion": "量级与文献不矛盾",
+          "milestoneName": "Benchmark测量有效性与构建",
+          "purpose": "审计模态必要性与捷径",
+          "system": "工程特征/原始栅格遮蔽",
+          "data": "spatial v0.2",
+          "criterion": "no-dynamics、no-bathymetry、last-frame对照",
           "priority": "MUST",
           "status": "DONE",
           "statusLabel": "已完成",
-          "note": "8项域检查；6项P1测试通过；输出28.87m与既有21–42m情景同量级但未场址标定"
+          "note": "legacy R033—R034；发现bathymetry和末帧捷径"
         },
         {
           "runId": "R010",
+          "runNamespace": "mainline-v2",
+          "legacyRunIds": [
+            "R036"
+          ],
           "runNumber": 10,
           "milestone": "M2",
-          "milestoneName": "真实方法单场景",
-          "purpose": "接入传播模块",
-          "system": "P2 低成本方法",
-          "data": "Palcacocha 合成基础情景",
-          "criterion": "输出坝前 η(t)、u(t)、到达时间",
+          "milestoneName": "Benchmark测量有效性与构建",
+          "purpose": "冻结Benchmark范围与前置消融",
+          "system": "BF任务族、依赖矩阵、预注册门槛",
+          "data": "既有资产与R009负结果",
+          "criterion": "主张、标签、风险、消融、停止条件明确",
           "priority": "MUST",
           "status": "DONE",
           "statusLabel": "已完成",
-          "note": "VAW 211径向传播+solitary-wave闭合；5项域检查、7项P2测试通过；非湖盆CFD"
+          "note": "legacy R036"
         },
         {
           "runId": "R011",
+          "runNamespace": "mainline-v2",
+          "legacyRunIds": [
+            "R037"
+          ],
           "runNumber": 11,
           "milestone": "M2",
-          "milestoneName": "真实方法单场景",
-          "purpose": "接入侵蚀响应",
-          "system": "P4 等级/区间方法",
-          "data": "Palcacocha 合成基础情景",
-          "criterion": "输出区间且不伪造确定标签",
+          "milestoneName": "Benchmark测量有效性与构建",
+          "purpose": "构造早截止下游地形因果配对",
+          "system": "共享上游＋下游干预＋紧支撑源",
+          "data": "4对development场景",
+          "criterion": "接触前一致、未来差异、网格/CFL敏感性",
           "priority": "MUST",
           "status": "DONE",
           "statusLabel": "已完成",
-          "note": "超临界剪应力侵蚀筛选；固定坝顶/单向反馈结构区间；7项P4测试通过"
+          "note": "legacy R037；原连续G1未过；3/4分类一致为探索性替代"
         },
         {
           "runId": "R012",
+          "runNamespace": "mainline-v2",
+          "legacyRunIds": [],
           "runNumber": 12,
           "milestone": "M2",
-          "milestoneName": "真实方法单场景",
-          "purpose": "完成真实闭环",
-          "system": "弱耦合 P0—P4",
-          "data": "Palcacocha 合成基础情景",
-          "criterion": "全链运行、状态合理、结果可追溯",
+          "milestoneName": "Benchmark测量有效性与构建",
+          "purpose": "建立去标识和呈现门禁",
+          "system": "中性ID、平衡顺序、公开/私有分离",
+          "data": "R011冻结结果及待保存prefix数组",
+          "criterion": "禁词/URI/未来泄漏为0、换序一致、重建确定",
           "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "P0场景边界+P1—P4低成本适配器连续运行；仍非场址高保真危险性真值"
+          "status": "PLANNED",
+          "statusLabel": "计划中",
+          "note": "原R038 Phase A；尚未实现，摘要JSON不是模型输入包"
         },
         {
           "runId": "R013",
+          "runNamespace": "mainline-v2",
+          "legacyRunIds": [],
           "runNumber": 13,
           "milestone": "M2",
-          "milestoneName": "真实方法单场景",
-          "purpose": "构造反事实",
-          "system": "湖面降低干预",
-          "data": "当前湖面 vs 降低湖面",
-          "criterion": "仅目标变量改变；输出方向可解释",
+          "milestoneName": "Benchmark测量有效性与构建",
+          "purpose": "检验任务可识别性并运行G2",
+          "system": "源动态×地形交叉设计与关键消融",
+          "data": "独立开发族，held-out族预先保留",
+          "criterion": "地形/动态增量；部分观测时序增量；错配敏感性",
           "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "5 m受控湖面降低；13/13最小性与方向性检查通过；P3脉冲漫顶→不漫顶，P4局部侵蚀→无侵蚀"
+          "status": "PLANNED",
+          "statusLabel": "计划中",
+          "note": "完整瞬时状态可充分；无序列增益不自动判捷径"
         },
         {
           "runId": "R014",
+          "runNamespace": "mainline-v2",
+          "legacyRunIds": [],
           "runNumber": 14,
-          "milestone": "M3",
-          "milestoneName": "全过程可视化",
-          "purpose": "三维科学可视化",
-          "system": "Matplotlib 3D＋Canvas",
-          "data": "R013 成对执行场景",
-          "criterion": "P0—P4 时序可播放",
+          "milestone": "M2",
+          "milestoneName": "Benchmark测量有效性与构建",
+          "purpose": "冻结正式Benchmark",
+          "system": "数据、split、任务卡、评测器",
+          "data": "通过G2的场景族",
+          "criterion": "哈希、隔离、标签稳健、数据卡和发布契约",
           "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "191帧过程坐标三维示意；明确非DEM/CFD；离线HTML可播放"
+          "status": "PLANNED",
+          "statusLabel": "计划中",
+          "note": "R013通过前不得启动"
         },
         {
           "runId": "R015",
+          "runNamespace": "mainline-v2",
+          "legacyRunIds": [],
           "runNumber": 15,
           "milestone": "M3",
-          "milestoneName": "全过程可视化",
-          "purpose": "联动二维诊断",
-          "system": "3D＋过程线＋过程图",
-          "data": "R013 成对执行场景",
-          "criterion": "时间同步、状态同步",
+          "milestoneName": "模型评测、诊断与发布",
+          "purpose": "给出透明基线和参考解法",
+          "system": "常数、元数据、全局、单模态、末帧、full",
+          "data": "R014冻结数据",
+          "criterion": "同协议复现、置信区间和失败分析",
           "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "P2水位/速度、P3流量、P4侵蚀与P0—P4状态共用原生时间轴"
+          "status": "PLANNED",
+          "statusLabel": "计划中",
+          "note": "Benchmark必须有解法，不要求新模型"
         },
         {
           "runId": "R016",
+          "runNamespace": "mainline-v2",
+          "legacyRunIds": [],
           "runNumber": 16,
           "milestone": "M3",
-          "milestoneName": "全过程可视化",
-          "purpose": "帧级可追溯",
-          "system": "可视化 manifest",
-          "data": "R014—R015 输出",
-          "criterion": "每帧可定位变量、时间、模块和版本",
+          "milestoneName": "模型评测、诊断与发布",
+          "purpose": "评测MLLM并做过程诊断",
+          "system": "代表性模型统一接口",
+          "data": "R014冻结数据",
+          "criterion": "P0—P4、证据、适用域和捷径错误分类",
           "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "191帧＋顶层provenance catalog；错位时间轴显式拒绝"
+          "status": "PLANNED",
+          "statusLabel": "计划中",
+          "note": "不做无门禁排行榜"
         },
         {
           "runId": "R017",
+          "runNamespace": "mainline-v2",
+          "legacyRunIds": [],
           "runNumber": 17,
-          "milestone": "M4",
-          "milestoneName": "小型场景库",
-          "purpose": "生成基础场景",
-          "system": "分层确定性设计",
-          "data": "3体积层×6降低量",
-          "criterion": "有效率、状态覆盖率",
-          "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "18/18成功；P3/P4各覆盖2类状态；ID和物理输入无重复"
+          "milestone": "M3",
+          "milestoneName": "模型评测、诊断与发布",
+          "purpose": "过程增强方法",
+          "system": "轻量检索/结构化过程提示/工具调用",
+          "data": "R016稳定缺口",
+          "criterion": "相对简单基线有稳定增益且消融充分",
+          "priority": "CONDITIONAL",
+          "status": "CONDITIONAL",
+          "statusLabel": "条件性工作",
+          "note": "若R016已足够回答论文问题则不启动"
         },
         {
           "runId": "R018",
+          "runNamespace": "mainline-v2",
+          "legacyRunIds": [],
           "runNumber": 18,
-          "milestone": "M4",
-          "milestoneName": "小型场景库",
-          "purpose": "搜索临界场景",
-          "system": "二分知识引导搜索",
-          "data": "漫顶边界",
-          "criterion": "临界发现效率",
+          "milestone": "M3",
+          "milestoneName": "模型评测、诊断与发布",
+          "purpose": "冻结论文证据与发布",
+          "system": "数据卡、模型卡、claim-evidence矩阵",
+          "data": "必要Run产物",
+          "criterion": "可复现包、主张边界和论文图表闭合",
           "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "3/3边界成功；阈值约0.541/1.076/1.516m，括号宽≤0.001m"
-        },
-        {
-          "runId": "R019",
-          "runNumber": 19,
-          "milestone": "M4",
-          "milestoneName": "小型场景库",
-          "purpose": "反事实一致性",
-          "system": "单变量干预",
-          "data": "成对场景",
-          "criterion": "最小性、方向性违反率",
-          "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "最小性100%；方向违反0；provenance完整率100%"
-        },
-        {
-          "runId": "R020",
-          "runNumber": 20,
-          "milestone": "M5",
-          "milestoneName": "模型与物理复核",
-          "purpose": "高保真抽样复核",
-          "system": "集成/高保真模型",
-          "data": "典型＋临界＋分歧场景",
-          "criterion": "状态一致率、峰值差异",
-          "priority": "NICE",
-          "status": "IN_PROGRESS",
-          "statusLabel": "进行中",
-          "note": "9案例分层选样、结果Schema和比较器已完成；0/9具备真实DEM/bathymetry/垂直基准/观测参数，外部运行0，未标DONE"
-        },
-        {
-          "runId": "R021",
-          "runNumber": 21,
-          "milestone": "M5",
-          "milestoneName": "模型与物理复核",
-          "purpose": "跨区域验证",
-          "system": "第二湖泊案例",
-          "data": "Tsho Rolpa 公开案例",
-          "criterion": "迁移失败类型",
-          "priority": "NICE",
-          "status": "IN_PROGRESS",
-          "statusLabel": "进行中",
-          "note": "候选/intake/test-only、12组P3指标、21个P0目标的24条证据和564帧参考数据查看器已完成；3/9适用要求ready，垂直基准、2019湖容、当前坝料与触发场景未闭合，尚未运行本项目低成本链"
-        },
-        {
-          "runId": "R022",
-          "runNumber": 22,
-          "milestone": "M6",
-          "milestoneName": "Benchmark",
-          "purpose": "构建 Benchmark v0.1",
-          "system": "3 个核心任务",
-          "data": "场景库 v0.1",
-          "criterion": "无泄漏划分、基线可复现",
-          "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "51条任务样本；体积层组隔离；9个JSONL、18张无答案输入卡、透明基线和严格评测器；质量检查全部通过"
-        },
-        {
-          "runId": "R023",
-          "runNumber": 23,
-          "milestone": "M5",
-          "milestoneName": "模型与物理复核",
-          "purpose": "建立阶段级验证证据矩阵",
-          "system": "P0—P4 证据分级与比较协议",
-          "data": "现场、重建、实验、模型、合成和缺口证据",
-          "criterion": "独立性、真值角色、指标、主张边界和自动质量门控",
-          "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "25条证据：A1 2、A2 5、B 10、C 5、D 1、X 2；明确代码复现不等于物理验证，完整同步现场真值仍缺失；3项自动测试通过"
-        },
-        {
-          "runId": "R024",
-          "runNumber": 24,
-          "milestone": "M5",
-          "milestoneName": "模型与物理复核",
-          "purpose": "建立独立阶段评测案例并运行当前模块",
-          "system": "P1—P4 外部测试套件",
-          "data": "Darvenne 98组、Bullard 41×6探头、Dabral 7组、Balmforth 4组",
-          "criterion": "外部误差、适用域分层、目标泄漏、哈希、数值覆盖率",
-          "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "共355条：351条可数值评分、P4 4条因同步水力/材料缺失保持不可评分；P2径向律系统低估且误差随距离扩大；求解器开发门槛通过"
-        },
-        {
-          "runId": "R025",
-          "runNumber": 25,
-          "milestone": "M5",
-          "milestoneName": "模型与物理复核",
-          "purpose": "建立可评测的二维传播求解器基线",
-          "system": "一阶Rusanov＋二阶MUSCL–SSPRK2",
-          "data": "Bullard冻结4次运行×P2—P7共24目标",
-          "criterion": "静水、均匀流、质量、CFL、正性、振幅和到达时间",
-          "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "119项总测试通过；二阶0.10m开发切片MAPE 32.19%、峰值时刻MAE 0.343s，优于一阶52.56%和径向55.48%；明确为开发诊断而非独立验证"
-        },
-        {
-          "runId": "R026",
-          "runNumber": 26,
-          "milestone": "M5",
-          "milestoneName": "模型与物理复核",
-          "purpose": "冻结求解器后执行已知数据集全量评测",
-          "system": "SWE2D v0.2固定提交a16afe6",
-          "data": "Bullard全部41次×P2—P7共246目标",
-          "criterion": "全覆盖、同配置、CFL、正性、振幅、到达时间和主张边界",
-          "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "41/41运行、246/246目标；MAPE 24.56%、R² 0.545、峰值时刻MAE 0.305s，优于径向MAPE 47.43%；属于已知数据集冻结评测，不标完全独立验证"
-        },
-        {
-          "runId": "R027",
-          "runNumber": 27,
-          "milestone": "M5",
-          "milestoneName": "模型与物理复核",
-          "purpose": "建立带固定bathymetry的静水保持传播基线",
-          "system": "Hydrostatic reconstruction SWE2D v0.3",
-          "data": "120×60二维合成起伏湖底＋局部自由面扰动",
-          "criterion": "lake-at-rest、质量、CFL、正性、平底一致性和真实网格场",
-          "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "静水自由面误差0、最大伪速度1.22e-15m/s、动态体积残差0、31帧查看器；当前一阶湿床，不标物理验证"
-        },
-        {
-          "runId": "R028",
-          "runNumber": 28,
-          "milestone": "M5",
-          "milestoneName": "模型与物理复核",
-          "purpose": "建立真实bathymetry网格接入契约与阻塞门控",
-          "system": "EPSG:32645＋凸包/距离门控IDW",
-          "data": "Tsho Rolpa 2019实测6,651点",
-          "criterion": "哈希、CRS、NoData、插值距离、垂直语义和solver readiness",
-          "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "51×50网格、455有效格；来源哈希通过；垂直基准、岸线掩膜、相对零点和表面DSM拼接未闭合，保持solver_ready=false"
-        },
-        {
-          "runId": "R029",
-          "runNumber": 29,
-          "milestone": "M5",
-          "milestoneName": "模型与物理复核",
-          "purpose": "降低带地形传播的数值耗散并保持静水平衡",
-          "system": "自由水面/速度MUSCL＋hydrostatic reconstruction＋SSP-RK2 v0.4",
-          "data": "120×60二维合成起伏湖底＋局部扰动",
-          "criterion": "lake-at-rest、质量、CFL、正性和一/二阶耗散比较",
-          "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "静水误差1.11e-16m、质量残差−1.29e-16；同算例二阶保留峰值0.00837m、一阶0.00295m；属于合成数值自检，不标物理验证或形式精度证明"
-        },
-        {
-          "runId": "R030",
-          "runNumber": 30,
-          "milestone": "M6",
-          "milestoneName": "Benchmark",
-          "purpose": "将二维求解网格封装为防泄漏的可评测时空场",
-          "system": "context/trajectory/targets三包＋manifest v0.1",
-          "data": "R029合成二阶地形算例31帧",
-          "criterion": "单位、维度、形状、文件/数组哈希、质量、可见性和证据角色",
-          "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "31×60×120 h/u/v/eta轨迹；最大体积漂移3.86e-16；公开上下文、任务依赖轨迹、默认隐藏目标；模拟非观测语义明确"
-        },
-        {
-          "runId": "R031",
-          "runNumber": 31,
-          "milestone": "M6",
-          "milestoneName": "Benchmark",
-          "purpose": "冻结首个二维前缀—未来多模态Benchmark",
-          "system": "Spatial Dynamics Pilot v0.1",
-          "data": "6源位置族×2振幅＝12场景",
-          "criterion": "场景族隔离、前缀截止、目标覆盖、CFL/守恒、哈希、基线和评测器",
-          "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "3任务36样本，8/2/2场景按4/1/1族隔离；8项门控通过；测试基线速度MAE0.001303m/s、分级F1=1，说明pilot偏易且只用于协议验证"
-        },
-        {
-          "runId": "R032",
-          "runNumber": 32,
-          "milestone": "M6",
-          "milestoneName": "Benchmark",
-          "purpose": "通过跨bathymetry与远场目标提高空间任务难度",
-          "system": "Spatial Dynamics Pilot v0.2",
-          "data": "4地形×2源位置×2宽度×2振幅＝32场景",
-          "criterion": "地形族隔离、远场目标、前缀截止、到达覆盖、CFL/守恒、哈希和难度基线",
-          "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "3任务96样本，16/8/8按2/1/1地形族隔离；全局摘要test到达R²0.352、透射F1=0.733；10项门控通过，仍为合成pilot"
-        },
-        {
-          "runId": "R033",
-          "runNumber": 33,
-          "milestone": "M6",
-          "milestoneName": "Benchmark",
-          "purpose": "审计空间任务的全局捷径与模态增量",
-          "system": "常数/全局摘要/源区几何/完整空间工程特征",
-          "data": "R032固定train/validation/test",
-          "criterion": "仅train地形组交叉验证、test误差、分类F1和主张边界",
-          "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "源区几何较全局摘要：峰值MAE−8.2%、到达MAE−48.4%、F1＋0.267；完整空间特征回归恶化，揭示2训练地形族下过拟合；非大模型消融"
-        },
-        {
-          "runId": "R034",
-          "runNumber": 34,
-          "milestone": "M6",
-          "milestoneName": "Benchmark",
-          "purpose": "扩充训练地形并审计原始栅格通道捷径",
-          "system": "6类训练地形＋四组108维栅格遮蔽",
-          "data": "R032固定validation/test",
-          "criterion": "train地形组选择、held-out误差、输入哈希和负结果边界",
-          "priority": "MUST",
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "note": "训练扩为48场景；无动态显著恶化，无bathymetry和仅末帧几乎不恶化；下一步改为早截止下游地形成对反事实"
+          "status": "PLANNED",
+          "statusLabel": "计划中",
+          "note": "不把条件性工作写成既定贡献"
         }
       ],
       "source": {
@@ -491,7 +343,7 @@
         "files": [
           "refine-logs/EXPERIMENT_TRACKER.md"
         ],
-        "executedAt": "2026-12-07T12:38:13+08:00",
+        "executedAt": "2026-12-09T15:44:16+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -524,81 +376,46 @@
     "milestones": {
       "rows": [
         {
-          "milestone": "M0",
-          "name": "知识与数据规范",
-          "total": 4,
-          "completed": 4,
-          "inProgress": 0,
-          "completionRate": 1.0,
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "runRange": "R001, R002, R003, R004"
-        },
-        {
           "milestone": "M1",
-          "name": "软件闭环",
-          "total": 3,
-          "completed": 3,
+          "name": "P0—P4过程底座",
+          "total": 7,
+          "completed": 7,
           "inProgress": 0,
+          "deferred": 0,
+          "planned": 0,
+          "conditional": 0,
           "completionRate": 1.0,
           "status": "DONE",
           "statusLabel": "已完成",
-          "runRange": "R005, R006, R007"
+          "runRange": "R001, R002, R003, R004, R005, R006, R007"
         },
         {
           "milestone": "M2",
-          "name": "真实方法单场景",
-          "total": 6,
-          "completed": 6,
+          "name": "Benchmark测量有效性与构建",
+          "total": 7,
+          "completed": 4,
           "inProgress": 0,
-          "completionRate": 1.0,
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "runRange": "R008, R009, R010, R011, R012, R013"
+          "deferred": 0,
+          "planned": 3,
+          "conditional": 0,
+          "completionRate": 0.5714285714285714,
+          "status": "PLANNED",
+          "statusLabel": "计划中",
+          "runRange": "R008, R009, R010, R011, R012, R013, R014"
         },
         {
           "milestone": "M3",
-          "name": "全过程可视化",
-          "total": 3,
-          "completed": 3,
+          "name": "模型评测、诊断与发布",
+          "total": 4,
+          "completed": 0,
           "inProgress": 0,
-          "completionRate": 1.0,
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "runRange": "R014, R015, R016"
-        },
-        {
-          "milestone": "M4",
-          "name": "小型场景库",
-          "total": 3,
-          "completed": 3,
-          "inProgress": 0,
-          "completionRate": 1.0,
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "runRange": "R017, R018, R019"
-        },
-        {
-          "milestone": "M5",
-          "name": "模型与物理复核",
-          "total": 9,
-          "completed": 7,
-          "inProgress": 2,
-          "completionRate": 0.7777777777777778,
-          "status": "IN_PROGRESS",
-          "statusLabel": "进行中",
-          "runRange": "R020, R021, R023, R024, R025, R026, R027, R028, R029"
-        },
-        {
-          "milestone": "M6",
-          "name": "Benchmark",
-          "total": 6,
-          "completed": 6,
-          "inProgress": 0,
-          "completionRate": 1.0,
-          "status": "DONE",
-          "statusLabel": "已完成",
-          "runRange": "R022, R030, R031, R032, R033, R034"
+          "deferred": 0,
+          "planned": 3,
+          "conditional": 1,
+          "completionRate": 0.0,
+          "status": "PLANNED",
+          "statusLabel": "计划中",
+          "runRange": "R015, R016, R017, R018"
         }
       ],
       "methods": [
@@ -613,7 +430,7 @@
           "refine-logs/EXPERIMENT_TRACKER.md",
           "PROJECT_ROADMAP.md"
         ],
-        "executedAt": "2026-12-07T12:38:13+08:00",
+        "executedAt": "2026-12-09T15:44:16+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -647,12 +464,12 @@
     "summary": {
       "rows": [
         {
-          "totalTasks": 34,
-          "completedTasks": 32,
-          "inProgressTasks": 2,
-          "testsPassed": 186,
-          "trainingTerrains": 6,
-          "trainingScenarios": 48
+          "totalTasks": 18,
+          "completedTasks": 11,
+          "inProgressTasks": 0,
+          "plannedTasks": 6,
+          "conditionalTasks": 1,
+          "runNamespace": "mainline-v2"
         }
       ],
       "source": {
@@ -662,7 +479,7 @@
           "README.md",
           "benchmark/spatial_v0.2/raster_ablation_results.json"
         ],
-        "executedAt": "2026-12-07T12:38:13+08:00",
+        "executedAt": "2026-12-09T15:44:16+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -733,14 +550,14 @@
         }
       ],
       "source": {
-        "label": "Benchmark版本",
+        "label": "历史pilot版本（legacy-v1编号，非当前正式数据规模）",
         "files": [
           "benchmark/v0.1/DATA_CARD.md",
           "benchmark/spatial_v0.1/DATA_CARD.md",
           "benchmark/spatial_v0.2/DATA_CARD.md",
           "benchmark/spatial_v0.2/RASTER_ABLATION.md"
         ],
-        "executedAt": "2026-12-07T12:38:13+08:00",
+        "executedAt": "2026-12-09T15:44:16+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -812,7 +629,7 @@
         "files": [
           "benchmark/spatial_v0.2/ablation_results.json"
         ],
-        "executedAt": "2026-12-07T12:38:13+08:00",
+        "executedAt": "2026-12-09T15:44:16+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -881,7 +698,7 @@
         "files": [
           "benchmark/spatial_v0.2/raster_ablation_results.json"
         ],
-        "executedAt": "2026-12-07T12:38:13+08:00",
+        "executedAt": "2026-12-09T15:44:16+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -914,7 +731,7 @@
       "rows": [
         {
           "category": "路线",
-          "runId": "R000",
+          "runId": "文档",
           "title": "当前研究路线",
           "path": "RESEARCH_ROUTE_CURRENT.md",
           "href": "/RESEARCH_ROUTE_CURRENT.md",
@@ -924,17 +741,27 @@
         },
         {
           "category": "路线",
-          "runId": "R000",
+          "runId": "文档",
           "title": "总体规划与进度",
           "path": "PROJECT_ROADMAP.md",
           "href": "/PROJECT_ROADMAP.md",
           "githubHref": "https://github.com/wrlllll/glof-process-benchmark/blob/main/PROJECT_ROADMAP.md",
-          "description": "R001—R034里程碑和下一步门槛",
+          "description": "mainline-v2 R001—R018有效证据、范围与停止条件",
+          "status": "available"
+        },
+        {
+          "category": "路线",
+          "runId": "文档",
+          "title": "旧资产与恢复条件",
+          "path": "archive/legacy_scope/LEGACY_ASSET_INDEX.md",
+          "href": "/archive/legacy_scope/LEGACY_ASSET_INDEX.md",
+          "githubHref": "https://github.com/wrlllll/glof-process-benchmark/blob/main/archive/legacy_scope/LEGACY_ASSET_INDEX.md",
+          "description": "旧Run、复用价值、暂停原因和保留位置",
           "status": "available"
         },
         {
           "category": "评测",
-          "runId": "R024",
+          "runId": "legacy R024",
           "title": "独立阶段评测",
           "path": "artifacts/validation/R024_independent_stage_evaluation_v0.1.md",
           "href": "/artifacts/validation/R024_independent_stage_evaluation_v0.1.md",
@@ -944,7 +771,7 @@
         },
         {
           "category": "求解器",
-          "runId": "R026",
+          "runId": "legacy R026",
           "title": "Bullard全41次冻结评测",
           "path": "artifacts/solver/R026_locked_all41_evaluation_v0.2.md",
           "href": "/artifacts/solver/R026_locked_all41_evaluation_v0.2.md",
@@ -954,7 +781,7 @@
         },
         {
           "category": "求解器",
-          "runId": "R029",
+          "runId": "legacy R029",
           "title": "二阶地形SWE2D",
           "path": "artifacts/solver/R029_second_order_topographic_swe2d_v0.4.md",
           "href": "/artifacts/solver/R029_second_order_topographic_swe2d_v0.4.md",
@@ -964,7 +791,7 @@
         },
         {
           "category": "数据",
-          "runId": "R030",
+          "runId": "legacy R030",
           "title": "时空场数据契约",
           "path": "artifacts/solver/R030_spatiotemporal_field_bundle_v0.1.md",
           "href": "/artifacts/solver/R030_spatiotemporal_field_bundle_v0.1.md",
@@ -974,7 +801,7 @@
         },
         {
           "category": "Benchmark",
-          "runId": "R031",
+          "runId": "legacy R031",
           "title": "空间动力学v0.1",
           "path": "benchmark/spatial_v0.1/DATA_CARD.md",
           "href": "/benchmark/spatial_v0.1/DATA_CARD.md",
@@ -984,7 +811,7 @@
         },
         {
           "category": "Benchmark",
-          "runId": "R032",
+          "runId": "legacy R032",
           "title": "跨地形空间v0.2",
           "path": "benchmark/spatial_v0.2/DATA_CARD.md",
           "href": "/benchmark/spatial_v0.2/DATA_CARD.md",
@@ -994,7 +821,7 @@
         },
         {
           "category": "消融",
-          "runId": "R033",
+          "runId": "legacy R033",
           "title": "空间模态与捷径消融",
           "path": "benchmark/spatial_v0.2/ABLATION.md",
           "href": "/benchmark/spatial_v0.2/ABLATION.md",
@@ -1004,7 +831,7 @@
         },
         {
           "category": "消融",
-          "runId": "R034",
+          "runId": "legacy R034",
           "title": "原始栅格遮蔽",
           "path": "benchmark/spatial_v0.2/RASTER_ABLATION.md",
           "href": "/benchmark/spatial_v0.2/RASTER_ABLATION.md",
@@ -1014,7 +841,7 @@
         },
         {
           "category": "文献",
-          "runId": "R000",
+          "runId": "文档",
           "title": "原型论文与技术依据",
           "path": "literature/PROTOTYPE_PAPERS.md",
           "href": "/literature/PROTOTYPE_PAPERS.md",
@@ -1029,7 +856,7 @@
           "MANIFEST.md",
           "README.md"
         ],
-        "executedAt": "2026-12-07T12:38:13+08:00",
+        "executedAt": "2026-12-09T15:44:16+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -1105,7 +932,7 @@
           "visualization/README.md",
           "artifacts/solver/README.md"
         ],
-        "executedAt": "2026-12-07T12:38:13+08:00",
+        "executedAt": "2026-12-09T15:44:16+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -1201,7 +1028,7 @@
           "artifacts/s1/README.md",
           "artifacts/s3/README.md"
         ],
-        "executedAt": "2026-12-07T12:38:13+08:00",
+        "executedAt": "2026-12-09T15:44:16+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -1238,38 +1065,29 @@
         {
           "order": 1,
           "contentId": "内容一",
-          "title": "全过程知识表示与场景构建",
-          "coreQuestion": "如何把质量体入湖—涌浪—传播—漫顶—侵蚀表示成可计算、可追溯的统一过程？",
-          "work": "建立变量字典、状态约束、模块接口、场景Schema、过程图和场景库。",
-          "contribution": "让不同模型、数据与多模态输入共享同一过程语义，是仿真、Benchmark和模型推理的共同底座。",
-          "deliverable": "P0—P4知识结构、18场景pilot、反事实与provenance"
+          "title": "P0—P4可执行过程底座",
+          "coreQuestion": "怎样为任务提供可追溯的变量、状态、标签与适用域？",
+          "work": "复用过程契约、降阶链、阶段证据、SWE2D与时空数据接口。",
+          "contribution": "已有支撑：统一过程语义与标签来源；物理模块按任务需要冻结。",
+          "deliverable": "主线R001—R007已完成；不是统一二维全过程耦合"
         },
         {
           "order": 2,
           "contentId": "内容二",
-          "title": "多保真物理仿真与标签校验",
-          "coreQuestion": "哪些低成本标签可信，哪些场景必须由二维或外部高保真模型复核？",
-          "work": "比较经验链、二维浅水求解器、公开实验与真实bathymetry接入契约。",
-          "contribution": "不把单一公式或求解器当真值，而是建立误差、适用域和模型分歧证据。",
-          "deliverable": "355条阶段案例、SWE2D、41次全量评测、时空场包"
+          "title": "过程约束的多模态Benchmark",
+          "coreQuestion": "任务是否确实需要目标信息，还是可以依赖身份、幅值或模板？",
+          "work": "以BF1为核心，检验因果配对、输入门禁、源×地形可识别性和模态增量。",
+          "contribution": "预期贡献：可审计任务有效性；BF2/BF3仅作有限诊断切片。",
+          "deliverable": "主线R008—R011开发已完成；R012尚未实现，G2尚未运行"
         },
         {
           "order": 3,
           "contentId": "内容三",
-          "title": "空间多模态 Benchmark",
-          "coreQuestion": "模型能否从地形、过程帧、结构化变量和文本中预测未来灾害过程？",
-          "work": "冻结前缀—未来任务、地形族隔离、严格评测器、捷径和模态遮蔽。",
-          "contribution": "把‘看起来会分析’转化为可复现的跨场景预测、反事实和过程推理能力。",
-          "deliverable": "空间v0.1/v0.2、96条任务样本、R033/R034审计"
-        },
-        {
-          "order": 4,
-          "contentId": "内容四",
-          "title": "知识增强多模态模型",
-          "coreQuestion": "过程知识和工具调用能否提升多模态模型的可解释性与跨地形泛化？",
-          "work": "在任务消除明显捷径后，对比结构化、视觉、多模态和知识增强模型。",
-          "contribution": "将博士工作的算法重心放在Benchmark与多模态推理，而非无限扩张机理求解器。",
-          "deliverable": "当前为下一阶段；须先通过早截止与地形成对反事实门槛"
+          "title": "模型评测与过程级诊断",
+          "coreQuestion": "模型错在哪里，能否归因到过程、证据或适用域？",
+          "work": "数据冻结后给出参考解法、统一MLLM评测和阶段错误分析。",
+          "contribution": "预期贡献：能力剖面与可复现诊断；过程增强新方法为条件项。",
+          "deliverable": "主线R015—R018计划；尚无正式模型性能结论"
         }
       ],
       "source": {
@@ -1279,7 +1097,7 @@
           "PROJECT_ROADMAP.md",
           "RESEARCH_ROUTE_CURRENT.md"
         ],
-        "executedAt": "2026-12-07T12:38:13+08:00",
+        "executedAt": "2026-12-09T15:44:16+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -1358,7 +1176,7 @@
           "artifacts/solver/R027_topographic_well_balanced_swe2d_v0.3.md",
           "artifacts/s7/R021_Tsho_Rolpa_case_selection_v0.1.md"
         ],
-        "executedAt": "2026-12-07T12:38:13+08:00",
+        "executedAt": "2026-12-09T15:44:16+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",

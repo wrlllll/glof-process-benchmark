@@ -1,9 +1,25 @@
 # Research Output Manifest
 
-> Auto-maintained by ARIS skills. Tracks all generated artifacts across the research lifecycle.
+> 历史产物账本。旧条目的Run编号属于legacy-v1，描述保留当时语义；当前mainline-v2映射与状态见refine-logs/MAINLINE_RUN_MAP.json和EXPERIMENT_TRACKER.md。
 
 | Timestamp | Skill | File | Stage | Description |
 |-----------|-------|------|-------|-------------|
+| 2026-12-09 | direct audit and repair | README.md; PROJECT_ROADMAP.md; HANDOFF.md; CURRENT_WORK_SUMMARY.md | scope/audit | 统一三部分主线，BF1核心、BF2/BF3有限诊断，区分完整瞬时状态与部分观测时序任务 |
+| 2026-12-09 | direct audit and repair | refine-logs/MAINLINE_RUN_MAP.json; refine-logs/EXPERIMENT_TRACKER.md; refine-logs/EXPERIMENT_PLAN.md | planning | 18项mainline-v2映射，覆盖37项legacy工作，R012尚未实施、R017条件性 |
+| 2026-12-09 | direct archival | archive/legacy_scope/LEGACY_ASSET_INDEX.md; archive/legacy_scope/pre_audit_20261209/ | archive | 旧路线正文、原消融方案、原敏感性解释完整保留；有效实现和证据继续留在原目录 |
+| 2026-12-09 | direct audit and repair | src/glof_pipeline/benchmark_causal_pairs.py; artifacts/benchmark/causal_pair_sensitivity_v0.1.json | validation/correction | 原连续G1=false、探索分类pilot=true；仅修正解释，不更改场景、配置和测量值 |
+| 2026-12-09 | direct implementation | scripts/audit_research_state.py; tests/test_benchmark_causal_pairs.py; tests/test_research_dashboard_data.py | validation | 检查Run映射/证据路径/链接和冻结指标一致性，防止替代分类规则冒充原G1 |
+| 2026-12-09 | data-analytics:build-dashboard | scripts/build_research_dashboard_data.py; frontend/research-dashboard/src/content/dashboard/ | presentation/correction | 看板三部分研究、当前状态和legacy编号，保留已有展示行为 |
+| 2026-12-09 | audit synthesis | artifacts/benchmark/RESEARCH_AUDIT_20261209.md | findings | 整体审计发现、修正、科学边界和未完成事项 |
+| 2026-12-07 | ablation-planner + direct synthesis | BENCHMARK_ENGINEERING_FRAMEWORK.md | planning/scope | Benchmark优先工程分层、任务族、Run序列、R035条件性延期与停止规则 |
+| 2026-12-07 | direct synthesis | artifacts/benchmark/R036_benchmark_scope_and_task_dependency_v0.1.md; artifacts/benchmark/task_dependency_matrix_v0.1.json | planning/contract | 三任务族、P0—P4停止深度、机器可读依赖和Go/No-Go规则 |
+| 2026-12-07 | ablation-planner | artifacts/benchmark/R036_preregistered_ablation_plan_v0.1.md | planning/ablation | 审稿视角的关键消融、运行顺序、门槛、失败动作与算力边界 |
+| 2026-12-07 | direct implementation | src/glof_pipeline/benchmark_causal_pairs.py; tests/test_benchmark_causal_pairs.py | implementation/validation | R037开发配对规格、下游地形干预、紧支撑源、保守接触门槛和单元测试 |
+| 2026-12-07 | experiment synthesis | artifacts/benchmark/R037_early_cutoff_causal_pairs_v0.1.md | findings | R037几何门槛、未运行PDE边界和下一smoke条件 |
+| 2026-12-07 | direct maintenance | scripts/build_research_dashboard_data.py; tests/test_research_dashboard_data.py | implementation/validation | 研究看板支持M7与37项任务，并回归检查R037映射 |
+| 2026-12-08 | direct implementation | scripts/run_causal_pair_pilot_v0_1.py; scripts/run_causal_pair_sensitivity_v0_1.py | experiment/validation | R037八场景PDE smoke、细网格与紧CFL敏感性检查 |
+| 2026-12-08 | generated results | artifacts/benchmark/causal_pair_pde_smoke_initial_v0.1.json; artifacts/benchmark/causal_pair_pde_smoke_downstream_contrast_v2.json; artifacts/benchmark/causal_pair_sensitivity_downstream_contrast_v2.json | results/negative | 保留初始0/4与第二轮敏感性1/4失败证据 |
+| 2026-12-08 | generated results | artifacts/benchmark/causal_pair_pde_smoke_v0.1.json; artifacts/benchmark/causal_pair_sensitivity_v0.1.json | results/validation | 第三轮smoke 4/4、传播状态敏感性3/4，G1通过；连续峰值未通过5倍门槛 |
 | 2026-12-07 | direct synthesis | HANDOFF.md | documentation | 新会话交接：范围收敛、资产分类、R035下一步、冻结项与科学边界 |
 | 2026-12-07 | direct synthesis | CURRENT_WORK_SUMMARY.md | documentation | 当前全部工作的统一总结：完成度、定量结果、可视化、科学边界与下一步路线 |
 | 2026-11-27 12:00 | /experiment-plan | refine-logs/EXPERIMENT_PLAN_20261127_120020.md | implementation | 研究内容一分阶段执行与实验计划 |

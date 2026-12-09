@@ -84,8 +84,8 @@ function ResearchTab({ shell }) {
     <SectionHeader id="research-title" as="h1" title="我们在研究什么" />
     <div className="research-thesis">
       <span>博士研究主线</span>
-      <h2>构建一个可计算、可观察、可评测的冰碛堰塞湖全过程多模态研究体系</h2>
-      <p>机理研究负责提供过程结构、仿真场和可信边界；研究重心落在场景构建、Benchmark与后续多模态推理，而不是无限扩张求解器复杂度。</p>
+      <h2>用过程底座构建可审计的多模态Benchmark，评测并诊断模型能力</h2>
+      <p>过程底座已具备，当前重点是任务有效性。BF1空间传播为核心，跨阶段反事实与证据判断作为有限诊断切片；正式模型评测尚未开始。</p>
     </div>
     <Section id="process-section" title="灾害全过程" spacing="section">
       <DataComponent variant="card" id="process-chain" queryId="process_stages" kind="custom"
@@ -178,7 +178,7 @@ function ContentsTab({ shell }) {
   const contents = shell.reviewedRows("research_content", ["order"]);
   return <>
     <SectionHeader id="contents-title" as="h1" title="研究内容" />
-    <p className="page-intro">四部分不是彼此独立的堆叠：过程知识定义语义，多保真仿真提供可评测数据，Benchmark消除捷径，最后才进入多模态模型。</p>
+    <p className="page-intro">三部分沿证据链连接：P0—P4底座提供过程与标签，Benchmark检验任务有效性，模型评测给出能力剖面与过程诊断。</p>
     <DataComponent variant="plain" id="research-contents" queryId="research_content" kind="custom"
       title="研究内容与贡献" displayRows={contents} sourceRows={contents}>
       <ResearchContents rows={contents} onOpenSimulation={() => shell.exploreDashboard?.("simulation", {})}

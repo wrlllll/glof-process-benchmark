@@ -28,8 +28,8 @@ class ResearchDashboardDataTests(unittest.TestCase):
 
     def test_research_content_has_contributions(self):
         rows = self.builder.research_content_rows()
-        self.assertEqual(len(rows), 4)
-        self.assertEqual(rows[0]["title"], "全过程知识表示与场景构建")
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[0]["title"], "P0—P4可执行过程底座")
         self.assertTrue(all(row["contribution"] and row["deliverable"] for row in rows))
 
     def test_simulation_catalog_exposes_four_viewers(self):
@@ -44,6 +44,19 @@ class ResearchDashboardDataTests(unittest.TestCase):
         for query_id in ("process_stages", "research_content", "simulations", "r033", "r034"):
             self.assertIn(query_id, snapshot["queries"])
         self.assertEqual(snapshot["buildStatus"], "creating")
+
+    def test_tracker_exposes_benchmark_first_milestone(self):
+        tasks = self.builder.read_tasks()
+        self.assertEqual([row["runId"] for row in tasks],
+                         [f"R{n:03d}" for n in range(1, 19)])
+        self.assertTrue(all(row["runNamespace"] == "mainline-v2" for row in tasks))
+        self.assertEqual(next(row for row in tasks if row["runId"] == "R012")["status"], "PLANNED")
+        self.assertEqual(next(row for row in tasks if row["runId"] == "R017")["status"], "CONDITIONAL")
+        self.assertEqual(tasks[10]["legacyRunIds"], ["R037"])
+        milestones = self.builder.milestone_rows(tasks)
+        self.assertEqual([row["milestone"] for row in milestones], ["M1", "M2", "M3"])
+        self.assertEqual(milestones[-1]["status"], "PLANNED")
+        self.assertEqual(self.builder.milestone_rows([]), [])
 
     def test_simulation_viewers_are_embedded_instead_of_downloaded(self):
         dashboard_source = (

@@ -1,0 +1,168 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-12-07",
+  "decision": "benchmark_first_freeze_physics_unless_task_required",
+  "paper_question": "Can multimodal models jointly use terrain, early dynamics, process conditions, and evidence semantics to reason about spatiotemporal evolution, cross-stage counterfactuals, and conclusion boundaries?",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "name": "executable_process_grounding",
+      "minimum_evidence": [
+        "state_and_constraint_validation",
+        "module_replacement_and_failure_propagation",
+        "counterfactual_minimality",
+        "provenance_and_evidence_role_traceability"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "name": "causal_multimodal_complementarity",
+      "minimum_evidence": [
+        "early_cutoff_causal_pairs",
+        "no_bathymetry_ablation_drop",
+        "no_dynamics_ablation_drop",
+        "last_frame_only_ablation_drop",
+        "group_isolated_frozen_test"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "name": "process_level_model_diagnosis",
+      "minimum_evidence": [
+        "unimodal_and_multimodal_baselines",
+        "p0_p4_error_attribution",
+        "counterfactual_consistency",
+        "ood_and_abstention_analysis"
+      ]
+    }
+  ],
+  "frozen_foundation": {
+    "P0": "scenario boundary, intervention semantics, evidence role, and validation",
+    "P1": "low-fidelity adapter and traceable source-condition contract",
+    "P2": "fixed-topography wet-only SWE2D spatiotemporal generator",
+    "P3": "low-fidelity overtopping state and discharge adapter",
+    "P4": "screening state, evidence gap, and abstention semantics"
+  },
+  "task_families": [
+    {
+      "task_family_id": "BF1_EARLY_DYNAMICS_TERRAIN_FORECAST",
+      "research_question": "Does the model need both downstream terrain and pre-interaction dynamics to predict hidden far-field evolution?",
+      "process_stages": [
+        "P2"
+      ],
+      "required_modalities": [
+        "bathymetry_array_or_image",
+        "early_surface_and_speed_sequence",
+        "minimal_structured_task_metadata"
+      ],
+      "target_types": [
+        "far_field_arrival",
+        "far_field_peak",
+        "transmission_or_path_state"
+      ],
+      "label_source": "frozen_swe2d_hidden_future",
+      "minimum_fidelity": "fixed_topography_wet_only_swe2d",
+      "shortcut_risks": [
+        "last_frame_state",
+        "global_amplitude_summary",
+        "source_parameter_leakage",
+        "terrain_family_identifier",
+        "post_interaction_prefix"
+      ],
+      "required_ablations": [
+        "no_bathymetry",
+        "no_dynamics",
+        "last_frame_only",
+        "global_summary_only",
+        "bathymetry_trajectory_mismatch"
+      ],
+      "requires_parameterized_mass_swe2d": false
+    },
+    {
+      "task_family_id": "BF2_CROSS_STAGE_COUNTERFACTUAL",
+      "research_question": "Can the model identify where a minimal intervention first changes the process and which downstream conclusions remain supported?",
+      "process_stages": [
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "required_modalities": [
+        "baseline_and_intervention_conditions",
+        "paired_process_evidence",
+        "structured_stage_or_provenance_context"
+      ],
+      "target_types": [
+        "first_changed_stage",
+        "downstream_state_transition",
+        "supported_unknown_or_unsupported_conclusion"
+      ],
+      "label_source": "process_constraints_low_fidelity_chain_and_explicit_evidence_gaps",
+      "minimum_fidelity": "executable_low_fidelity_chain_with_provenance",
+      "shortcut_risks": [
+        "intervention_magnitude_threshold",
+        "answer_leakage_in_text",
+        "single_card_final_state",
+        "p3_p4_state_conflation"
+      ],
+      "required_ablations": [
+        "structured_only",
+        "text_only",
+        "single_scenario_without_pair",
+        "remove_stage_context",
+        "shuffle_intervention_pair"
+      ],
+      "requires_parameterized_mass_swe2d": false
+    },
+    {
+      "task_family_id": "BF3_EVIDENCE_APPLICABILITY_ABSTENTION",
+      "research_question": "Can the model distinguish evidence roles, applicability limits, fidelity conflicts, and cases that require abstention?",
+      "process_stages": [
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "required_modalities": [
+        "evidence_text",
+        "structured_provenance_and_applicability",
+        "process_or_result_representation"
+      ],
+      "target_types": [
+        "evidence_role",
+        "applicable_or_out_of_domain",
+        "conflict_resolution",
+        "answer_or_abstain"
+      ],
+      "label_source": "evidence_registry_model_registry_and_process_state_constraints",
+      "minimum_fidelity": "semantic_and_provenance_complete_no_new_physics",
+      "shortcut_risks": [
+        "source_name_memorization",
+        "template_wording",
+        "direct_status_token",
+        "class_imbalance"
+      ],
+      "required_ablations": [
+        "remove_provenance",
+        "remove_evidence_text",
+        "paraphrase_templates",
+        "mask_source_names",
+        "conflicting_modalities"
+      ],
+      "requires_parameterized_mass_swe2d": false
+    }
+  ],
+  "r035_gate": {
+    "status": "deferred_conditional",
+    "all_conditions_required": [
+      "at_least_two_frozen_core_tasks_start_before_wave_formation",
+      "existing_source_conditions_cannot_support_those_tasks",
+      "public_validation_case_and_error_thresholds_are_available",
+      "implementation_does_not_displace_r037_to_r042"
+    ],
+    "currently_satisfied": false
+  },
+  "next_run": "R037_EARLY_CUTOFF_CAUSAL_PAIR_PILOT"
+}

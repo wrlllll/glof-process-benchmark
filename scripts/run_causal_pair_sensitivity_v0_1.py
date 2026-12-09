@@ -1,0 +1,73 @@
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SRC = REPO_ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from glof_pipeline.benchmark_causal_pairs import (  # noqa: E402
+    assess_numerical_sensitivity,
+    default_causal_pair_specs,
+    simulate_causal_pair_scenario,
+)
+from glof_pipeline.serialization import write_json  # noqa: E402
+
+
+OUTPUT_PATH = (
+    REPO_ROOT
+    / "artifacts"
+    / "benchmark"
+    / "causal_pair_sensitivity_v0.1.json"
+)
+
+
+def _run_variant(
+    name: str, *, grid_spacing_m: float, cfl_target: float
+):
+    results = []
+    specs = default_causal_pair_specs()
+    for index, spec in enumerate(specs, start=1):
+        print(f"[{name} {index}/{len(specs)}] {spec.scenario_id}")
+        results.append(
+            simulate_causal_pair_scenario(
+                spec,
+                grid_spacing_m=grid_spacing_m,
+                cfl_target=cfl_target,
+            )
+        )
+    return results
+
+
+def main() -> int:
+    baseline = _run_variant(
+        "baseline", grid_spacing_m=0.10, cfl_target=0.35
+    )
+    refined = _run_variant(
+        "refined", grid_spacing_m=0.075, cfl_target=0.35
+    )
+    tighter_cfl = _run_variant(
+        "tighter-cfl", grid_spacing_m=0.10, cfl_target=0.25
+    )
+    report = assess_numerical_sensitivity(baseline, refined, tighter_cfl)
+    write_json(OUTPUT_PATH, report)
+    print(json.dumps(
+        {
+            "output": str(OUTPUT_PATH.relative_to(REPO_ROOT)),
+            "robust_pair_fraction": report["robust_pair_fraction"],
+            "sensitivity_gate_pass": report["sensitivity_gate_pass"],
+            "g1_final_pass": report["g1_final_pass"],
+            "categorical_pilot_pass": report["categorical_pilot_pass"],
+        },
+        ensure_ascii=False,
+        indent=2,
+    ))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

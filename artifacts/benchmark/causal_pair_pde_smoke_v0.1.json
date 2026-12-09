@@ -1,0 +1,376 @@
+{
+  "blocking_requirements": [
+    "grid_and_time_step_sensitivity_not_run"
+  ],
+  "design_iteration": "downstream_blocking_v3",
+  "forecast_end_s": 2.5,
+  "g1_final_pass": null,
+  "geometry": {
+    "all_pairs_geometry_valid": true,
+    "design_iteration": "downstream_blocking_v3",
+    "intervention_x_min_m": 3.8,
+    "pair_count": 4,
+    "pairs": [
+      {
+        "conservative_contact_lower_bound_s": 0.5756224160782044,
+        "downstream_maximum_bed_difference_m": 0.7200000000000001,
+        "member_ids": [
+          "A",
+          "B"
+        ],
+        "pair_id": "CAUSAL_PAIR_01",
+        "prefix_end_s": 0.25,
+        "prefix_margin_s": 0.3256224160782044,
+        "terrain_family_id": "PAIR_FAMILY_A",
+        "upstream_maximum_bed_difference_m": 0.0
+      },
+      {
+        "conservative_contact_lower_bound_s": 0.4961472664750891,
+        "downstream_maximum_bed_difference_m": 0.7447999999999999,
+        "member_ids": [
+          "A",
+          "B"
+        ],
+        "pair_id": "CAUSAL_PAIR_02",
+        "prefix_end_s": 0.25,
+        "prefix_margin_s": 0.2461472664750891,
+        "terrain_family_id": "PAIR_FAMILY_B",
+        "upstream_maximum_bed_difference_m": 0.0
+      },
+      {
+        "conservative_contact_lower_bound_s": 0.5340230381803011,
+        "downstream_maximum_bed_difference_m": 0.74,
+        "member_ids": [
+          "A",
+          "B"
+        ],
+        "pair_id": "CAUSAL_PAIR_03",
+        "prefix_end_s": 0.25,
+        "prefix_margin_s": 0.28402303818030106,
+        "terrain_family_id": "PAIR_FAMILY_C",
+        "upstream_maximum_bed_difference_m": 0.0
+      },
+      {
+        "conservative_contact_lower_bound_s": 0.48542758900756716,
+        "downstream_maximum_bed_difference_m": 0.7448,
+        "member_ids": [
+          "A",
+          "B"
+        ],
+        "pair_id": "CAUSAL_PAIR_04",
+        "prefix_end_s": 0.25,
+        "prefix_margin_s": 0.23542758900756716,
+        "terrain_family_id": "PAIR_FAMILY_D",
+        "upstream_maximum_bed_difference_m": 0.0
+      }
+    ],
+    "pilot_id": "GLOF_EARLY_CUTOFF_CAUSAL_PAIR_PILOT_V0_1",
+    "prefix_end_s": 0.25,
+    "scenario_count": 8
+  },
+  "git": {
+    "revision": "537cad8d41c993e2bef2560ebe5bf0cddcfeb8ee",
+    "status_entry_count": 18,
+    "working_tree_dirty": true
+  },
+  "grid_and_time_step_sensitivity_run": false,
+  "meaningful_pair_count": 4,
+  "meaningful_pair_fraction": 1.0,
+  "numerical_quality_pass": true,
+  "output_interval_s": 0.05,
+  "pair_count": 4,
+  "pairs": [
+    {
+      "actual_contact_times_s": [
+        0.8,
+        0.8
+      ],
+      "contact_after_prefix_pass": true,
+      "far_field_arrival_difference_s": null,
+      "far_field_arrival_times_s": [
+        2.45,
+        null
+      ],
+      "far_field_peak_values_m": [
+        0.0012129917981927862,
+        0.00038465208658589045
+      ],
+      "meaningful_target_difference_pass": true,
+      "member_scenario_ids": [
+        "CAUSAL_PAIR_01_A",
+        "CAUSAL_PAIR_01_B"
+      ],
+      "pair_id": "CAUSAL_PAIR_01",
+      "prefix_maximum_speed_difference_m_s": 5.511969140976296e-16,
+      "prefix_maximum_surface_difference_m": 2.220446049250313e-16,
+      "prefix_similarity_pass": true,
+      "relative_far_field_peak_difference": 0.6828897877471419,
+      "terrain_family_id": "PAIR_FAMILY_A"
+    },
+    {
+      "actual_contact_times_s": [
+        0.7000000000000001,
+        0.7000000000000001
+      ],
+      "contact_after_prefix_pass": true,
+      "far_field_arrival_difference_s": null,
+      "far_field_arrival_times_s": [
+        1.7000000000000002,
+        null
+      ],
+      "far_field_peak_values_m": [
+        0.0011052726643393518,
+        0.0004899164884936136
+      ],
+      "meaningful_target_difference_pass": true,
+      "member_scenario_ids": [
+        "CAUSAL_PAIR_02_A",
+        "CAUSAL_PAIR_02_B"
+      ],
+      "pair_id": "CAUSAL_PAIR_02",
+      "prefix_maximum_speed_difference_m_s": 1.4944616817239765e-15,
+      "prefix_maximum_surface_difference_m": 9.992007221626409e-16,
+      "prefix_similarity_pass": true,
+      "relative_far_field_peak_difference": 0.5567460371541456,
+      "terrain_family_id": "PAIR_FAMILY_B"
+    },
+    {
+      "actual_contact_times_s": [
+        0.75,
+        0.75
+      ],
+      "contact_after_prefix_pass": true,
+      "far_field_arrival_difference_s": null,
+      "far_field_arrival_times_s": [
+        1.5,
+        null
+      ],
+      "far_field_peak_values_m": [
+        0.0021021415533440946,
+        0.0007171090212727549
+      ],
+      "meaningful_target_difference_pass": true,
+      "member_scenario_ids": [
+        "CAUSAL_PAIR_03_A",
+        "CAUSAL_PAIR_03_B"
+      ],
+      "pair_id": "CAUSAL_PAIR_03",
+      "prefix_maximum_speed_difference_m_s": 5.23312225622187e-16,
+      "prefix_maximum_surface_difference_m": 2.220446049250313e-16,
+      "prefix_similarity_pass": true,
+      "relative_far_field_peak_difference": 0.658867396378719,
+      "terrain_family_id": "PAIR_FAMILY_C"
+    },
+    {
+      "actual_contact_times_s": [
+        0.7000000000000001,
+        0.7000000000000001
+      ],
+      "contact_after_prefix_pass": true,
+      "far_field_arrival_difference_s": null,
+      "far_field_arrival_times_s": [
+        1.75,
+        null
+      ],
+      "far_field_peak_values_m": [
+        0.0010490980294677321,
+        0.0005159602327274859
+      ],
+      "meaningful_target_difference_pass": true,
+      "member_scenario_ids": [
+        "CAUSAL_PAIR_04_A",
+        "CAUSAL_PAIR_04_B"
+      ],
+      "pair_id": "CAUSAL_PAIR_04",
+      "prefix_maximum_speed_difference_m_s": 3.988179559997738e-15,
+      "prefix_maximum_surface_difference_m": 1.5543122344752192e-15,
+      "prefix_similarity_pass": true,
+      "relative_far_field_peak_difference": 0.5081868250298189,
+      "terrain_family_id": "PAIR_FAMILY_D"
+    }
+  ],
+  "pilot_id": "GLOF_EARLY_CUTOFF_CAUSAL_PAIR_PILOT_V0_1",
+  "prefix_end_s": 0.25,
+  "scenario_count": 8,
+  "scenarios": [
+    {
+      "actual_intervention_contact_time_s": 0.8,
+      "cfl_target": 0.35,
+      "far_field_arrival_time_s": 2.45,
+      "far_field_future_peak_surface_anomaly_m": 0.0012129917981927862,
+      "final_state_sha256": "5da0cf14a4c70804e8ea112ada6aed1f10e0fa043a4c68071b05c54d39eb0164",
+      "frame_count": 51,
+      "grid_spacing_m": 0.1,
+      "maximum_absolute_relative_volume_drift": 2.497853528261871e-16,
+      "maximum_cfl_fraction": 0.35,
+      "member_id": "A",
+      "minimum_depth_m": 0.7447782173663863,
+      "pair_id": "CAUSAL_PAIR_01",
+      "prefix_maximum_speed_m_s": 0.02658483023739317,
+      "prefix_maximum_surface_anomaly_m": 0.030000000000000027,
+      "scenario_id": "CAUSAL_PAIR_01_A",
+      "solver_id": "SWE2D_WELL_BALANCED_SURFACE_MUSCL_SSPRK2_WET_V0_4",
+      "spec_sha256": "a53f74167e823ed227dfd4a9fa03ed6c9d9fa8bce17772f86b7309b98064f239",
+      "terrain_variant_id": "LOW_RIDGE",
+      "transmission_ratio": 0.04043305993975954
+    },
+    {
+      "actual_intervention_contact_time_s": 0.8,
+      "cfl_target": 0.35,
+      "far_field_arrival_time_s": null,
+      "far_field_future_peak_surface_anomaly_m": 0.00038465208658589045,
+      "final_state_sha256": "ea952297219617a4a095a5aff04371403593f302577f25fa6f65e863a0dceb24",
+      "frame_count": 51,
+      "grid_spacing_m": 0.1,
+      "maximum_absolute_relative_volume_drift": 1.3754098507838778e-16,
+      "maximum_cfl_fraction": 0.35,
+      "member_id": "B",
+      "minimum_depth_m": 0.03963408756806114,
+      "pair_id": "CAUSAL_PAIR_01",
+      "prefix_maximum_speed_m_s": 0.02658483023739317,
+      "prefix_maximum_surface_anomaly_m": 0.030000000000000027,
+      "scenario_id": "CAUSAL_PAIR_01_B",
+      "solver_id": "SWE2D_WELL_BALANCED_SURFACE_MUSCL_SSPRK2_WET_V0_4",
+      "spec_sha256": "9e477c391770249f69abea72e4ffc767b2dd51011986621344c44199b39eaa84",
+      "terrain_variant_id": "HIGH_RIDGE",
+      "transmission_ratio": 0.012821736219529683
+    },
+    {
+      "actual_intervention_contact_time_s": 0.7000000000000001,
+      "cfl_target": 0.35,
+      "far_field_arrival_time_s": 1.7000000000000002,
+      "far_field_future_peak_surface_anomaly_m": 0.0011052726643393518,
+      "final_state_sha256": "4b1a55fc5e25cb20a2dc3dca8bbd8200857700880b511c9e91c855199a28dac2",
+      "frame_count": 51,
+      "grid_spacing_m": 0.1,
+      "maximum_absolute_relative_volume_drift": 2.6679387234404475e-16,
+      "maximum_cfl_fraction": 0.35,
+      "member_id": "A",
+      "minimum_depth_m": 0.03970621595209121,
+      "pair_id": "CAUSAL_PAIR_02",
+      "prefix_maximum_speed_m_s": 0.03496518611973186,
+      "prefix_maximum_surface_anomaly_m": 0.03500000000000003,
+      "scenario_id": "CAUSAL_PAIR_02_A",
+      "solver_id": "SWE2D_WELL_BALANCED_SURFACE_MUSCL_SSPRK2_WET_V0_4",
+      "spec_sha256": "80db52b65cbc5c2c570a5bd79011c3f0df690f7b87ce91f918f25fd061b3c2c4",
+      "terrain_variant_id": "OPEN_GAP",
+      "transmission_ratio": 0.031579218981124334
+    },
+    {
+      "actual_intervention_contact_time_s": 0.7000000000000001,
+      "cfl_target": 0.35,
+      "far_field_arrival_time_s": null,
+      "far_field_future_peak_surface_anomaly_m": 0.0004899164884936136,
+      "final_state_sha256": "cdd90f06f2983178fa81717dfcd264a4fd3b31b6a381fbc62804d1a743a53238",
+      "frame_count": 51,
+      "grid_spacing_m": 0.1,
+      "maximum_absolute_relative_volume_drift": 4.096246245548052e-16,
+      "maximum_cfl_fraction": 0.35,
+      "member_id": "B",
+      "minimum_depth_m": 0.03941519715267469,
+      "pair_id": "CAUSAL_PAIR_02",
+      "prefix_maximum_speed_m_s": 0.03496518611973186,
+      "prefix_maximum_surface_anomaly_m": 0.03500000000000003,
+      "scenario_id": "CAUSAL_PAIR_02_B",
+      "solver_id": "SWE2D_WELL_BALANCED_SURFACE_MUSCL_SSPRK2_WET_V0_4",
+      "spec_sha256": "6c424e58cf94f87454880632a3d48cfe9797625ce88772035ad4c493e1e7285b",
+      "terrain_variant_id": "RESTRICTED_GAP",
+      "transmission_ratio": 0.013997613956960387
+    },
+    {
+      "actual_intervention_contact_time_s": 0.75,
+      "cfl_target": 0.35,
+      "far_field_arrival_time_s": 1.5,
+      "far_field_future_peak_surface_anomaly_m": 0.0021021415533440946,
+      "final_state_sha256": "ad7e60c2c5cf34a27813f7a64e58a454a818c560dc78a3eebbc0d38a61eaff2a",
+      "frame_count": 51,
+      "grid_spacing_m": 0.1,
+      "maximum_absolute_relative_volume_drift": 1.2805685891717082e-16,
+      "maximum_cfl_fraction": 0.35,
+      "member_id": "A",
+      "minimum_depth_m": 0.5591469975865193,
+      "pair_id": "CAUSAL_PAIR_03",
+      "prefix_maximum_speed_m_s": 0.04448043658502835,
+      "prefix_maximum_surface_anomaly_m": 0.040000000000000036,
+      "scenario_id": "CAUSAL_PAIR_03_A",
+      "solver_id": "SWE2D_WELL_BALANCED_SURFACE_MUSCL_SSPRK2_WET_V0_4",
+      "spec_sha256": "405e370b4cad76eddadeb59423684a1d979e3b0b1c75d0e591e59777b907d109",
+      "terrain_variant_id": "SINGLE_RIDGE",
+      "transmission_ratio": 0.052553538833602365
+    },
+    {
+      "actual_intervention_contact_time_s": 0.75,
+      "cfl_target": 0.35,
+      "far_field_arrival_time_s": null,
+      "far_field_future_peak_surface_anomaly_m": 0.0007171090212727549,
+      "final_state_sha256": "3a7144c264cd59457314fec75a45dbb7152ad3cbf1ff57ad3cb4ec30521fbe12",
+      "frame_count": 51,
+      "grid_spacing_m": 0.1,
+      "maximum_absolute_relative_volume_drift": 1.4067565911814415e-16,
+      "maximum_cfl_fraction": 0.35,
+      "member_id": "B",
+      "minimum_depth_m": 0.0410608222498302,
+      "pair_id": "CAUSAL_PAIR_03",
+      "prefix_maximum_speed_m_s": 0.04448043658502835,
+      "prefix_maximum_surface_anomaly_m": 0.040000000000000036,
+      "scenario_id": "CAUSAL_PAIR_03_B",
+      "solver_id": "SWE2D_WELL_BALANCED_SURFACE_MUSCL_SSPRK2_WET_V0_4",
+      "spec_sha256": "dcee5f327cdc87d20511bd49ca06548ecd3b7f1615b6275bafbf847c0dfefba9",
+      "terrain_variant_id": "DOUBLE_RIDGE",
+      "transmission_ratio": 0.017927725531818872
+    },
+    {
+      "actual_intervention_contact_time_s": 0.7000000000000001,
+      "cfl_target": 0.35,
+      "far_field_arrival_time_s": 1.75,
+      "far_field_future_peak_surface_anomaly_m": 0.0010490980294677321,
+      "final_state_sha256": "3a86be8115e7b36b06e6f272c167b0ec81bd7c3b5d40a3598a32203b6c78b31d",
+      "frame_count": 51,
+      "grid_spacing_m": 0.1,
+      "maximum_absolute_relative_volume_drift": 2.69230238986734e-16,
+      "maximum_cfl_fraction": 0.35,
+      "member_id": "A",
+      "minimum_depth_m": 0.03938516807541485,
+      "pair_id": "CAUSAL_PAIR_04",
+      "prefix_maximum_speed_m_s": 0.044418897941409165,
+      "prefix_maximum_surface_anomaly_m": 0.04259170744154184,
+      "scenario_id": "CAUSAL_PAIR_04_A",
+      "solver_id": "SWE2D_WELL_BALANCED_SURFACE_MUSCL_SSPRK2_WET_V0_4",
+      "spec_sha256": "0ab82bdf9e3b6f6edc74edfe6fa63d38b93a8295b733ddf57f3240d1ae8cb8a1",
+      "terrain_variant_id": "ALIGNED_GAP",
+      "transmission_ratio": 0.02331328954372738
+    },
+    {
+      "actual_intervention_contact_time_s": 0.7000000000000001,
+      "cfl_target": 0.35,
+      "far_field_arrival_time_s": null,
+      "far_field_future_peak_surface_anomaly_m": 0.0005159602327274859,
+      "final_state_sha256": "403b5e221e5794eee2ee5dde234aca4c5f571e5502f67a67f36859c038e7281d",
+      "frame_count": 51,
+      "grid_spacing_m": 0.1,
+      "maximum_absolute_relative_volume_drift": 0.0,
+      "maximum_cfl_fraction": 0.35,
+      "member_id": "B",
+      "minimum_depth_m": 0.039089119458953145,
+      "pair_id": "CAUSAL_PAIR_04",
+      "prefix_maximum_speed_m_s": 0.044418897941409165,
+      "prefix_maximum_surface_anomaly_m": 0.04259170744154184,
+      "scenario_id": "CAUSAL_PAIR_04_B",
+      "solver_id": "SWE2D_WELL_BALANCED_SURFACE_MUSCL_SSPRK2_WET_V0_4",
+      "spec_sha256": "fc6210a56f9c3dd24266c31baf9237687cfdf0406fff383eac8981a3e59474ca",
+      "terrain_variant_id": "BLOCKED_PATH",
+      "transmission_ratio": 0.011465782949499688
+    }
+  ],
+  "smoke_gate_pass": true,
+  "thresholds": {
+    "contact_anomaly_threshold_m": 0.0001,
+    "far_field_arrival_threshold_m": 0.001,
+    "minimum_arrival_difference_s": 0.1,
+    "minimum_meaningful_pair_fraction": 0.7,
+    "minimum_relative_peak_difference": 0.2,
+    "prefix_speed_similarity_tolerance_m_s": 1e-08,
+    "prefix_surface_similarity_tolerance_m": 1e-08
+  },
+  "truth_role": "synthetic_model_generated_not_observation"
+}

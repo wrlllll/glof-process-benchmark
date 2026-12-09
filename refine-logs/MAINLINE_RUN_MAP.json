@@ -1,0 +1,218 @@
+{
+  "schema_version": "2.1",
+  "date": "2026-12-09",
+  "namespace": "mainline-v2",
+  "legacy_namespace": "legacy-v1",
+  "next_run": "R012",
+  "runs": [
+    {
+      "run_id": "R001",
+      "milestone": "M1",
+      "status": "DONE",
+      "legacy_runs": [
+        "R001",
+        "R002",
+        "R003",
+        "R004"
+      ],
+      "evidence_paths": [
+        "artifacts/s1/"
+      ]
+    },
+    {
+      "run_id": "R002",
+      "milestone": "M1",
+      "status": "DONE",
+      "legacy_runs": [
+        "R005",
+        "R006",
+        "R007"
+      ],
+      "evidence_paths": [
+        "artifacts/s2/"
+      ]
+    },
+    {
+      "run_id": "R003",
+      "milestone": "M1",
+      "status": "DONE",
+      "legacy_runs": [
+        "R008",
+        "R009",
+        "R010",
+        "R011",
+        "R012",
+        "R013"
+      ],
+      "evidence_paths": [
+        "artifacts/s3/"
+      ]
+    },
+    {
+      "run_id": "R004",
+      "milestone": "M1",
+      "status": "DONE",
+      "legacy_runs": [
+        "R017",
+        "R018",
+        "R019"
+      ],
+      "evidence_paths": [
+        "artifacts/s5/"
+      ]
+    },
+    {
+      "run_id": "R005",
+      "milestone": "M1",
+      "status": "DONE",
+      "legacy_runs": [
+        "R023",
+        "R024"
+      ],
+      "evidence_paths": [
+        "artifacts/validation/R024_independent_stage_evaluation_v0.1.md"
+      ]
+    },
+    {
+      "run_id": "R006",
+      "milestone": "M1",
+      "status": "DONE",
+      "legacy_runs": [
+        "R025",
+        "R026"
+      ],
+      "evidence_paths": [
+        "artifacts/solver/R026_locked_all41_evaluation_v0.2.md"
+      ]
+    },
+    {
+      "run_id": "R007",
+      "milestone": "M1",
+      "status": "DONE",
+      "legacy_runs": [
+        "R027",
+        "R029",
+        "R030"
+      ],
+      "evidence_paths": [
+        "artifacts/solver/R029_second_order_topographic_swe2d_v0.4.md",
+        "artifacts/solver/R030_spatiotemporal_field_bundle_v0.1.md"
+      ]
+    },
+    {
+      "run_id": "R008",
+      "milestone": "M2",
+      "status": "DONE",
+      "legacy_runs": [
+        "R031",
+        "R032"
+      ],
+      "evidence_paths": [
+        "benchmark/spatial_v0.1/DATA_CARD.md",
+        "benchmark/spatial_v0.2/DATA_CARD.md"
+      ]
+    },
+    {
+      "run_id": "R009",
+      "milestone": "M2",
+      "status": "DONE",
+      "legacy_runs": [
+        "R033",
+        "R034"
+      ],
+      "evidence_paths": [
+        "benchmark/spatial_v0.2/ABLATION.md",
+        "benchmark/spatial_v0.2/RASTER_ABLATION.md"
+      ]
+    },
+    {
+      "run_id": "R010",
+      "milestone": "M2",
+      "status": "DONE",
+      "legacy_runs": [
+        "R036"
+      ],
+      "evidence_paths": [
+        "artifacts/benchmark/R036_benchmark_scope_and_task_dependency_v0.1.md"
+      ]
+    },
+    {
+      "run_id": "R011",
+      "milestone": "M2",
+      "status": "DONE",
+      "legacy_runs": [
+        "R037"
+      ],
+      "evidence_paths": [
+        "artifacts/benchmark/R037_early_cutoff_causal_pairs_v0.1.md",
+        "artifacts/benchmark/causal_pair_sensitivity_v0.1.json"
+      ]
+    },
+    {
+      "run_id": "R012",
+      "milestone": "M2",
+      "status": "PLANNED",
+      "legacy_runs": [],
+      "evidence_paths": []
+    },
+    {
+      "run_id": "R013",
+      "milestone": "M2",
+      "status": "PLANNED",
+      "legacy_runs": [],
+      "evidence_paths": []
+    },
+    {
+      "run_id": "R014",
+      "milestone": "M2",
+      "status": "PLANNED",
+      "legacy_runs": [],
+      "evidence_paths": []
+    },
+    {
+      "run_id": "R015",
+      "milestone": "M3",
+      "status": "PLANNED",
+      "legacy_runs": [],
+      "evidence_paths": []
+    },
+    {
+      "run_id": "R016",
+      "milestone": "M3",
+      "status": "PLANNED",
+      "legacy_runs": [],
+      "evidence_paths": []
+    },
+    {
+      "run_id": "R017",
+      "milestone": "M3",
+      "status": "CONDITIONAL",
+      "legacy_runs": [],
+      "evidence_paths": []
+    },
+    {
+      "run_id": "R018",
+      "milestone": "M3",
+      "status": "PLANNED",
+      "legacy_runs": [],
+      "evidence_paths": []
+    }
+  ],
+  "supporting_legacy_runs": [
+    "R014",
+    "R015",
+    "R016",
+    "R022",
+    "R028"
+  ],
+  "paused_legacy_runs": [
+    "R020",
+    "R021",
+    "R035"
+  ],
+  "unimplemented_legacy_plan_aliases": {
+    "R038 Phase A": "R012",
+    "R038 remainder": "R013"
+  },
+  "historical_ids_and_filenames_are_immutable": true
+}

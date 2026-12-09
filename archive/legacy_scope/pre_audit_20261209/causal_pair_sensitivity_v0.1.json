@@ -1,0 +1,222 @@
+{
+  "baseline_smoke_gate_pass": true,
+  "categorical_sensitivity_rule": "arrival/non-arrival contrast must be identical across baseline, refined-grid, and tighter-CFL configurations",
+  "configurations": {
+    "baseline": {
+      "cfl_target": 0.35,
+      "grid_spacing_m": 0.1
+    },
+    "refined_grid": {
+      "cfl_target": 0.35,
+      "grid_spacing_m": 0.075
+    },
+    "tighter_cfl": {
+      "cfl_target": 0.25,
+      "grid_spacing_m": 0.1
+    }
+  },
+  "design_iteration": "downstream_blocking_v3",
+  "g1_final_pass": true,
+  "pairs": [
+    {
+      "arrival_sensitivity_envelope_s": 0.75,
+      "arrival_signal_s": null,
+      "arrival_signal_to_sensitivity": null,
+      "arrival_states_by_variant": {
+        "baseline": [
+          true,
+          false
+        ],
+        "refined_grid": [
+          true,
+          false
+        ],
+        "tighter_cfl": [
+          true,
+          false
+        ]
+      },
+      "five_times_sensitivity_pass": false,
+      "pair_id": "CAUSAL_PAIR_01",
+      "peak_sensitivity_envelope_m": 0.0004254359080081427,
+      "peak_signal_m": 0.0008283397116068958,
+      "peak_signal_to_sensitivity": 1.94703760546475,
+      "robust_task_signal_pass": true,
+      "stable_arrival_state_contrast_pass": true
+    },
+    {
+      "arrival_sensitivity_envelope_s": 0.050000000000000044,
+      "arrival_signal_s": null,
+      "arrival_signal_to_sensitivity": null,
+      "arrival_states_by_variant": {
+        "baseline": [
+          true,
+          false
+        ],
+        "refined_grid": [
+          true,
+          false
+        ],
+        "tighter_cfl": [
+          true,
+          false
+        ]
+      },
+      "five_times_sensitivity_pass": false,
+      "pair_id": "CAUSAL_PAIR_02",
+      "peak_sensitivity_envelope_m": 0.0003072628506503028,
+      "peak_signal_m": 0.0006153561758457382,
+      "peak_signal_to_sensitivity": 2.0027028146857813,
+      "robust_task_signal_pass": true,
+      "stable_arrival_state_contrast_pass": true
+    },
+    {
+      "arrival_sensitivity_envelope_s": 0.04999999999999982,
+      "arrival_signal_s": null,
+      "arrival_signal_to_sensitivity": null,
+      "arrival_states_by_variant": {
+        "baseline": [
+          true,
+          false
+        ],
+        "refined_grid": [
+          true,
+          true
+        ],
+        "tighter_cfl": [
+          true,
+          false
+        ]
+      },
+      "five_times_sensitivity_pass": false,
+      "pair_id": "CAUSAL_PAIR_03",
+      "peak_sensitivity_envelope_m": 0.00047533081190709314,
+      "peak_signal_m": 0.0013850325320713397,
+      "peak_signal_to_sensitivity": 2.9138286376058753,
+      "robust_task_signal_pass": false,
+      "stable_arrival_state_contrast_pass": false
+    },
+    {
+      "arrival_sensitivity_envelope_s": 0.04999999999999982,
+      "arrival_signal_s": null,
+      "arrival_signal_to_sensitivity": null,
+      "arrival_states_by_variant": {
+        "baseline": [
+          true,
+          false
+        ],
+        "refined_grid": [
+          true,
+          false
+        ],
+        "tighter_cfl": [
+          true,
+          false
+        ]
+      },
+      "five_times_sensitivity_pass": false,
+      "pair_id": "CAUSAL_PAIR_04",
+      "peak_sensitivity_envelope_m": 0.00026578295310608624,
+      "peak_signal_m": 0.0005331377967402462,
+      "peak_signal_to_sensitivity": 2.0059141886629814,
+      "robust_task_signal_pass": true,
+      "stable_arrival_state_contrast_pass": true
+    }
+  ],
+  "pilot_id": "GLOF_EARLY_CUTOFF_CAUSAL_PAIR_PILOT_V0_1",
+  "required_signal_to_sensitivity_ratio": 5.0,
+  "robust_pair_count": 3,
+  "robust_pair_fraction": 0.75,
+  "scenarios": [
+    {
+      "arrival_sensitivity_envelope_s": 0.75,
+      "baseline_arrival_s": 2.45,
+      "baseline_peak_m": 0.0012129917981927862,
+      "peak_sensitivity_envelope_m": 0.0004254359080081427,
+      "refined_grid_arrival_s": 1.7000000000000002,
+      "refined_grid_peak_m": 0.001638427706200929,
+      "scenario_id": "CAUSAL_PAIR_01_A",
+      "tighter_cfl_arrival_s": 2.45,
+      "tighter_cfl_peak_m": 0.0012133612987438314
+    },
+    {
+      "arrival_sensitivity_envelope_s": null,
+      "baseline_arrival_s": null,
+      "baseline_peak_m": 0.00038465208658589045,
+      "peak_sensitivity_envelope_m": 0.00011462307930776294,
+      "refined_grid_arrival_s": null,
+      "refined_grid_peak_m": 0.0004992751658936534,
+      "scenario_id": "CAUSAL_PAIR_01_B",
+      "tighter_cfl_arrival_s": null,
+      "tighter_cfl_peak_m": 0.00038477254933422245
+    },
+    {
+      "arrival_sensitivity_envelope_s": 0.050000000000000044,
+      "baseline_arrival_s": 1.7000000000000002,
+      "baseline_peak_m": 0.0011052726643393518,
+      "peak_sensitivity_envelope_m": 0.0003072628506503028,
+      "refined_grid_arrival_s": 1.6500000000000001,
+      "refined_grid_peak_m": 0.0014125355149896546,
+      "scenario_id": "CAUSAL_PAIR_02_A",
+      "tighter_cfl_arrival_s": 1.7000000000000002,
+      "tighter_cfl_peak_m": 0.0011061560447851448
+    },
+    {
+      "arrival_sensitivity_envelope_s": null,
+      "baseline_arrival_s": null,
+      "baseline_peak_m": 0.0004899164884936136,
+      "peak_sensitivity_envelope_m": 0.0001863304461084958,
+      "refined_grid_arrival_s": null,
+      "refined_grid_peak_m": 0.0006762469346021094,
+      "scenario_id": "CAUSAL_PAIR_02_B",
+      "tighter_cfl_arrival_s": null,
+      "tighter_cfl_peak_m": 0.0004903591080246406
+    },
+    {
+      "arrival_sensitivity_envelope_s": 0.04999999999999982,
+      "baseline_arrival_s": 1.5,
+      "baseline_peak_m": 0.0021021415533440946,
+      "peak_sensitivity_envelope_m": 0.00047195507619901544,
+      "refined_grid_arrival_s": 1.4500000000000002,
+      "refined_grid_peak_m": 0.00257409662954311,
+      "scenario_id": "CAUSAL_PAIR_03_A",
+      "tighter_cfl_arrival_s": 1.5,
+      "tighter_cfl_peak_m": 0.002106700367906389
+    },
+    {
+      "arrival_sensitivity_envelope_s": null,
+      "baseline_arrival_s": null,
+      "baseline_peak_m": 0.0007171090212727549,
+      "peak_sensitivity_envelope_m": 0.00047533081190709314,
+      "refined_grid_arrival_s": 2.45,
+      "refined_grid_peak_m": 0.001192439833179848,
+      "scenario_id": "CAUSAL_PAIR_03_B",
+      "tighter_cfl_arrival_s": null,
+      "tighter_cfl_peak_m": 0.0007169829128841343
+    },
+    {
+      "arrival_sensitivity_envelope_s": 0.04999999999999982,
+      "baseline_arrival_s": 1.75,
+      "baseline_peak_m": 0.0010490980294677321,
+      "peak_sensitivity_envelope_m": 0.00020056544285451672,
+      "refined_grid_arrival_s": 1.7000000000000002,
+      "refined_grid_peak_m": 0.0012496634723222488,
+      "scenario_id": "CAUSAL_PAIR_04_A",
+      "tighter_cfl_arrival_s": 1.75,
+      "tighter_cfl_peak_m": 0.0010491483001323632
+    },
+    {
+      "arrival_sensitivity_envelope_s": null,
+      "baseline_arrival_s": null,
+      "baseline_peak_m": 0.0005159602327274859,
+      "peak_sensitivity_envelope_m": 0.00026578295310608624,
+      "refined_grid_arrival_s": null,
+      "refined_grid_peak_m": 0.0007817431858335722,
+      "scenario_id": "CAUSAL_PAIR_04_B",
+      "tighter_cfl_arrival_s": null,
+      "tighter_cfl_peak_m": 0.0005162356779203625
+    }
+  ],
+  "sensitivity_gate_pass": true,
+  "truth_role": "synthetic_model_generated_not_observation"
+}

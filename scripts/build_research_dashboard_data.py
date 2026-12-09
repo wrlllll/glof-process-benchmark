@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from collections import Counter
 from datetime import datetime
@@ -11,33 +12,51 @@ from zoneinfo import ZoneInfo
 REPO_ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_PATH = REPO_ROOT / "frontend" / "research-dashboard-snapshot.json"
 TRACKER_PATH = REPO_ROOT / "refine-logs" / "EXPERIMENT_TRACKER.md"
+RUN_MAP_PATH = REPO_ROOT / "refine-logs" / "MAINLINE_RUN_MAP.json"
 R033_PATH = REPO_ROOT / "benchmark" / "spatial_v0.2" / "ablation_results.json"
 R034_PATH = REPO_ROOT / "benchmark" / "spatial_v0.2" / "raster_ablation_results.json"
 
 
 MILESTONE_NAMES = {
-    "M0": "知识与数据规范",
-    "M1": "软件闭环",
-    "M2": "真实方法单场景",
-    "M3": "全过程可视化",
-    "M4": "小型场景库",
-    "M5": "模型与物理复核",
-    "M6": "Benchmark",
+    "M1": "P0—P4过程底座",
+    "M2": "Benchmark测量有效性与构建",
+    "M3": "模型评测、诊断与发布",
+}
+
+STATUS_LABELS = {
+    "DONE": "已完成",
+    "IN_PROGRESS": "进行中",
+    "DEFERRED": "条件性延期",
+    "PLANNED": "计划中",
+    "CONDITIONAL": "条件性工作",
 }
 
 
 def read_tasks() -> list[dict[str, object]]:
     rows: list[dict[str, object]] = []
+    run_map = json.loads(RUN_MAP_PATH.read_text(encoding="utf-8"))
+    mapped_runs = {row["run_id"]: row for row in run_map["runs"]}
+    if len(mapped_runs) != len(run_map["runs"]):
+        raise ValueError("Duplicate run IDs in mainline run map")
     for line in TRACKER_PATH.read_text(encoding="utf-8").splitlines():
-        if not line.startswith("| R") or not line[2:6].startswith("R0"):
+        if not re.match(r"^\| R\d{3} \|", line):
             continue
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
         if len(cells) != 9:
             raise ValueError(f"Unexpected tracker row: {line}")
         run_id, milestone, purpose, system, data, criterion, priority, status, note = cells
+        if status not in STATUS_LABELS:
+            raise ValueError(f"Unknown tracker status: {status}")
+        mapped = mapped_runs.get(run_id)
+        if mapped is None or (milestone, status) != (
+            mapped["milestone"], mapped["status"]
+        ):
+            raise ValueError(f"Tracker/run-map mismatch: {run_id}")
         rows.append(
             {
                 "runId": run_id,
+                "runNamespace": run_map["namespace"],
+                "legacyRunIds": mapped["legacy_runs"],
                 "runNumber": int(run_id[1:]),
                 "milestone": milestone,
                 "milestoneName": MILESTONE_NAMES[milestone],
@@ -47,12 +66,12 @@ def read_tasks() -> list[dict[str, object]]:
                 "criterion": criterion,
                 "priority": priority,
                 "status": status,
-                "statusLabel": "已完成" if status == "DONE" else "进行中",
+                "statusLabel": STATUS_LABELS[status],
                 "note": note,
             }
         )
-    if len(rows) != 34:
-        raise ValueError(f"Expected 34 tracker rows, found {len(rows)}")
+    if len(rows) != len(mapped_runs) or {row["runId"] for row in rows} != set(mapped_runs):
+        raise ValueError("Tracker has missing or duplicate mainline runs")
     return rows
 
 
@@ -60,17 +79,29 @@ def milestone_rows(tasks: list[dict[str, object]]) -> list[dict[str, object]]:
     output = []
     for milestone, name in MILESTONE_NAMES.items():
         selected = [row for row in tasks if row["milestone"] == milestone]
+        if not selected:
+            continue
         completed = sum(row["status"] == "DONE" for row in selected)
+        in_progress = sum(row["status"] == "IN_PROGRESS" for row in selected)
+        deferred = sum(row["status"] == "DEFERRED" for row in selected)
+        status = (
+            "DONE" if completed == len(selected)
+            else "IN_PROGRESS" if in_progress
+            else "PLANNED"
+        )
         output.append(
             {
                 "milestone": milestone,
                 "name": name,
                 "total": len(selected),
                 "completed": completed,
-                "inProgress": len(selected) - completed,
+                "inProgress": in_progress,
+                "deferred": deferred,
+                "planned": sum(row["status"] == "PLANNED" for row in selected),
+                "conditional": sum(row["status"] == "CONDITIONAL" for row in selected),
                 "completionRate": completed / len(selected),
-                "status": "DONE" if completed == len(selected) else "IN_PROGRESS",
-                "statusLabel": "已完成" if completed == len(selected) else "进行中",
+                "status": status,
+                "statusLabel": STATUS_LABELS[status],
                 "runRange": ", ".join(row["runId"] for row in selected),
             }
         )
@@ -105,7 +136,8 @@ def ablation_rows(path: Path, audit: str) -> list[dict[str, object]]:
 def artifact_rows() -> list[dict[str, str]]:
     definitions = [
         ("路线", "R000", "当前研究路线", "RESEARCH_ROUTE_CURRENT.md", "物理仿真、Benchmark与多模态研究的当前主线"),
-        ("路线", "R000", "总体规划与进度", "PROJECT_ROADMAP.md", "R001—R034里程碑和下一步门槛"),
+        ("路线", "R000", "总体规划与进度", "PROJECT_ROADMAP.md", "mainline-v2 R001—R018有效证据、范围与停止条件"),
+        ("路线", "R000", "旧资产与恢复条件", "archive/legacy_scope/LEGACY_ASSET_INDEX.md", "旧Run、复用价值、暂停原因和保留位置"),
         ("评测", "R024", "独立阶段评测", "artifacts/validation/R024_independent_stage_evaluation_v0.1.md", "P1—P4共355条外部案例"),
         ("求解器", "R026", "Bullard全41次冻结评测", "artifacts/solver/R026_locked_all41_evaluation_v0.2.md", "二维传播求解器的已知数据集全量评测"),
         ("求解器", "R029", "二阶地形SWE2D", "artifacts/solver/R029_second_order_topographic_swe2d_v0.4.md", "静水保持、质量门控和耗散比较"),
@@ -124,7 +156,7 @@ def artifact_rows() -> list[dict[str, str]]:
         rows.append(
             {
                 "category": category,
-                "runId": run_id,
+                "runId": "文档" if run_id == "R000" else "legacy " + run_id,
                 "title": title,
                 "path": path,
                 "href": "/" + path.replace("\\", "/"),
@@ -172,10 +204,9 @@ def process_stage_rows() -> list[dict[str, object]]:
 
 def research_content_rows() -> list[dict[str, object]]:
     return [
-        {"order": 1, "contentId": "内容一", "title": "全过程知识表示与场景构建", "coreQuestion": "如何把质量体入湖—涌浪—传播—漫顶—侵蚀表示成可计算、可追溯的统一过程？", "work": "建立变量字典、状态约束、模块接口、场景Schema、过程图和场景库。", "contribution": "让不同模型、数据与多模态输入共享同一过程语义，是仿真、Benchmark和模型推理的共同底座。", "deliverable": "P0—P4知识结构、18场景pilot、反事实与provenance"},
-        {"order": 2, "contentId": "内容二", "title": "多保真物理仿真与标签校验", "coreQuestion": "哪些低成本标签可信，哪些场景必须由二维或外部高保真模型复核？", "work": "比较经验链、二维浅水求解器、公开实验与真实bathymetry接入契约。", "contribution": "不把单一公式或求解器当真值，而是建立误差、适用域和模型分歧证据。", "deliverable": "355条阶段案例、SWE2D、41次全量评测、时空场包"},
-        {"order": 3, "contentId": "内容三", "title": "空间多模态 Benchmark", "coreQuestion": "模型能否从地形、过程帧、结构化变量和文本中预测未来灾害过程？", "work": "冻结前缀—未来任务、地形族隔离、严格评测器、捷径和模态遮蔽。", "contribution": "把‘看起来会分析’转化为可复现的跨场景预测、反事实和过程推理能力。", "deliverable": "空间v0.1/v0.2、96条任务样本、R033/R034审计"},
-        {"order": 4, "contentId": "内容四", "title": "知识增强多模态模型", "coreQuestion": "过程知识和工具调用能否提升多模态模型的可解释性与跨地形泛化？", "work": "在任务消除明显捷径后，对比结构化、视觉、多模态和知识增强模型。", "contribution": "将博士工作的算法重心放在Benchmark与多模态推理，而非无限扩张机理求解器。", "deliverable": "当前为下一阶段；须先通过早截止与地形成对反事实门槛"},
+        {"order": 1, "contentId": "内容一", "title": "P0—P4可执行过程底座", "coreQuestion": "怎样为任务提供可追溯的变量、状态、标签与适用域？", "work": "复用过程契约、降阶链、阶段证据、SWE2D与时空数据接口。", "contribution": "已有支撑：统一过程语义与标签来源；物理模块按任务需要冻结。", "deliverable": "主线R001—R007已完成；不是统一二维全过程耦合"},
+        {"order": 2, "contentId": "内容二", "title": "过程约束的多模态Benchmark", "coreQuestion": "任务是否确实需要目标信息，还是可以依赖身份、幅值或模板？", "work": "以BF1为核心，检验因果配对、输入门禁、源×地形可识别性和模态增量。", "contribution": "预期贡献：可审计任务有效性；BF2/BF3仅作有限诊断切片。", "deliverable": "主线R008—R011开发已完成；R012尚未实现，G2尚未运行"},
+        {"order": 3, "contentId": "内容三", "title": "模型评测与过程级诊断", "coreQuestion": "模型错在哪里，能否归因到过程、证据或适用域？", "work": "数据冻结后给出参考解法、统一MLLM评测和阶段错误分析。", "contribution": "预期贡献：能力剖面与可复现诊断；过程增强新方法为条件项。", "deliverable": "主线R015—R018计划；尚无正式模型性能结论"},
     ]
 
 
@@ -237,7 +268,7 @@ def main() -> int:
                 "source": source("里程碑汇总", ["refine-logs/EXPERIMENT_TRACKER.md", "PROJECT_ROADMAP.md"], ["milestone-progress", "research-flow"]),
             },
             "summary": {
-                "rows": [{"totalTasks": len(tasks), "completedTasks": statuses["DONE"], "inProgressTasks": statuses["IN_PROGRESS"], "testsPassed": 186, "trainingTerrains": 6, "trainingScenarios": 48}],
+                "rows": [{"totalTasks": len(tasks), "completedTasks": statuses["DONE"], "inProgressTasks": statuses["IN_PROGRESS"], "plannedTasks": statuses["PLANNED"], "conditionalTasks": statuses["CONDITIONAL"], "runNamespace": "mainline-v2"}],
                 "source": source("项目状态摘要", ["PROJECT_ROADMAP.md", "README.md", "benchmark/spatial_v0.2/raster_ablation_results.json"], ["summary-kpis"]),
             },
             "benchmarks": {
@@ -247,7 +278,7 @@ def main() -> int:
                     {"runId": "R032", "version": "空间 v0.2", "scenarios": 32, "samples": 96, "tasks": 3, "families": 4, "scope": "跨合成地形远场"},
                     {"runId": "R034", "version": "训练扩充", "scenarios": 48, "samples": 144, "tasks": 3, "families": 6, "scope": "训练场景与栅格审计"},
                 ],
-                "source": source("Benchmark版本", ["benchmark/v0.1/DATA_CARD.md", "benchmark/spatial_v0.1/DATA_CARD.md", "benchmark/spatial_v0.2/DATA_CARD.md", "benchmark/spatial_v0.2/RASTER_ABLATION.md"], ["benchmark-growth"]),
+                "source": source("历史pilot版本（legacy-v1编号，非当前正式数据规模）", ["benchmark/v0.1/DATA_CARD.md", "benchmark/spatial_v0.1/DATA_CARD.md", "benchmark/spatial_v0.2/DATA_CARD.md", "benchmark/spatial_v0.2/RASTER_ABLATION.md"], ["benchmark-growth"]),
             },
             "r033": {
                 "rows": ablation_rows(R033_PATH, "R033 工程特征"),

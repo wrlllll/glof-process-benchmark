@@ -2,6 +2,8 @@
 
 这里存放任务定义、场景划分、评测指标、基线模型和结果分析。
 
+> 本目录现有版本均为开发pilot，原Run编号属于legacy-v1。当前正式Benchmark尚未冻结；主线计划以仓库根目录README、PROJECT_ROADMAP和refine-logs/MAINLINE_RUN_MAP.json为准。
+
 当前已完成 [GLOF Process Benchmark v0.1](v0.1/DATA_CARD.md)：
 
 - 3 个核心任务：漫顶状态、峰值流量、湖面降低反事实转移；
