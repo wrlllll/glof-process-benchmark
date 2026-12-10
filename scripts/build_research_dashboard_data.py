@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_PATH = REPO_ROOT / "frontend" / "research-dashboard-snapshot.json"
+APP_DATA_PATH = REPO_ROOT / "frontend" / "research-dashboard" / "src" / "data.json"
 TRACKER_PATH = REPO_ROOT / "refine-logs" / "EXPERIMENT_TRACKER.md"
 RUN_MAP_PATH = REPO_ROOT / "refine-logs" / "MAINLINE_RUN_MAP.json"
 R033_PATH = REPO_ROOT / "benchmark" / "spatial_v0.2" / "ablation_results.json"
@@ -197,16 +198,16 @@ def process_stage_rows() -> list[dict[str, object]]:
         {"order": 0, "stage": "P0", "name": "质量体入湖边界", "question": "以什么规模、速度和位置扰动湖体？", "method": "场景边界与过程变量约束", "inputs": "质量体体积、速度、入湖位置、湖面与坝体几何", "outputs": "P1可消费的冲击边界", "currentRole": "过程起点；不把人为场景边界误称为质量体动力学求解", "limitation": "尚未求解滑坡—水体两相全过程"},
         {"order": 1, "stage": "P1", "name": "涌浪生成", "question": "入湖冲击会产生多大的初始涌浪？", "method": "Heller–Hager近场经验关系", "inputs": "P0冲击边界、局部水深与几何", "outputs": "初始波高、特征尺度与时序边界", "currentRole": "为传播模型提供可追溯初始扰动", "limitation": "经验关系不是三维两相流真值"},
         {"order": 2, "stage": "P2", "name": "湖内传播", "question": "涌浪如何穿过湖盆并到达坝前？", "method": "VAW径向基线＋二阶静水保持SWE2D", "inputs": "P1扰动、bathymetry、边界与网格", "outputs": "η(x,y,t)、u/v、到达时间与远场峰值", "currentRole": "从低成本衰减升级为真实二维网格场", "limitation": "当前全湿、合成地形；真实场址垂直基准仍待闭合"},
-        {"order": 3, "stage": "P3", "name": "坝顶漫流", "question": "坝前波动何时、以多大流量越过坝顶？", "method": "宽顶堰关系与时序积分", "inputs": "坝前水位/速度过程、坝顶高程和宽度", "outputs": "Q(t)、峰值流量、历时、累计体积和状态", "currentRole": "连接传播与坝坡响应", "limitation": "固定坝形与准稳态假设尚未与局部二维坝顶通量完全耦合"},
+        {"order": 3, "stage": "P3", "name": "坝顶漫流", "question": "坝前波动何时、以多大流量越过坝顶？", "method": "宽顶堰关系与时序积分", "inputs": "坝前水位/速度过程、坝顶高程和宽度", "outputs": "Q(t)、峰值流量、历时、累计体积和状态", "currentRole": "连接传播与坝坡响应", "limitation": "仅有稳态核组件评测；瞬态越顶与SWE2D接口尚未认证"},
         {"order": 4, "stage": "P4", "name": "侵蚀响应", "question": "漫顶水流是否足以触发并累积坝坡侵蚀？", "method": "超临界剪应力侵蚀筛选", "inputs": "P3水深/速度、坝料抗蚀参数", "outputs": "侵蚀深度区间、阈值状态与证据边界", "currentRole": "提供筛选级响应，不伪造溃口标签", "limitation": "尚未形成可验证的完整溃口演化求解器"},
     ]
 
 
 def research_content_rows() -> list[dict[str, object]]:
     return [
-        {"order": 1, "contentId": "内容一", "title": "P0—P4可执行过程底座", "coreQuestion": "怎样为任务提供可追溯的变量、状态、标签与适用域？", "work": "复用过程契约、降阶链、阶段证据、SWE2D与时空数据接口。", "contribution": "已有支撑：统一过程语义与标签来源；物理模块按任务需要冻结。", "deliverable": "主线R001—R007已完成；不是统一二维全过程耦合"},
-        {"order": 2, "contentId": "内容二", "title": "过程约束的多模态Benchmark", "coreQuestion": "任务是否确实需要目标信息，还是可以依赖身份、幅值或模板？", "work": "以BF1为核心，检验因果配对、输入门禁、源×地形可识别性和模态增量。", "contribution": "预期贡献：可审计任务有效性；BF2/BF3仅作有限诊断切片。", "deliverable": "主线R008—R011开发已完成；R012尚未实现，G2尚未运行"},
-        {"order": 3, "contentId": "内容三", "title": "模型评测与过程级诊断", "coreQuestion": "模型错在哪里，能否归因到过程、证据或适用域？", "work": "数据冻结后给出参考解法、统一MLLM评测和阶段错误分析。", "contribution": "预期贡献：能力剖面与可复现诊断；过程增强新方法为条件项。", "deliverable": "主线R015—R018计划；尚无正式模型性能结论"},
+        {"order": 1, "contentId": "内容一", "title": "P0—P4可执行过程底座", "coreQuestion": "怎样为任务提供可追溯的变量、状态、标签与适用域？", "work": "复用过程契约、降阶链、阶段证据、SWE2D与时空数据接口。", "contribution": "已有实验设施：支撑场景与标签，不逐模块声明算法创新。", "deliverable": "主线R001—R007已完成；核心实验集中于P2"},
+        {"order": 2, "contentId": "内容二", "title": "过程约束的多模态Benchmark", "coreQuestion": "模型能否依据可见证据判断过程，并响应受控干预？", "work": "P2传播为当前范围；R012优先审查P2—P3局部链资格，不成立则回退P2。", "contribution": "预期核心贡献：受控Benchmark与构造协议。原跨全过程BF2及通用证据BF3退出首篇必做范围。", "deliverable": "已有pilot；R012尚未实现，局部链及模态/历史主张待验证"},
+        {"order": 3, "contentId": "内容三", "title": "模型评测与过程级诊断", "coreQuestion": "模型是没有读对证据、判断出错，还是题目证据不足？", "work": "比较简单线索、图像/序列模型和独立列出的事实辅助参考；干预配对同时检查两题正确性。", "contribution": "预期核心贡献：诊断协议与有边界的模型结论；不外推P0—P4全过程理解。", "deliverable": "R015—R016正式评测待做；新方法R017为条件项"},
     ]
 
 
@@ -239,16 +240,19 @@ def source(label: str, files: list[str], component_ids: list[str]) -> dict[str, 
     }
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     tasks = read_tasks()
     statuses = Counter(row["status"] for row in tasks)
     generated_at = datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(timespec="seconds")
-    if "--complete" in sys.argv[1:]:
+    args = sys.argv[1:] if argv is None else argv
+    if "--complete" in args:
         build_status = "complete"
-    elif "--updating" in sys.argv[1:]:
+    elif "--updating" in args:
         build_status = "updating"
-    else:
+    elif "--creating" in args:
         build_status = "creating"
+    else:
+        build_status = "complete"
     snapshot = {
         "id": "glof-research-workbench",
         "title": "GLOF 研究工作台",
@@ -312,7 +316,7 @@ def main() -> int:
     }
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    app_data_path = REPO_ROOT / "frontend" / "research-dashboard" / "src" / "data.json"
+    app_data_path = APP_DATA_PATH
     if app_data_path.exists():
         current = json.loads(app_data_path.read_text(encoding="utf-8"))
         app_snapshot = {**snapshot, "id": current["id"]}

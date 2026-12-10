@@ -4,6 +4,11 @@
 
 | Timestamp | Skill | File | Stage | Description |
 |-----------|-------|------|-------|-------------|
+| 2026-12-10 | direct scope review | RESEARCH_ROUTE_CURRENT.md; README.md; PROJECT_ROADMAP.md | scope/decision | 首篇聚焦P2受控传播Benchmark；底座为设施，核心为任务与诊断；原BF2/BF3退出必做范围，移动质量体与新模型不自动推进 |
+| 2026-12-10 | referenced-chat synthesis | RESEARCH_ROUTE_CURRENT.md | scope/candidate | 读取用户指定Benchmark会话，吸收质量审查、可验证评分、多指标和失败诊断；优先评估P2—P3局部链，P3资格未过则回退P2，不恢复完整灾害链 |
+| 2026-12-10 | experiment-audit | EXPERIMENT_AUDIT.md; EXPERIMENT_AUDIT.json | audit/unavailable | fresh审阅代理未初始化，未取得独立实验完整性结论；确定性检查不替代该结论，路线文档修订继续完成 |
+| 2026-12-10 | direct planning alignment | HANDOFF.md; CURRENT_WORK_SUMMARY.md; refine-logs/EXPERIMENT_PLAN.md; refine-logs/EXPERIMENT_TRACKER.md; refine-logs/MAINLINE_RUN_MAP.json; artifacts/benchmark/task_dependency_matrix_v0.1.json | planning | 保留18项Run与有效资产；R012先任务契约、R013有限开发可行性，G2按主张解释，不强制所有模态/历史增益 |
+| 2026-12-10 | direct verification | scripts/build_research_dashboard_data.py; tests/test_research_dashboard_data.py; scripts/audit_research_state.py; frontend/research-dashboard/ | verification/presentation | 展示摘要同步；快照测试隔离正式输出；204项既有测试通过；未运行新的PDE矩阵或MLLM实验，测试不认证任务新颖性和标签有效性 |
 | 2026-12-09 | direct audit and repair | README.md; PROJECT_ROADMAP.md; HANDOFF.md; CURRENT_WORK_SUMMARY.md | scope/audit | 统一三部分主线，BF1核心、BF2/BF3有限诊断，区分完整瞬时状态与部分观测时序任务 |
 | 2026-12-09 | direct audit and repair | refine-logs/MAINLINE_RUN_MAP.json; refine-logs/EXPERIMENT_TRACKER.md; refine-logs/EXPERIMENT_PLAN.md | planning | 18项mainline-v2映射，覆盖37项legacy工作，R012尚未实施、R017条件性 |
 | 2026-12-09 | direct archival | archive/legacy_scope/LEGACY_ASSET_INDEX.md; archive/legacy_scope/pre_audit_20261209/ | archive | 旧路线正文、原消融方案、原敏感性解释完整保留；有效实现和证据继续留在原目录 |

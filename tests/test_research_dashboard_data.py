@@ -1,6 +1,8 @@
 import importlib.util
 import json
 import unittest
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from pathlib import Path
 
 
@@ -39,11 +41,23 @@ class ResearchDashboardDataTests(unittest.TestCase):
         self.assertEqual(next(row for row in rows if row["id"] == "process")["frames"], "191帧")
 
     def test_generated_snapshot_contains_research_queries(self):
-        self.assertEqual(self.builder.main(), 0)
-        snapshot = json.loads(self.builder.OUTPUT_PATH.read_text(encoding="utf-8"))
-        for query_id in ("process_stages", "research_content", "simulations", "r033", "r034"):
-            self.assertIn(query_id, snapshot["queries"])
-        self.assertEqual(snapshot["buildStatus"], "creating")
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "snapshot.json"
+            app_data = Path(directory) / "app.json"
+            app_data.write_text('{"id": "preserved-test-app"}', encoding="utf-8")
+            with patch.object(self.builder, "OUTPUT_PATH", output), patch.object(
+                self.builder, "APP_DATA_PATH", app_data
+            ):
+                self.assertEqual(self.builder.main([]), 0)
+                snapshot = json.loads(output.read_text(encoding="utf-8"))
+                for query_id in ("process_stages", "research_content", "simulations", "r033", "r034"):
+                    self.assertIn(query_id, snapshot["queries"])
+                self.assertEqual(snapshot["buildStatus"], "complete")
+                mirror = json.loads(app_data.read_text(encoding="utf-8"))
+                self.assertEqual(mirror["id"], "preserved-test-app")
+                self.assertEqual(mirror["queries"], snapshot["queries"])
+                self.assertEqual(self.builder.main(["--updating"]), 0)
+                self.assertEqual(json.loads(output.read_text(encoding="utf-8"))["buildStatus"], "updating")
 
     def test_tracker_exposes_benchmark_first_milestone(self):
         tasks = self.builder.read_tasks()

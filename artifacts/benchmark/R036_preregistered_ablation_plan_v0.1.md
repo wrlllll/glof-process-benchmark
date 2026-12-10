@@ -2,6 +2,8 @@
 
 日期：2026-12-09。当前执行Run为主线R010、R012—R013。
 
+> 2026-12-10主线修订：当前执行依据为RESEARCH_ROUTE_CURRENT.md与refine-logs/EXPERIMENT_PLAN.md（仓库根目录路径）。标签/输入有效性是调用前提；模态互补、历史必要性等按假设检验，不再要求全部成立才允许开发性模型调用。下表保留12-09修订记录。
+
 原始v0.1已完整保存至 `../../archive/legacy_scope/pre_audit_20261209/R036_preregistered_ablation_plan_v0.1.md`。当前有效方案见 `../../refine-logs/EXPERIMENT_PLAN.md`。
 
 ## 修订性质

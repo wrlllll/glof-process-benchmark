@@ -1,7 +1,7 @@
 {
   "id": "dashboard:a987e1cb-bc80-40cb-8e73-0e1d02c51c2c",
   "title": "GLOF 研究工作台",
-  "generatedAt": "2026-12-09T15:44:16+08:00",
+  "generatedAt": "2026-12-10T15:26:39+08:00",
   "status": "reviewed",
   "buildStatus": "complete",
   "surface": "dashboard",
@@ -180,14 +180,14 @@
           "runNumber": 9,
           "milestone": "M2",
           "milestoneName": "Benchmark测量有效性与构建",
-          "purpose": "审计模态必要性与捷径",
+          "purpose": "审计模态与简单线索",
           "system": "工程特征/原始栅格遮蔽",
           "data": "spatial v0.2",
           "criterion": "no-dynamics、no-bathymetry、last-frame对照",
           "priority": "MUST",
           "status": "DONE",
           "statusLabel": "已完成",
-          "note": "legacy R033—R034；发现bathymetry和末帧捷径"
+          "note": "legacy R033—R034；记录已测基线的地形/历史冗余，不宣称信息论必要性"
         },
         {
           "runId": "R010",
@@ -232,14 +232,14 @@
           "runNumber": 12,
           "milestone": "M2",
           "milestoneName": "Benchmark测量有效性与构建",
-          "purpose": "建立去标识和呈现门禁",
-          "system": "中性ID、平衡顺序、公开/私有分离",
-          "data": "R011冻结结果及待保存prefix数组",
-          "criterion": "禁词/URI/未来泄漏为0、换序一致、重建确定",
+          "purpose": "冻结任务契约并形成最小样例",
+          "system": "图像/帧＋问题＋必要条件",
+          "data": "R011候选及待保存输入",
+          "criterion": "可读、可回答、标签有据、可评分及输入卫生",
           "priority": "MUST",
           "status": "PLANNED",
           "statusLabel": "计划中",
-          "note": "原R038 Phase A；尚未实现，摘要JSON不是模型输入包"
+          "note": "先审查P2—P3局部链资格，不成立回退P2；R037尚缺全部配置质量存档"
         },
         {
           "runId": "R013",
@@ -248,14 +248,14 @@
           "runNumber": 13,
           "milestone": "M2",
           "milestoneName": "Benchmark测量有效性与构建",
-          "purpose": "检验任务可识别性并运行G2",
-          "system": "源动态×地形交叉设计与关键消融",
-          "data": "独立开发族，held-out族预先保留",
-          "criterion": "地形/动态增量；部分观测时序增量；错配敏感性",
+          "purpose": "端到端可行性与主张审计",
+          "system": "简单基线、有限代表模型、同P2干预",
+          "data": "最小独立开发族，测试族预留",
+          "criterion": "读取/判断可行、配对一致、模态假设支持程度",
           "priority": "MUST",
           "status": "PLANNED",
           "statusLabel": "计划中",
-          "note": "完整瞬时状态可充分；无序列增益不自动判捷径"
+          "note": "允许卫生检查后的开发调用；不强制所有模态/历史增益"
         },
         {
           "runId": "R014",
@@ -266,12 +266,12 @@
           "milestoneName": "Benchmark测量有效性与构建",
           "purpose": "冻结正式Benchmark",
           "system": "数据、split、任务卡、评测器",
-          "data": "通过G2的场景族",
-          "criterion": "哈希、隔离、标签稳健、数据卡和发布契约",
+          "data": "通过数据质量和任务可行性的场景族",
+          "criterion": "哈希、隔离、标签依据、数据卡及发布契约",
           "priority": "MUST",
           "status": "PLANNED",
           "statusLabel": "计划中",
-          "note": "R013通过前不得启动"
+          "note": "不要求所有消融下降；只保留被支持的主张"
         },
         {
           "runId": "R015",
@@ -296,14 +296,14 @@
           "runNumber": 16,
           "milestone": "M3",
           "milestoneName": "模型评测、诊断与发布",
-          "purpose": "评测MLLM并做过程诊断",
-          "system": "代表性模型统一接口",
-          "data": "R014冻结数据",
-          "criterion": "P0—P4、证据、适用域和捷径错误分类",
+          "purpose": "评测MLLM并做证据诊断",
+          "system": "代表性模型统一接口和事实辅助对照",
+          "data": "R014冻结P2任务",
+          "criterion": "单题/干预配对、读取/判断/证据不足、跨族分析",
           "priority": "MUST",
           "status": "PLANNED",
           "statusLabel": "计划中",
-          "note": "不做无门禁排行榜"
+          "note": "诊断限于实际任务；不外推全过程，不以长推理作真值"
         },
         {
           "runId": "R017",
@@ -343,7 +343,7 @@
         "files": [
           "refine-logs/EXPERIMENT_TRACKER.md"
         ],
-        "executedAt": "2026-12-09T15:44:16+08:00",
+        "executedAt": "2026-12-10T15:26:39+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -430,7 +430,7 @@
           "refine-logs/EXPERIMENT_TRACKER.md",
           "PROJECT_ROADMAP.md"
         ],
-        "executedAt": "2026-12-09T15:44:16+08:00",
+        "executedAt": "2026-12-10T15:26:39+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -479,7 +479,7 @@
           "README.md",
           "benchmark/spatial_v0.2/raster_ablation_results.json"
         ],
-        "executedAt": "2026-12-09T15:44:16+08:00",
+        "executedAt": "2026-12-10T15:26:39+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -557,7 +557,7 @@
           "benchmark/spatial_v0.2/DATA_CARD.md",
           "benchmark/spatial_v0.2/RASTER_ABLATION.md"
         ],
-        "executedAt": "2026-12-09T15:44:16+08:00",
+        "executedAt": "2026-12-10T15:26:39+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -629,7 +629,7 @@
         "files": [
           "benchmark/spatial_v0.2/ablation_results.json"
         ],
-        "executedAt": "2026-12-09T15:44:16+08:00",
+        "executedAt": "2026-12-10T15:26:39+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -698,7 +698,7 @@
         "files": [
           "benchmark/spatial_v0.2/raster_ablation_results.json"
         ],
-        "executedAt": "2026-12-09T15:44:16+08:00",
+        "executedAt": "2026-12-10T15:26:39+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -856,7 +856,7 @@
           "MANIFEST.md",
           "README.md"
         ],
-        "executedAt": "2026-12-09T15:44:16+08:00",
+        "executedAt": "2026-12-10T15:26:39+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -932,7 +932,7 @@
           "visualization/README.md",
           "artifacts/solver/README.md"
         ],
-        "executedAt": "2026-12-09T15:44:16+08:00",
+        "executedAt": "2026-12-10T15:26:39+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -1007,7 +1007,7 @@
           "inputs": "坝前水位/速度过程、坝顶高程和宽度",
           "outputs": "Q(t)、峰值流量、历时、累计体积和状态",
           "currentRole": "连接传播与坝坡响应",
-          "limitation": "固定坝形与准稳态假设尚未与局部二维坝顶通量完全耦合"
+          "limitation": "仅有稳态核组件评测；瞬态越顶与SWE2D接口尚未认证"
         },
         {
           "order": 4,
@@ -1028,7 +1028,7 @@
           "artifacts/s1/README.md",
           "artifacts/s3/README.md"
         ],
-        "executedAt": "2026-12-09T15:44:16+08:00",
+        "executedAt": "2026-12-10T15:26:39+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -1068,26 +1068,26 @@
           "title": "P0—P4可执行过程底座",
           "coreQuestion": "怎样为任务提供可追溯的变量、状态、标签与适用域？",
           "work": "复用过程契约、降阶链、阶段证据、SWE2D与时空数据接口。",
-          "contribution": "已有支撑：统一过程语义与标签来源；物理模块按任务需要冻结。",
-          "deliverable": "主线R001—R007已完成；不是统一二维全过程耦合"
+          "contribution": "已有实验设施：支撑场景与标签，不逐模块声明算法创新。",
+          "deliverable": "主线R001—R007已完成；核心实验集中于P2"
         },
         {
           "order": 2,
           "contentId": "内容二",
           "title": "过程约束的多模态Benchmark",
-          "coreQuestion": "任务是否确实需要目标信息，还是可以依赖身份、幅值或模板？",
-          "work": "以BF1为核心，检验因果配对、输入门禁、源×地形可识别性和模态增量。",
-          "contribution": "预期贡献：可审计任务有效性；BF2/BF3仅作有限诊断切片。",
-          "deliverable": "主线R008—R011开发已完成；R012尚未实现，G2尚未运行"
+          "coreQuestion": "模型能否依据可见证据判断过程，并响应受控干预？",
+          "work": "P2传播为当前范围；R012优先审查P2—P3局部链资格，不成立则回退P2。",
+          "contribution": "预期核心贡献：受控Benchmark与构造协议。原跨全过程BF2及通用证据BF3退出首篇必做范围。",
+          "deliverable": "已有pilot；R012尚未实现，局部链及模态/历史主张待验证"
         },
         {
           "order": 3,
           "contentId": "内容三",
           "title": "模型评测与过程级诊断",
-          "coreQuestion": "模型错在哪里，能否归因到过程、证据或适用域？",
-          "work": "数据冻结后给出参考解法、统一MLLM评测和阶段错误分析。",
-          "contribution": "预期贡献：能力剖面与可复现诊断；过程增强新方法为条件项。",
-          "deliverable": "主线R015—R018计划；尚无正式模型性能结论"
+          "coreQuestion": "模型是没有读对证据、判断出错，还是题目证据不足？",
+          "work": "比较简单线索、图像/序列模型和独立列出的事实辅助参考；干预配对同时检查两题正确性。",
+          "contribution": "预期核心贡献：诊断协议与有边界的模型结论；不外推P0—P4全过程理解。",
+          "deliverable": "R015—R016正式评测待做；新方法R017为条件项"
         }
       ],
       "source": {
@@ -1097,7 +1097,7 @@
           "PROJECT_ROADMAP.md",
           "RESEARCH_ROUTE_CURRENT.md"
         ],
-        "executedAt": "2026-12-09T15:44:16+08:00",
+        "executedAt": "2026-12-10T15:26:39+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",
@@ -1176,7 +1176,7 @@
           "artifacts/solver/R027_topographic_well_balanced_swe2d_v0.3.md",
           "artifacts/s7/R021_Tsho_Rolpa_case_selection_v0.1.md"
         ],
-        "executedAt": "2026-12-09T15:44:16+08:00",
+        "executedAt": "2026-12-10T15:26:39+08:00",
         "evidenceFlow": [
           {
             "title": "Repository evidence",

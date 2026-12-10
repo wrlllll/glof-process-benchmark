@@ -1,0 +1,93 @@
+{
+  "audit_skill": "experiment-audit",
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T07:20:55Z",
+  "verdict": "BLOCKED",
+  "overall_verdict": "unavailable",
+  "integrity_status": "unavailable",
+  "reason_code": "reviewer_unavailable",
+  "summary": "The requested fresh reviewer did not initialize; no independent experimental-integrity verdict was received. Mainline document revisions proceeded separately.",
+  "input_revision": "30d03a20c4d6518034d018db50e09dfb29b952eb",
+  "audited_input_hashes": {},
+  "requested_input_hashes": {
+    "refine-logs/MAINLINE_RUN_MAP.json": "sha256:b131bf2499da04f10442223dfb7605d7436b089088ae7d8a9035bf92564d786b",
+    "artifacts/benchmark/causal_pair_sensitivity_downstream_contrast_v2.json": "sha256:c6694ed81277b55ea85212b20607c53330bdc6eebab035dbd875ce7496887099",
+    "src/glof_pipeline/benchmark_causal_pairs.py": "sha256:7f4cfa59400618602a3d384cc449d437ffc0842c6ad47761717d5546f3a4a343",
+    "scripts/run_causal_pair_sensitivity_v0_1.py": "sha256:6d1dd18445355c2748432fffb4d66f0ce8417687008899aaaec7e728809f2ef3",
+    "scripts/audit_research_state.py": "sha256:128eb54a88fc9de5eb3299f29d2b359246db872deb62ee94284a0b75bc999743",
+    "PROJECT_ROADMAP.md": "sha256:bd43274500a1224dd22fe088fa72236c2fc513a4560e83360c143f3a1f090e5b",
+    "refine-logs/EXPERIMENT_PLAN.md": "sha256:b5223f92f56181e54e8e0c3415d9ad796f83a4aaba5dc072eeea98a0d7aaa7b6",
+    "artifacts/benchmark/R036_preregistered_ablation_plan_v0.1.md": "sha256:08149fc50f5fd4651d113f7600d7188a35e9044d01bc256323679b0c6f268a00",
+    "artifacts/benchmark/causal_pair_pde_smoke_v0.1.json": "sha256:4ba2897da3d932cab21683fd5afe19692120beaa76d541da78b8a4de67bcd978",
+    "artifacts/benchmark/causal_pair_sensitivity_v0.1.json": "sha256:02dedfa836d03a0cca50362e82e707369ce16ef43365da15d0858a9aa149f64f",
+    "README.md": "sha256:b87194dfbc1873be58b52597757926c68a1e00dc7d4dd2bd248fd5a73516bd4f",
+    "CURRENT_WORK_SUMMARY.md": "sha256:2e224c544aabbee52e81c9c09e3be83f419b26e4c5796d80ac074a7094ac3b09",
+    "artifacts/benchmark/causal_pair_pde_smoke_downstream_contrast_v2.json": "sha256:66d57b597be511a87db8ecb9a59d69c34bfac6fc9a2b0737727a5535152071c7",
+    "tests/test_benchmark_causal_pairs.py": "sha256:862c5c83356c287ea20d8fb675c4d18a46a5f477e9bf6f78ae72717f1ba3bd94",
+    "refine-logs/EXPERIMENT_TRACKER.md": "sha256:cc7f9889b25c3e28d0bb0c44b75f5dc5978f564226b60c8e7884b39868779149",
+    "artifacts/benchmark/R037_early_cutoff_causal_pairs_v0.1.md": "sha256:2e2329748dafd6e29946751d1126445c1af015c4cbdb58432cca27b3f6b09ae0",
+    "scripts/run_causal_pair_pilot_v0_1.py": "sha256:e05bcabfc0b47e2c8d6fabe0aba5c33741519e15b2d3485523b75899574cb2c4",
+    "artifacts/benchmark/task_dependency_matrix_v0.1.json": "sha256:d9d00c4d7e5f030853a81158c8029af0af64815eec05458f88c1f1fdcfb87cf8",
+    "artifacts/benchmark/causal_pair_pde_smoke_initial_v0.1.json": "sha256:8d0d988f6c8f75fa501c71d19b43ea6d944b25124870523fc57d3d4c775a6ba0",
+    "artifacts/benchmark/RESEARCH_AUDIT_20261209.md": "sha256:f3b85b4b5d5a7a909522197ba91b1adf5e533f242b0d022a1a0f5e79e46ed87d",
+    "archive/legacy_scope/pre_audit_20261209/causal_pair_sensitivity_v0.1.json": "sha256:042a4714492c645a757b861363c8f6a902a12c7c45b71bb0514c414fe1406fee"
+  },
+  "trace_path": ".aris/traces/experiment-audit/2026-12-10_run01/",
+  "agent_id": "/root/integrity_audit_round2",
+  "verdict_id": null,
+  "executor_model": "codex",
+  "executor_family": "openai",
+  "reviewer_model": "gpt-5.6-sol",
+  "reviewer_family": "openai",
+  "reviewer_reasoning": "ultra",
+  "review_independence": "same-family",
+  "acceptance_status": "unavailable",
+  "reviewer_response_received": false,
+  "checks": {
+    "gt_provenance": {
+      "status": "not_evaluated",
+      "details": "No independent reviewer response received."
+    },
+    "score_normalization": {
+      "status": "not_evaluated",
+      "details": "No independent reviewer response received."
+    },
+    "result_existence": {
+      "status": "not_evaluated",
+      "details": "No independent reviewer response received."
+    },
+    "dead_code": {
+      "status": "not_evaluated",
+      "details": "No independent reviewer response received."
+    },
+    "scope": {
+      "status": "not_evaluated",
+      "details": "No independent reviewer response received."
+    },
+    "eval_type": {
+      "status": "not_evaluated",
+      "details": "No independent reviewer response received."
+    }
+  },
+  "deterministic_verification": {
+    "command": "python scripts/audit_research_state.py",
+    "status": "pass",
+    "scope": "planning_links_and_frozen_summary_consistency_only",
+    "does_not_replace_integrity_review": true
+  },
+  "claims": [
+    {
+      "id": "P_C1",
+      "impact": "planned_not_established"
+    },
+    {
+      "id": "P_C2",
+      "impact": "planned_not_established"
+    },
+    {
+      "id": "P_C3",
+      "impact": "not_evaluated"
+    }
+  ],
+  "scope_note": "No new PDE matrix or MLLM evaluation was run. Requested-input hashes identify the prior baseline; the revised working tree has not received independent semantic review."
+}

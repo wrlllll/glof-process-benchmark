@@ -42,3 +42,7 @@ cache/
 .env.*
 *.token
 *.key
+
+# Local reviewer prompts, responses and diagnostic traces
+.aris/traces/
+.aris/meta/

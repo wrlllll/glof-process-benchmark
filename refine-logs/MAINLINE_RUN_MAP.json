@@ -1,9 +1,10 @@
 {
   "schema_version": "2.1",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "namespace": "mainline-v2",
   "legacy_namespace": "legacy-v1",
   "next_run": "R012",
+  "route_selection": "R012_qualifies_local_P2_P3_chain_candidate_or_retains_P2_only; no_automatic_full_chain_restoration",
   "runs": [
     {
       "run_id": "R001",
@@ -214,5 +215,8 @@
     "R038 Phase A": "R012",
     "R038 remainder": "R013"
   },
-  "historical_ids_and_filenames_are_immutable": true
+  "historical_ids_and_filenames_are_immutable": true,
+  "scope_revision": "2026-12-10-mainline-focus",
+  "paper_scope": "P2_evidence_grounded_prediction_and_within_process_intervention_benchmark",
+  "paper_scope_authority": "RESEARCH_ROUTE_CURRENT.md"
 }

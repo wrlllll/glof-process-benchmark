@@ -73,7 +73,16 @@ def audit() -> dict[str, object]:
                 raise ValueError(f"Broken active-document link: {path} -> {target}")
             checked_links += 1
     return {
-        "status": "pass", "run_namespace": mapping["namespace"],
+        "status": "pass",
+        "audit_scope": "planning_links_and_frozen_summary_consistency_only",
+        "not_checked": [
+            "all_configuration_trajectory_quality",
+            "physical_validation",
+            "task_identifiability",
+            "multimodal_complementarity",
+            "paper_novelty",
+        ],
+        "run_namespace": mapping["namespace"],
         "mainline_runs": len(tasks), "legacy_runs_accounted_for": len(legacy_ids),
         "active_documents": len(active_docs), "local_links_checked": checked_links,
         "frozen_measurements_unchanged": True, "g1_final_pass": result["g1_final_pass"],
