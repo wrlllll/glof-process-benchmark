@@ -205,9 +205,9 @@ def process_stage_rows() -> list[dict[str, object]]:
 
 def research_content_rows() -> list[dict[str, object]]:
     return [
-        {"order": 1, "contentId": "内容一", "title": "P0—P4可执行过程底座", "coreQuestion": "怎样为任务提供可追溯的变量、状态、标签与适用域？", "work": "复用过程契约、降阶链、阶段证据、SWE2D与时空数据接口。", "contribution": "已有实验设施：支撑场景与标签，不逐模块声明算法创新。", "deliverable": "主线R001—R007已完成；核心实验集中于P2"},
-        {"order": 2, "contentId": "内容二", "title": "过程约束的多模态Benchmark", "coreQuestion": "模型能否依据可见证据判断过程，并响应受控干预？", "work": "P2传播为当前范围；R012优先审查P2—P3局部链资格，不成立则回退P2。", "contribution": "预期核心贡献：受控Benchmark与构造协议。原跨全过程BF2及通用证据BF3退出首篇必做范围。", "deliverable": "已有pilot；R012尚未实现，局部链及模态/历史主张待验证"},
-        {"order": 3, "contentId": "内容三", "title": "模型评测与过程级诊断", "coreQuestion": "模型是没有读对证据、判断出错，还是题目证据不足？", "work": "比较简单线索、图像/序列模型和独立列出的事实辅助参考；干预配对同时检查两题正确性。", "contribution": "预期核心贡献：诊断协议与有边界的模型结论；不外推P0—P4全过程理解。", "deliverable": "R015—R016正式评测待做；新方法R017为条件项"},
+        {"order": 1, "contentId": "内容一", "title": "P0—P4可执行过程底座", "coreQuestion": "场景、阶段变量与标签依据从哪里来？", "work": "复用过程契约、降阶链、阶段证据、SWE2D与时空数据接口。", "contribution": "已有实验设施：支撑场景与标签，不逐模块声明算法创新。", "deliverable": "R001—R007已完成；P3稳态依据不认证瞬态越顶"},
+        {"order": 2, "contentId": "内容二", "title": "局部灾害链多模态Benchmark", "coreQuestion": "模型能否获取中间状态，并将其用于下一阶段判断？", "work": "任务目标为P2—P3局部链；R012已形成接口核查、任务契约和纸面设计。", "contribution": "预期核心贡献：有据阶段连接与受控Benchmark；资格不足时收缩到P2并修改主张。", "deliverable": "R012进行中；标签资格和实际输入包未完成，纸面例不算数据"},
+        {"order": 3, "contentId": "内容三", "title": "阶段连接与错误传播诊断", "coreQuestion": "错误来自上游状态、阶段连接，还是推断越界？", "work": "同场景独立、预测状态接续、正确状态辅助及自然接续；纠正后同时记录恢复与退化。", "contribution": "预期核心贡献：诊断协议与模型发现；接续下降不自动证明额外组合缺陷。", "deliverable": "R015—R016待做；特权参考单列，R017新模型为条件项"},
     ]
 
 
@@ -306,7 +306,7 @@ def main(argv: list[str] | None = None) -> int:
             },
             "research_content": {
                 "rows": research_content_rows(),
-                "source": source("研究内容与贡献", ["PROJECT_OVERVIEW.md", "PROJECT_ROADMAP.md", "RESEARCH_ROUTE_CURRENT.md"], ["research-contents", "thesis-logic"]),
+                "source": source("研究内容与贡献", ["PROJECT_OVERVIEW.md", "PROJECT_ROADMAP.md", "RESEARCH_ROUTE_CURRENT.md", "PAPER_INTRODUCTION.md", "artifacts/benchmark/R012_local_chain_task_contract_v0.1.md"], ["research-contents", "thesis-logic"]),
             },
             "simulations": {
                 "rows": simulation_rows(),

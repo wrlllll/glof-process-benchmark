@@ -64,7 +64,7 @@ class ResearchDashboardDataTests(unittest.TestCase):
         self.assertEqual([row["runId"] for row in tasks],
                          [f"R{n:03d}" for n in range(1, 19)])
         self.assertTrue(all(row["runNamespace"] == "mainline-v2" for row in tasks))
-        self.assertEqual(next(row for row in tasks if row["runId"] == "R012")["status"], "PLANNED")
+        self.assertEqual(next(row for row in tasks if row["runId"] == "R012")["status"], "IN_PROGRESS")
         self.assertEqual(next(row for row in tasks if row["runId"] == "R017")["status"], "CONDITIONAL")
         self.assertEqual(tasks[10]["legacyRunIds"], ["R037"])
         milestones = self.builder.milestone_rows(tasks)

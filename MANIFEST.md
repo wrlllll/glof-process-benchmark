@@ -4,6 +4,8 @@
 
 | Timestamp | Skill | File | Stage | Description |
 |-----------|-------|------|-------|-------------|
+| 2026-12-10 | direct mainline and introduction revision | RESEARCH_ROUTE_CURRENT.md; PAPER_INTRODUCTION.md; README.md; PROJECT_ROADMAP.md | research narrative | 确定局部灾害链为研究对象，阶段连接与错误传播为核心问题；贡献与结果仍待验证 |
+| 2026-12-10 | direct task-contract development | artifacts/benchmark/R012_local_chain_task_contract_v0.1.md | R012/in progress | 完成纸面契约、P2—P3接口/证据核查、同场景四条件诊断和手工规则设计；尚无合格输入包或新实验结果 |
 | 2026-12-10 | direct scope review | RESEARCH_ROUTE_CURRENT.md; README.md; PROJECT_ROADMAP.md | scope/decision | 首篇聚焦P2受控传播Benchmark；底座为设施，核心为任务与诊断；原BF2/BF3退出必做范围，移动质量体与新模型不自动推进 |
 | 2026-12-10 | referenced-chat synthesis | RESEARCH_ROUTE_CURRENT.md | scope/candidate | 读取用户指定Benchmark会话，吸收质量审查、可验证评分、多指标和失败诊断；优先评估P2—P3局部链，P3资格未过则回退P2，不恢复完整灾害链 |
 | 2026-12-10 | experiment-audit | EXPERIMENT_AUDIT.md; EXPERIMENT_AUDIT.json | audit/unavailable | fresh审阅代理未初始化，未取得独立实验完整性结论；确定性检查不替代该结论，路线文档修订继续完成 |

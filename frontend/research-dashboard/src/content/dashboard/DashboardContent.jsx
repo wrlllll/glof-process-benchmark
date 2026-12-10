@@ -84,8 +84,8 @@ function ResearchTab({ shell }) {
     <SectionHeader id="research-title" as="h1" title="我们在研究什么" />
     <div className="research-thesis">
       <span>博士研究主线</span>
-      <h2>用过程底座构建可审计的多模态Benchmark，评测并诊断模型能力</h2>
-      <p>本期聚焦P2传播中的可见证据判断与干预一致性。P0—P4是支撑框架；跨阶段任务、通用证据分类和新模型退出首篇必做范围。正式评测尚未开始。</p>
+      <h2>研究模型怎样连接局部灾害链阶段，以及错误如何传播</h2>
+      <p>P0—P4提供实验设施；局部链Benchmark与独立、接续、纠正对照形成研究核心。R012已启动契约与接口核查，标签资格和实际输入包未完成，尚无正式跨阶段模型结果。</p>
     </div>
     <Section id="process-section" title="灾害全过程" spacing="section">
       <DataComponent variant="card" id="process-chain" queryId="process_stages" kind="custom"

@@ -4,7 +4,7 @@
   "namespace": "mainline-v2",
   "legacy_namespace": "legacy-v1",
   "next_run": "R012",
-  "route_selection": "R012_qualifies_local_P2_P3_chain_candidate_or_retains_P2_only; no_automatic_full_chain_restoration",
+  "route_selection": "local_hazard_chain_selected_for_task_design; empirical_scope_requires_R012_qualification; shrink_to_P2_if_needed",
   "runs": [
     {
       "run_id": "R001",
@@ -152,9 +152,13 @@
     {
       "run_id": "R012",
       "milestone": "M2",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "legacy_runs": [],
-      "evidence_paths": []
+      "evidence_paths": [
+        "artifacts/benchmark/R012_local_chain_task_contract_v0.1.md"
+      ],
+      "completed_scope": "paper_contract_interface_evidence_check_and_illustrative_designs_only",
+      "remaining_scope": "qualified_stage_relation_and_intermediate_target_actual_multimodal_input_bundle_quality_and_hygiene"
     },
     {
       "run_id": "R013",
@@ -216,7 +220,7 @@
     "R038 remainder": "R013"
   },
   "historical_ids_and_filenames_are_immutable": true,
-  "scope_revision": "2026-12-10-mainline-focus",
-  "paper_scope": "P2_evidence_grounded_prediction_and_within_process_intervention_benchmark",
+  "scope_revision": "2026-12-10-local-chain-composition",
+  "paper_scope": "local_hazard_chain_multimodal_benchmark_and_error_propagation_diagnostics; labels_not_yet_qualified",
   "paper_scope_authority": "RESEARCH_ROUTE_CURRENT.md"
 }

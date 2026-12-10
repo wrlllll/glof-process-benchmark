@@ -56,6 +56,8 @@ def audit() -> dict[str, object]:
     active_docs = [
         "README.md", "HANDOFF.md", "CURRENT_WORK_SUMMARY.md",
         "PROJECT_ROADMAP.md", "PROJECT_OVERVIEW.md", "RESEARCH_ROUTE_CURRENT.md",
+        "PAPER_INTRODUCTION.md",
+        "artifacts/benchmark/R012_local_chain_task_contract_v0.1.md",
         "BENCHMARK_ENGINEERING_FRAMEWORK.md", "WORKSPACE.md",
         "refine-logs/EXPERIMENT_PLAN.md", "refine-logs/EXPERIMENT_TRACKER.md",
         "archive/legacy_scope/LEGACY_ASSET_INDEX.md",

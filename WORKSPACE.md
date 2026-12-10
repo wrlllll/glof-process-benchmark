@@ -2,6 +2,8 @@
 
 - [项目主页](README.md)
 - [研究问题、可选路线与推荐主线](RESEARCH_ROUTE_CURRENT.md)
+- [论文引言草稿](PAPER_INTRODUCTION.md)
+- [R012局部链任务契约与接口资格](artifacts/benchmark/R012_local_chain_task_contract_v0.1.md)
 - [有效工作与证据边界](CURRENT_WORK_SUMMARY.md)
 - [Run顺序、范围和停止条件](PROJECT_ROADMAP.md)
 - [当前实验计划](refine-logs/EXPERIMENT_PLAN.md)

@@ -1,12 +1,12 @@
 {
-  "schema_version": "0.3",
+  "schema_version": "0.4",
   "date": "2026-12-10",
   "decision": "benchmark_first_freeze_physics_unless_task_required",
-  "paper_question": "Can multimodal models use visible terrain and early dynamics to judge outcomes and remain consistent under controlled interventions in synthetic P2 wave propagation?",
-  "recommended_direction_candidate": {
-    "name": "B2_local_P2_to_P3_conditional_chain_reasoning",
-    "status": "task_contract_qualification_required_not_admitted_to_formal_scope",
-    "admitted_fallback": "B1_controlled_P2_propagation",
+  "paper_question": "Can multimodal models reliably acquire, pass and use intermediate states in a local hazard chain, and where do errors propagate under controlled handoff, correction and interventions?",
+  "selected_task_design": {
+    "name": "local_P2_to_P3_hazard_chain_reasoning_and_error_propagation",
+    "status": "selected_for_design; empirical_target_qualification_in_progress",
+    "fallback_if_not_qualified": "P2_only_with_title_and_claims_revised",
     "qualification": [
       "stage_interface_semantics_match",
       "target_evidence_covers_declared_relation",
@@ -19,21 +19,25 @@
   "claims": [
     {
       "claim_id": "P_C1",
-      "name": "controlled_scientific_process_benchmark",
+      "name": "qualified_local_hazard_chain_benchmark",
       "status": "planned_not_established",
       "minimum_evidence": [
         "readable_model_inputs_and_question_contract",
         "traceable_numerically_qualified_targets",
+        "qualified_stage_interface_and_relation",
         "controlled_within_process_interventions",
         "group_isolated_splits_and_evaluator"
       ]
     },
     {
       "claim_id": "P_C2",
-      "name": "evidence_reading_and_process_judgment_diagnostics",
+      "name": "stage_handoff_and_error_propagation_diagnostics",
       "status": "planned_not_established",
       "minimum_evidence": [
         "input_condition_controls",
+        "same_case_U_Hpred_Href_S_protocol",
+        "matched_downstream_template_only_state_changed",
+        "correction_rescue_and_regression_both_reported",
         "privileged_fact_assistance_reported_separately",
         "paired_prediction_consistency",
         "verifiable_intermediate_facts_not_free_form_rationale_gt"
@@ -91,7 +95,7 @@
       ],
       "requires_parameterized_mass_swe2d": false,
       "control_policy": "select_controls_for_declared_claims; no_universal_requirement_that_all_controls_reduce_scores",
-      "scope_role": "core_P2_prediction_and_within_process_interventions",
+      "scope_role": "upstream_P2_asset_for_selected_local_chain_design; no_cross_stage_result_established",
       "validation_status": "not_established",
       "input_contracts": {
         "full_state": "eta_u_v_and_bed_with_known_boundary_and_parameters; last state may be sufficient",
@@ -205,9 +209,21 @@
   },
   "next_run": "R012_TASK_CONTRACT_AND_MINIMAL_USABLE_SAMPLE",
   "run_namespace": "mainline-v2",
-  "next_run_status": "PLANNED",
+  "next_run_status": "IN_PROGRESS",
+  "active_task_contract": "artifacts/benchmark/R012_local_chain_task_contract_v0.1.md",
+  "r012_completed_scope": "paper_contract_interface_check_and_illustrative_designs_only",
+  "r012_remaining_scope": "qualified_relation_intermediate_labels_actual_input_bundle_quality_and_hygiene",
+  "local_chain_label_status": "not_qualified_for_transient_overtopping",
+  "composition_diagnostic_policy": {
+    "conditions": ["U", "H(pred)", "H(ref)", "S"],
+    "serial_accuracy_drop": "not_sufficient_evidence_of_extra_composition_deficit",
+    "stage_error_independence": "not_assumed",
+    "correction_effects": "report_rescue_and_regression_with_denominators; privileged_condition",
+    "reported_state": "does_not_prove_internal_use",
+    "illustrative_rule_examples": "not_simulation_truth_not_model_results_not_dataset_samples"
+  },
   "g2_final_pass": null,
-  "scope_revision": "2026-12-10-mainline-focus",
+  "scope_revision": "2026-12-10-local-chain-composition",
   "claim_namespace": "paper-20261210",
   "foundation_role": "supporting_experimental_infrastructure_not_separate_algorithmic_novelty",
   "hypothesis_policy": {
