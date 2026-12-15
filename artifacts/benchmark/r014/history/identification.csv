@@ -1,0 +1,9 @@
+arm,unique_inputs,distinguishable_pairs,unique_dynamic
+static,120,0,1
+single,720,360,6
+unordered,360,0,3
+ordered,720,360,6
+last,720,360,502
+repeated,720,360,502
+history,720,360,502
+full,720,360,502

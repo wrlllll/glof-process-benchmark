@@ -1,0 +1,5 @@
+left,right,static,single,end,unordered,ordered,last_surface,all_surfaces,full,shared_cells,gap_max_mm,gaps_ge_10mm
+1,5,0,1,0,0,1,1,1,1,228,33.1,53
+2,8,0,1,0,0,1,1,1,1,232,33.1,53
+4,7,0,1,0,0,1,1,1,1,225,33.1,53
+3,6,0,1,0,0,1,1,1,1,227,95.5,58
