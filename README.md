@@ -1,12 +1,22 @@
 # 面向灾害演进的多模态条件推理与预测可靠性评测——以冰湖涌浪漫顶为例
 
-**GLOF Process Benchmark** · 2026 年 12 月 16 日 · R014 第四轮
+**GLOF Process Benchmark** · 2026 年 12 月 16 日 · R014 第五轮
 
 **涌浪还在湖中传播，模型能提前判断水会不会越过坝顶吗？** 给定湖盆与坝体剖面、初始条件和一段观测，我们关注模型用到了哪些信息、何时能给出可靠预测，以及来波估计的误差何时会改变漫顶判断。
 
-> **进展**　已复算 720 个五波算例，完成两种基线、三种分组和八种输入的 48 组比较。现有数据支持检查评测设计，尚无正式多模态漫顶预测成绩。
+> **当前阶段**　R014 正在检验参考答案和任务设计。现有结果来自数值模拟、简单规则与水槽信号复核，尚无正式多模态漫顶预测成绩。
 
-[研究问题](#研究问题) · [实验发现](#实验发现) · [历史观测的作用](#历史观测的作用) · [复现实验](artifacts/benchmark/r014/history/README.md) · [仓库导航](#仓库导航) · [快速开始](#快速开始)
+[研究问题](#研究问题) · [实验发现](#实验发现) · [历史观测的作用](#历史观测的作用) · [第五轮复现](artifacts/benchmark/r014/margin/README.md) · [第四轮复现](artifacts/benchmark/r014/history/README.md) · [仓库导航](#仓库导航) · [快速开始](#快速开始)
+
+## 第五轮发现
+
+**两组新题通过了五级网格检查，但只读两个入口时刻就能八题全对。** 在新坝体的八组双重换序试验里，两组在 5 至 0.3125 mm 网格和减半时间步长下都保持相同的过阈判断。每组有四道题，只有原顺序未过阈。事后只看 0.6 秒和 2.0 秒的入口指令，任一个高于 35 mm 就猜过阈，八题全对。在 1.25 mm 的全部 32 题上，这条规则答对 27 题，全部猜过阈能答对 29 题。
+
+这两组适合检验评测漏洞。若要证明模型确实用到了长时序，需要在新波形上检验两点规则失效的对照。
+
+另核对了 [HR Wallingford 低越浪数据集](https://zenodo.org/records/1320821) 的 95 场记录。84 场可用于双通道信号筛查，5 场在三个分界设定下都保持低响应。因缺少可靠的检出限和同步入射波时序，不能标成确定的未过水样本。
+
+[复算流程和筛选依据](artifacts/benchmark/r014/margin/README.md) · [逐组捷径检查](artifacts/benchmark/r014/margin/shortcuts.csv) · [水槽记录](artifacts/benchmark/r014/margin/hrw.csv)
 
 ## 同样再降低半米，结局会变吗？
 
@@ -92,7 +102,8 @@
 
 | 想了解的内容 | 入口 |
 |---|---|
-| R014 数值实验 | [操作说明](artifacts/benchmark/r014/history/README.md) · [分组得分](artifacts/benchmark/r014/history/scores.csv) · [逐题预测](artifacts/benchmark/r014/history/predictions.csv) · [64 份开发输入](artifacts/benchmark/r014/input_check/observations/) |
+| R014 第五轮 | [复现方法](artifacts/benchmark/r014/margin/README.md) · [网格与超高](artifacts/benchmark/r014/margin/neighborhood.csv) · [新几何](artifacts/benchmark/r014/margin/rank_extended.csv) |
+| R014 第四轮 | [操作说明](artifacts/benchmark/r014/history/README.md) · [分组得分](artifacts/benchmark/r014/history/scores.csv) · [逐题预测](artifacts/benchmark/r014/history/predictions.csv) · [64 份开发输入](artifacts/benchmark/r014/input_check/observations/) |
 | 过程变量、执行与物理模块 | [变量与约束](artifacts/s1/README.md) · [执行流程](artifacts/s2/README.md) · [物理模块](artifacts/s3/README.md) |
 | 模拟与对照 | [全过程可视化](artifacts/s4/README.md) · [场景库与临界搜索](artifacts/s5/README.md) · [高保真复核准备](artifacts/s6/README.md) |
 | 工程与复现 | [过程代码](src/glof_pipeline/) · [脚本](scripts/) · [测试](tests/) · [研究看板](frontend/research-dashboard/README.md) |
@@ -120,6 +131,9 @@
 ```powershell
 python -m pip install -e ".[solver,visualization,geospatial,r014]"
 python scripts/r014_history_audit.py
+python scripts/r014_round5.py
+python scripts/r014_rank_stress.py
+python scripts/r014_sparse_probe.py
 python scripts/audit_research_state.py
 python -m pytest -q --deselect=tests/test_bathymetry_intake.py::TestBathymetryIntake::test_build_is_deterministic
 ```

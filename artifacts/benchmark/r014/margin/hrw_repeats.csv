@@ -1,0 +1,5 @@
+config,ids,seeds,base,rises_mm,contrast
+WC06No1000_Sp-J3.3_St-A2_Ch2_TB,HR10255|HR11465,1|2,unclear|unclear,0.299|0.258,0
+WC12No500_Sp-J3.3_St-A2_Ch3_TC,HR02639|HR02752,1|1,active|active,18.687|7.466,0
+WC18No1000_Sp-J3.3_St-A2_Ch2_TB,HR02754|HR10359|HR11164,1|1|2,unclear|unclear|unclear,1.717|0.425|0.207,0
+WC23No1000_Sp-J3.3_St-A1_Ch2_TB,HR11568|HR11569,1|2,quiet|unclear,0.126|0.648,0
