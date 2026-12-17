@@ -8,6 +8,14 @@
 
 [研究问题](#研究问题) · [实验发现](#实验发现) · [历史观测的作用](#历史观测的作用) · [第六轮复现](artifacts/benchmark/r014/six/README.md) · [第五轮复现](artifacts/benchmark/r014/margin/README.md) · [第四轮复现](artifacts/benchmark/r014/history/README.md) · [仓库导航](#仓库导航) · [快速开始](#快速开始)
 
+## 24 组新峰距复核
+
+**同样三个 80 mm 高峰，先后顺序何时重要？** 取相邻高峰之间的两个时间间隔 0.4 秒与 1.9 秒。坡比 3∶1 时，先短后长、先长后短都过阈。坡比 6∶1 时，仅先短后长过阈。这个四工况例子同时包含应改变和应保持的判断。
+
+在[计算前确定输入的 24 组新峰距](artifacts/benchmark/r014/gaps/README.md)中，交换两个间隔的顺序有 45 对通过筛查，3 对改变判断。保持入口波形不变、改变坡比也有 45 对通过筛查，1 对改变判断。两类比较复用了同一批工况。此前“一秒内有两个高峰”的规则在新工况中仅命中 42/93，全部猜未过阈能命中 75/93。此处是模拟与规则检验，没有新增模型成绩。
+
+[逐工况数值](artifacts/benchmark/r014/gaps/checks.csv) · [逐对结果](artifacts/benchmark/r014/gaps/pairs.csv) · [加密复核](artifacts/benchmark/r014/gaps/followup.csv)
+
 ## 第六轮发现
 
 **同一张来波图，换一个迎水坡比，模型知道何时该改答案吗？** 保持坝顶超高 180 mm、坝顶宽度 240 mm，将迎水坡的水平与垂直之比从 3∶1 调至 6∶1。在两种低脉冲幅值下，各有 18 对通过四档网格和时间步长检查。每组 16 对应保持判断，2 对应从过阈改为未过阈。两组需要改答的高峰位置编码相同，其中零低脉冲组的两题仅相差整体平移，不能算作四个独立事件。
@@ -153,6 +161,7 @@ python scripts/r014_sparse_probe.py
 python scripts/r014_six_audit.py
 python scripts/r014_six_pixels.py
 python scripts/r014_six_text_scores.py
+python scripts/r014_gaps_audit.py
 python scripts/audit_research_state.py
 python -m pytest -q --deselect=tests/test_bathymetry_intake.py::TestBathymetryIntake::test_build_is_deterministic
 ```

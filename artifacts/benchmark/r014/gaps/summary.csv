@@ -1,0 +1,7 @@
+kind,fixed,n,eligible,excluded,keep,change,rise,fall,eligible_groups,changed_groups,near_both
+slope,all,48,45,3,44,1,0,1,24,1,20
+slope,0,24,24,0,24,0,0,0,24,0,12
+slope,1,24,21,3,20,1,0,1,21,1,8
+order,all,48,45,3,42,3,0,3,24,3,18
+order,3,24,22,2,22,0,0,0,22,0,10
+order,6,24,23,1,20,3,0,3,23,3,8
