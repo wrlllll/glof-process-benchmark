@@ -24,7 +24,7 @@ def train(t,a,tail,main,lead,finish):
 
 
 @njit(cache=True, nogil=True)
-def solve(a,wa,b,wb,sep,fb,dx,steps, slope=3., length=10., prescribed=True, tail=0., end_s=9, crest=.24, shoal=0., five=False, lead=10., finish=10., snapshots=None, six_levels=None, pair_width=0., downstream=12.):
+def solve(a,wa,b,wb,sep,fb,dx,steps, slope=3., length=10., prescribed=True, tail=0., end_s=9, crest=.24, shoal=0., five=False, lead=10., finish=10., snapshots=None, six_levels=None, pair_width=0., downstream=12., centers=None):
     # Boundary at -length, dry platform starts at 0; face at +crest.
     n = int(round((length+downstream)/dx))
     face = int(round((length+crest)/dx))
@@ -45,7 +45,11 @@ def solve(a,wa,b,wb,sep,fb,dx,steps, slope=3., length=10., prescribed=True, tail
     log = np.empty((end_s*steps,4))
     for k in range(end_s*steps):
         t=(k+.5)*dt
-        if six_levels is not None and pair_width>0.:
+        if centers is not None:
+            eta=0.
+            for center in centers:
+                eta+=level(t-center, a, wa)
+        elif six_levels is not None and pair_width>0.:
             pair=min(2,int(t/2.2))
             local=t-(.6+pair*2.2)
             second=int(local>pair_width/2)
