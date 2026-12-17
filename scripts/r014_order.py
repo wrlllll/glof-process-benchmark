@@ -24,9 +24,9 @@ def train(t,a,tail,main,lead,finish):
 
 
 @njit(cache=True, nogil=True)
-def solve(a,wa,b,wb,sep,fb,dx,steps, slope=3., length=10., prescribed=True, tail=0., end_s=9, crest=.24, shoal=0., five=False, lead=10., finish=10., snapshots=None):
+def solve(a,wa,b,wb,sep,fb,dx,steps, slope=3., length=10., prescribed=True, tail=0., end_s=9, crest=.24, shoal=0., five=False, lead=10., finish=10., snapshots=None, six_levels=None, pair_width=0., downstream=12.):
     # Boundary at -length, dry platform starts at 0; face at +crest.
-    n = int(round((length+12)/dx))
+    n = int(round((length+downstream)/dx))
     face = int(round((length+crest)/dx))
     assert abs(face*dx-length-crest)<1e-8
     z = np.minimum(H+fb,np.maximum(0.,H+fb+((np.arange(n)+.5)*dx-length)/slope))
@@ -45,7 +45,16 @@ def solve(a,wa,b,wb,sep,fb,dx,steps, slope=3., length=10., prescribed=True, tail
     log = np.empty((end_s*steps,4))
     for k in range(end_s*steps):
         t=(k+.5)*dt
-        if five:
+        if six_levels is not None and pair_width>0.:
+            pair=min(2,int(t/2.2))
+            local=t-(.6+pair*2.2)
+            second=int(local>pair_width/2)
+            eta=level(local-second*pair_width, six_levels[2*pair+second], pair_width)
+        elif six_levels is not None:
+            # Six equal, non-overlapping 1 s cosine pulses. Original branches unchanged.
+            j6 = min(5, int(t/1.1))
+            eta=level(t-(.6+1.1*j6), six_levels[j6], 1.)
+        elif five:
             eta=train(t,a,tail,b,lead,finish)
         else:
             eta=level(t-.9,a,wa)+level(t-.9-sep,b,wb)

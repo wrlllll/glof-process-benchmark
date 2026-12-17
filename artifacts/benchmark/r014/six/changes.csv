@@ -1,0 +1,10 @@
+task,low,high,n,need_change,changed,both_right,correct_change,correct_keep
+forecast,100,180,40,16,0,1,0,1
+forecast,100,260,40,40,1,0,0,0
+forecast,180,260,40,24,1,8,0,8
+reverse,100,180,40,16,0,20,0,20
+reverse,100,260,40,40,0,0,0,0
+reverse,180,260,40,24,0,0,0,0
+blank,100,180,40,16,0,24,0,24
+blank,100,260,40,40,0,0,0,0
+blank,180,260,40,24,0,0,0,0

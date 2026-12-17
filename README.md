@@ -1,12 +1,25 @@
 # 面向灾害演进的多模态条件推理与预测可靠性评测——以冰湖涌浪漫顶为例
 
-**GLOF Process Benchmark** · 2026 年 12 月 16 日 · R014 第五轮
+**GLOF Process Benchmark** · 2026 年 12 月 17 日 · R014 第六轮
 
 **涌浪还在湖中传播，模型能提前判断水会不会越过坝顶吗？** 给定湖盆与坝体剖面、初始条件和一段观测，我们关注模型用到了哪些信息、何时能给出可靠预测，以及来波估计的误差何时会改变漫顶判断。
 
-> **当前阶段**　R014 正在检验参考答案和任务设计。现有结果来自数值模拟、简单规则与水槽信号复核，尚无正式多模态漫顶预测成绩。
+> **当前阶段**　R014 正在检验参考答案和任务设计。已完成六脉冲数值对照和一个小型视觉语言模型的本地试测。所有结果仅用于开发，未形成正式排名，也不能用于真实冰湖预警。
 
-[研究问题](#研究问题) · [实验发现](#实验发现) · [历史观测的作用](#历史观测的作用) · [第五轮复现](artifacts/benchmark/r014/margin/README.md) · [第四轮复现](artifacts/benchmark/r014/history/README.md) · [仓库导航](#仓库导航) · [快速开始](#快速开始)
+[研究问题](#研究问题) · [实验发现](#实验发现) · [历史观测的作用](#历史观测的作用) · [第六轮复现](artifacts/benchmark/r014/six/README.md) · [第五轮复现](artifacts/benchmark/r014/margin/README.md) · [第四轮复现](artifacts/benchmark/r014/history/README.md) · [仓库导航](#仓库导航) · [快速开始](#快速开始)
+
+## 第六轮发现
+
+**同一张来波图，换一个迎水坡比，模型知道何时该改答案吗？** 保持坝顶超高 180 mm、坝顶宽度 240 mm，将迎水坡的水平与垂直之比从 3∶1 调至 6∶1。在两种低脉冲幅值下，各有 18 对通过四档网格和时间步长检查。每组 16 对应保持判断，2 对应从过阈改为未过阈。两组需要改答的高峰位置编码相同，其中零低脉冲组的两题仅相差整体平移，不能算作四个独立事件。
+
+| 保持来波图不变 | 可比较 | 应改答 | 模型正确改答 | 两端都答对 |
+|---|---:|---:|---:|---:|
+| 低脉冲 0 mm，改变坡比 | 18 | 2 | 0 | 3 |
+| 低脉冲 −20 mm，改变坡比 | 18 | 2 | 0 | 5 |
+
+**分开检验读图和条件变化。** 两组基准波形共 40 题，允许事后选择两个入口时刻，最高仍只能答对 32 题。检查有无两个高峰相隔不足一秒，却能答对 40 题。改变坡比后，这条规则漏掉了需要改答的题。固定 SmolVLM-256M-Instruct 做强制二选一试测，在原始超高 180 mm 的 40 道基准题上，仅交换提示末尾 Yes 和 No 的顺序，答“是”就从 8 次变成 36 次。单个模型的表现不足以推断整个领域的能力。
+
+[计算与评分方法](artifacts/benchmark/r014/six/README.md) · [坡比对照](artifacts/benchmark/r014/six/slope_detail.csv) · [负向低脉冲复核](artifacts/benchmark/r014/six/repeat_results.csv) · [提示对照](artifacts/benchmark/r014/six/scores.csv)
 
 ## 第五轮发现
 
@@ -102,6 +115,7 @@
 
 | 想了解的内容 | 入口 |
 |---|---|
+| R014 第六轮 | [实验与复算](artifacts/benchmark/r014/six/README.md) · [逐组筛查](artifacts/benchmark/r014/six/audit.csv) · [改答与保持](artifacts/benchmark/r014/six/changes.csv) |
 | R014 第五轮 | [复现方法](artifacts/benchmark/r014/margin/README.md) · [网格与超高](artifacts/benchmark/r014/margin/neighborhood.csv) · [新几何](artifacts/benchmark/r014/margin/rank_extended.csv) |
 | R014 第四轮 | [操作说明](artifacts/benchmark/r014/history/README.md) · [分组得分](artifacts/benchmark/r014/history/scores.csv) · [逐题预测](artifacts/benchmark/r014/history/predictions.csv) · [64 份开发输入](artifacts/benchmark/r014/input_check/observations/) |
 | 过程变量、执行与物理模块 | [变量与约束](artifacts/s1/README.md) · [执行流程](artifacts/s2/README.md) · [物理模块](artifacts/s3/README.md) |
@@ -134,6 +148,8 @@ python scripts/r014_history_audit.py
 python scripts/r014_round5.py
 python scripts/r014_rank_stress.py
 python scripts/r014_sparse_probe.py
+python scripts/r014_six_audit.py
+python scripts/r014_six_pixels.py
 python scripts/audit_research_state.py
 python -m pytest -q --deselect=tests/test_bathymetry_intake.py::TestBathymetryIntake::test_build_is_deterministic
 ```
