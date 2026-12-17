@@ -62,7 +62,13 @@
 
 将低脉冲改为 −20 mm 后又做了 40 次前向计算。D7 与 D20 对比同样有 18 对合格，16 对应保持、2 对应改答，模型两端都正确 5 对，需要改答的两对均未捕捉。在 0.3125 mm 上，两个应改答案例分别从 0.754、0.763 降至 0 L/s/m。低脉冲的加入使整条曲线无法靠平移互相重合，但两组复用同一套高峰位置，不能充当独立测试集。[复测记录](repeat_results.csv) · [定向加密](repeat_spot.csv)
 
-## 5　复现
+## 5　省去读图后，能否根据条件改答
+
+[逐题分差](text.csv) · [同题对比](text_scores.csv)。新增 640 条纯文字输入。每个设计 20 条波形 × 2 种输入 × 2 种选项顺序 × 4 个问题，共两个设计。每条输入使用同一冻结模型。values 给六个位置的时间与振幅，peaks 直接列出高于 40 mm 的峰位和剩余位置的幅值。两种表示均说明脉宽与余弦形状。YN 为 Yes 在前，NY 为 No 在前。图像行复用此前的读图与明确坝顶起点的几何结果，没有重跑不同选项顺序的几何图像题。
+
+每个设计的第一峰和近峰识别各按 20 题计，坡比干预按合格的 18 对计。320 次文字条件的坡比预测全部回答“是”，包括没有入选的工况。入选题中每组的两端联合命中因此都是 8/18，全部来自原本就该保持“是”的题。给出峰位后第一峰判断也全答“是”，只有 10/20 正确。**联合命中提高与正确响应干预是两个指标。** 输入文字同时改变了格式、措辞和提供的特征，无法据此识别单独的视觉误差或物理推理能力。
+
+## 6　复现
 
 从仓库根目录运行。使用 Python 3.12、Pillow 10.4.0，依赖见项目的 r014 选项。只复算指标时不需要模型权重。所有 CSV 用 UTF-8，位置编号 i 从 0 开始，bits 请按字符串读取。d 是设计编号，F 是超高（毫米），n 是每米网格数，时间步长为 1/(6 × n × scale) 秒。原始记录中的 peak 与 pre 分别对应截止后和截止前的峰值，volume 为全程累计正向单宽体积（L/m），net 为累计净输入（m²），error 为质量平衡最大绝对误差（m²）。初始水深 0.30 m，入口距坝顶起点 12 m，数值解采用一维浅水方程和湿干处理，详见 [求解器](../../../../scripts/r014_order.py)。这些合成脉冲没有经过天然事件标定。
 
@@ -70,7 +76,8 @@
 python -m pip install -e ".[r014]" Pillow==10.4.0
 python scripts/r014_six_audit.py
 python scripts/r014_six_pixels.py
-python -m pytest tests/test_r014_six.py -q
+python scripts/r014_six_text_scores.py
+python -m pytest tests/test_r014_six.py tests/test_r014_six_text.py -q
 ```
 
 从头重算模拟用 `python scripts/r014_six.py --stage all --workers 4`，会覆盖同名输出。也可按顺序单独运行 scan、refine、pairs、control、transfer、spot、geometry、slope、repeat。细网格计算较慢。重算后再运行上述汇总和检查命令。扫参及加密的完整结果以同名前缀的 CSV 和 _summary.csv 成对保存。边界、定向抽查和模型试测单独记录。本轮没有独立下游实测用于核验，分辨率复核只能检验数值敏感性。
@@ -83,5 +90,7 @@ python -c "from huggingface_hub import snapshot_download; snapshot_download('Hug
 python scripts/r014_six_vlm.py model
 python scripts/r014_six_vlm.py model --geometry
 python scripts/r014_six_vlm.py model --repeat
+python scripts/r014_six_text.py model
 python scripts/r014_six_audit.py
+python scripts/r014_six_text_scores.py
 ```

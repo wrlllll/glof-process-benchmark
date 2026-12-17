@@ -19,6 +19,8 @@
 
 **分开检验读图和条件变化。** 两组基准波形共 40 题，允许事后选择两个入口时刻，最高仍只能答对 32 题。检查有无两个高峰相隔不足一秒，却能答对 40 题。改变坡比后，这条规则漏掉了需要改答的题。固定 SmolVLM-256M-Instruct 做强制二选一试测，在原始超高 180 mm 的 40 道基准题上，仅交换提示末尾 Yes 和 No 的顺序，答“是”就从 8 次变成 36 次。单个模型的表现不足以推断整个领域的能力。
 
+**给出准确的峰位能解决问题吗？** 把图换成六个位置的幅值表，或直接列出三个高峰时刻。两种文字表示、两种选项顺序下的 320 次坡比预测全部回答“是”。每组两端都答对的数量增至 8/18，恰好等于恒答“是”，需要改答的题仍然全部漏掉。[文字与曲线对照](artifacts/benchmark/r014/six/text_scores.csv)
+
 [计算与评分方法](artifacts/benchmark/r014/six/README.md) · [坡比对照](artifacts/benchmark/r014/six/slope_detail.csv) · [负向低脉冲复核](artifacts/benchmark/r014/six/repeat_results.csv) · [提示对照](artifacts/benchmark/r014/six/scores.csv)
 
 ## 第五轮发现
@@ -150,6 +152,7 @@ python scripts/r014_rank_stress.py
 python scripts/r014_sparse_probe.py
 python scripts/r014_six_audit.py
 python scripts/r014_six_pixels.py
+python scripts/r014_six_text_scores.py
 python scripts/audit_research_state.py
 python -m pytest -q --deselect=tests/test_bathymetry_intake.py::TestBathymetryIntake::test_build_is_deterministic
 ```
