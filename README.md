@@ -14,6 +14,8 @@
 
 6∶1、间隔 0.4 秒时，即便在 1.25 mm 网格，两种方法的首次过阈时间仍相差约 0.12 秒。另在 UKCRF 单波水槽，三种无摩阻浅水计算都低估了约五分之一的 40 秒累计过水量。当前结果支持把这些工况用于开发过阈判断题，尚无依据按 0.1 秒精度给到达时间打分，也缺少三峰实测验证。
 
+**同一对题也可能因为采样而无法区分。** 从 0 秒起每 0.25 秒记录一次入口水位，在 3.00、3.25、3.50 秒两题均读到约 0、68.28、0 mm，其余记录也完全相同。若只提供这些水位值和相同几何，要求模型分出不同答案就缺少信息。[采样起点与读数误差试验](artifacts/benchmark/r014/crosscheck/sampling.csv)
+
 [比较方案、实验出处及限制](artifacts/benchmark/r014/crosscheck/README.md) · [逐题结果](artifacts/benchmark/r014/crosscheck/cases.csv) · [水槽峰时与总量](artifacts/benchmark/r014/crosscheck/timing.csv)
 
 ## 第八轮发现
@@ -194,6 +196,7 @@ python scripts/r014_shape_probes.py
 python scripts/r014_lead_audit.py
 python scripts/r014_crosscheck_lab.py
 python scripts/r014_crosscheck_audit.py
+python scripts/r014_crosscheck_sampling.py
 python scripts/audit_research_state.py
 python -m pytest -q --deselect=tests/test_bathymetry_intake.py::TestBathymetryIntake::test_build_is_deterministic
 ```

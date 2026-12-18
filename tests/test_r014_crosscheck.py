@@ -110,3 +110,19 @@ def test_external_gauges():
         assert r["net_Lm"] < 0.8 * r["ref_Lm"] and r["ref_Lm"] == 30.6
         assert r["crest_error"] < 0 and r["lag"] > r["ref_lag"]
         assert r["crest_error"] - r["toe_error"] == pytest.approx(r["lag"] - r["ref_lag"])
+
+
+def test_sampling_offsets():
+    from r014_crosscheck_sampling import forcing, diagnostic
+
+    a, b = forcing(3300), forcing(3200)
+    assert a[3300] == b[3200] == 80
+    np.testing.assert_allclose(a[::250], b[::250], rtol=0, atol=1e-10)
+    rows = diagnostic()
+    match(rows, "sampling")
+    for r in rows:
+        period = r["period_ms"]
+        separation = [max(abs(a[j::period] - b[j::period])) for j in range(period)]
+        for e in (0, 1, 5, 10):
+            assert r[f"overlap_{e}mm"] == sum(d <= 2 * e + 1e-10 for d in separation)
+    assert next(r for r in rows if r["period_ms"] == 100)["min_separation_mm"] == pytest.approx(40)
