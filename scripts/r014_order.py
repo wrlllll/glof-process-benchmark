@@ -24,9 +24,17 @@ def train(t,a,tail,main,lead,finish):
 
 
 @njit(cache=True, nogil=True)
-def solve(a,wa,b,wb,sep,fb,dx,steps, slope=3., length=10., prescribed=True, tail=0., end_s=9, crest=.24, shoal=0., five=False, lead=10., finish=10., snapshots=None, six_levels=None, pair_width=0., downstream=12., centers=None):
+def solve(a,wa,b,wb,sep,fb,dx,steps, slope=3., length=10., prescribed=True, tail=0., end_s=9, crest=.24, shoal=0., five=False, lead=10., finish=10., snapshots=None, six_levels=None, pair_width=0., downstream=12., centers=None, probe_windows=None, probe_values=None):
     # Boundary at -length, dry platform starts at 0; face at +crest.
     n = int(round((length+downstream)/dx))
+    if probe_windows is not None and probe_values is not None:
+        if probe_values.shape != (end_s*steps, len(probe_windows), 2):
+            raise ValueError("Probe storage shape mismatch")
+        for left, right in probe_windows:
+            if not 0 <= left < right <= n:
+                raise ValueError("Invalid probe bounds")
+    elif probe_windows is not None or probe_values is not None:
+        raise ValueError("Both probe windows and storage are required")
     face = int(round((length+crest)/dx))
     assert abs(face*dx-length-crest)<1e-8
     z = np.minimum(H+fb,np.maximum(0.,H+fb+((np.arange(n)+.5)*dx-length)/slope))
@@ -109,6 +117,12 @@ def solve(a,wa,b,wb,sep,fb,dx,steps, slope=3., length=10., prescribed=True, tail
                 if 10*(k+1)==stamp*steps:
                     # Only store prefix depth fields, no future extrema.
                     snapshots[ix,:]=h
+        if probe_windows is not None and probe_values is not None:
+            # Optional cell means after the update. Never used by the flux calculation.
+            for probe in range(len(probe_windows)):
+                left,right=probe_windows[probe]
+                probe_values[k,probe,0]=np.mean(h[left:right])
+                probe_values[k,probe,1]=np.mean(q[left:right])
         vmax=max(vmax,h[n-1])
         budget=max(budget,abs(dx*np.sum(h)-m0-net))
         log[k,:]=((k+1)*dt, eta*1000, (h[int(round(2./dx))]-H)*1000, flux*1000)
