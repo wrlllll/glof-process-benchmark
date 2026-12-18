@@ -57,7 +57,7 @@ def check_design():
     return sha256((OUT / "design.csv").read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def run(job):
+def run(job, pulse_times=None):
     row, n, scale = job
     steps = n * 6 * scale
     _, _, _, cfl, err, net, _, edge, trace = solve(
@@ -83,7 +83,7 @@ def run(job):
         None,
         0.0,
         12.0,
-        centers(row),
+        centers(row) if pulse_times is None else pulse_times,
     )
     if not (cfl < 0.5 and err < 1e-10 and np.isfinite(trace).all()):
         raise ArithmeticError(job)
