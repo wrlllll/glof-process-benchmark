@@ -84,14 +84,26 @@ def simulate(workers):
             print(n, s, len(rows), flush=True)
 
 
+def near_boundary(workers):
+    # Exploratory follow-up motivated by the first two grids. 600 ms already has n=1600.
+    verify()
+    with ThreadPoolExecutor(workers) as pool:
+        for n, bins in [(1600, [400, 500]), (3200, [400, 500, 600])]:
+            data = [r for r in design() if r["gap"] in bins]
+            write(OUT / f"short_{n}.csv", list(pool.map(one, [(r, n, 1) for r in data])))
+
+
 if __name__ == "__main__":
     parser = ArgumentParser()
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--design", action="store_true")
+    parser.add_argument("--short", action="store_true")
     args = parser.parse_args()
     if args.design:
         OUT.mkdir(exist_ok=True, parents=True)
         write(OUT / "design.csv", design())
         print(verify())
+    elif args.short:
+        near_boundary(args.workers)
     else:
         simulate(args.workers)

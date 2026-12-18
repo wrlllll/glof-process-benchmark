@@ -1,12 +1,20 @@
 # 面向灾害演进的多模态条件推理与预测可靠性评测——以冰湖涌浪漫顶为例
 
-**GLOF Process Benchmark** · 2026 年 12 月 17 日 · R014 第七轮
+**GLOF Process Benchmark** · 2026 年 12 月 18 日 · R014 第八轮
 
 **涌浪还在湖中传播，模型能提前判断水会不会越过坝顶吗？** 给定湖盆与坝体剖面、初始条件和一段观测，我们关注模型用到了哪些信息、何时能给出可靠预测，以及来波估计的误差何时会改变漫顶判断。
 
-> **当前阶段**　R014 正在检验参考答案和任务设计。已完成峰高、脉宽与删峰试验，前一轮另做了一个小型视觉语言模型的本地试测。所有结果仅用于开发，未形成正式排名，也不能用于真实冰湖预警。
+> **当前阶段**　R014 正在检验参考答案和任务设计。已完成峰高、脉宽与删峰试验，本轮检验前导峰时刻，第六轮另做了一个小型视觉语言模型的本地试测。所有结果仅用于开发，未形成正式排名，也不能用于真实冰湖预警。
 
-[研究问题](#研究问题) · [实验发现](#实验发现) · [历史观测的作用](#历史观测的作用) · [第七轮复现](artifacts/benchmark/r014/shape/README.md) · [第六轮复现](artifacts/benchmark/r014/six/README.md) · [第五轮复现](artifacts/benchmark/r014/margin/README.md) · [第四轮复现](artifacts/benchmark/r014/history/README.md) · [仓库导航](#仓库导航) · [快速开始](#快速开始)
+[研究问题](#研究问题) · [实验发现](#实验发现) · [历史观测的作用](#历史观测的作用) · [第八轮复现](artifacts/benchmark/r014/lead/README.md) · [第七轮复现](artifacts/benchmark/r014/shape/README.md) · [第六轮复现](artifacts/benchmark/r014/six/README.md) · [第五轮复现](artifacts/benchmark/r014/margin/README.md) · [第四轮复现](artifacts/benchmark/r014/history/README.md) · [仓库导航](#仓库导航) · [快速开始](#快速开始)
+
+## 第八轮发现
+
+**三个峰的高度、脉宽和总入流相同，只把第一峰从 3.3 秒提前到 3.2 秒，两种坡比都从过阈变成未过阈。** 后两峰固定在 3.7 和 4.1 秒。最短三个间隔的 6 个工况在 0.3125 mm 追加检查中保持判断。这个例子不能用于估计真实冰湖的临界时间。
+
+共扫描 31 个第一峰至第二峰间隔。两种坡比下有 22 对通过主筛查，其中 5 对结果不同，出现在 1.7 至 2.1 秒间每隔 0.1 秒的采样点。9 对至少一侧未通过筛查。按前一轮单峰流量设置的诊断规则在新间隔中答对 32/41，仍漏掉 9 道未过阈题。该量依赖单独模拟，仅用于解释过程。
+
+[输入、对照与局限](artifacts/benchmark/r014/lead/README.md) · [逐题数值](artifacts/benchmark/r014/lead/cases.csv) · [间隔与坡比](artifacts/benchmark/r014/lead/pairs.csv)
 
 ## 第七轮发现
 
@@ -133,6 +141,7 @@
 
 | 想了解的内容 | 入口 |
 |---|---|
+| R014 第八轮 | [前导峰时刻](artifacts/benchmark/r014/lead/README.md) · [规则检查](artifacts/benchmark/r014/lead/scores.csv) · [短间隔复核](artifacts/benchmark/r014/lead/short_check.csv) |
 | R014 第七轮 | [复算步骤](artifacts/benchmark/r014/shape/README.md) · [逐题检查](artifacts/benchmark/r014/shape/cases.csv) · [筛查汇总](artifacts/benchmark/r014/shape/summary.csv) |
 | R014 第六轮 | [实验与复算](artifacts/benchmark/r014/six/README.md) · [逐组筛查](artifacts/benchmark/r014/six/audit.csv) · [改答与保持](artifacts/benchmark/r014/six/changes.csv) |
 | R014 第五轮 | [复现方法](artifacts/benchmark/r014/margin/README.md) · [网格与超高](artifacts/benchmark/r014/margin/neighborhood.csv) · [新几何](artifacts/benchmark/r014/margin/rank_extended.csv) |
@@ -173,6 +182,7 @@ python scripts/r014_six_text_scores.py
 python scripts/r014_gaps_audit.py
 python scripts/r014_shape_audit.py
 python scripts/r014_shape_probes.py
+python scripts/r014_lead_audit.py
 python scripts/audit_research_state.py
 python -m pytest -q --deselect=tests/test_bathymetry_intake.py::TestBathymetryIntake::test_build_is_deterministic
 ```
