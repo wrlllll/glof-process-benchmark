@@ -87,7 +87,7 @@ def requests():
                 )
 
 
-def infer(folder, threads):
+def infer(folder, threads, generate=requests, output="pilot"):
     import torch
     from transformers import AutoProcessor, Idefics3ForConditionalGeneration
 
@@ -106,7 +106,7 @@ def infer(folder, threads):
     rows = []
     cache = {}
     with torch.inference_mode():
-        for key, obs, mode, rev, rot, task, text in requests():
+        for key, obs, mode, rev, rot, task, text in generate():
             im = None if mode == "text" else chart(obs, mode == "masked")
             fingerprint = hashlib.sha256(text.encode() + (im.tobytes() if im else b"")).hexdigest()
             if fingerprint not in cache:
@@ -139,7 +139,7 @@ def infer(folder, threads):
             )
             if len(rows) % 40 == 0:
                 print(len(rows), len(cache), flush=True)
-    write("pilot", rows)
+    write(output, rows)
     print(len(rows), len(cache))
 
 

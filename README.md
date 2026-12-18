@@ -1,12 +1,20 @@
 # 面向灾害演进的多模态条件推理与预测可靠性评测——以冰湖涌浪漫顶为例
 
-**GLOF Process Benchmark** · 2026 年 12 月 18 日 · R014 第九轮
+**GLOF Process Benchmark** · 2026 年 12 月 18 日 · R014 第十轮
 
 **涌浪还在湖中传播，模型能提前判断水会不会越过坝顶吗？** 给定湖盆与坝体剖面、初始条件和一段观测，我们关注模型用到了哪些信息、何时能给出可靠预测，以及来波估计的误差何时会改变漫顶判断。
 
-> **当前阶段**　R014 正在检验参考答案和任务设计。已完成峰高、脉宽、删峰与前导峰时刻试验，本轮用独立实现复算并核对水槽偏差，第六轮另做了一个小型视觉语言模型的本地试测。所有结果仅用于开发，未形成正式排名，也不能用于真实冰湖预警。
+> **当前阶段**　R014 正在检验参考答案和任务设计。已完成峰高、脉宽、删峰与前导峰时刻试验，第九轮跨算法复算并核对水槽偏差，本轮检查观测需求以及小型视觉语言模型能否随证据更新判断。所有结果仅用于开发，未形成正式排名，也不能用于真实冰湖预警。
 
-[研究问题](#研究问题) · [实验发现](#实验发现) · [历史观测的作用](#历史观测的作用) · [第九轮复现](artifacts/benchmark/r014/crosscheck/README.md) · [第八轮复现](artifacts/benchmark/r014/lead/README.md) · [第七轮复现](artifacts/benchmark/r014/shape/README.md) · [第六轮复现](artifacts/benchmark/r014/six/README.md) · [第五轮复现](artifacts/benchmark/r014/margin/README.md) · [第四轮复现](artifacts/benchmark/r014/history/README.md) · [仓库导航](#仓库导航) · [快速开始](#快速开始)
+[研究问题](#研究问题) · [实验发现](#实验发现) · [历史观测的作用](#历史观测的作用) · [第十轮复现](artifacts/benchmark/r014/update/README.md) · [第九轮复现](artifacts/benchmark/r014/crosscheck/README.md) · [第八轮复现](artifacts/benchmark/r014/lead/README.md) · [第七轮复现](artifacts/benchmark/r014/shape/README.md) · [第六轮复现](artifacts/benchmark/r014/six/README.md) · [第五轮复现](artifacts/benchmark/r014/margin/README.md) · [第四轮复现](artifacts/benchmark/r014/history/README.md) · [仓库导航](#仓库导航) · [快速开始](#快速开始)
+
+## 第十轮发现
+
+**要判断结局，至少需要补读几个时刻？** 已知每整秒的入口水位，四个候选工况下，3∶1 坡面补读 3.15 秒即可，6∶1 坡面还要看前面的波。扩大到第八轮 55 个合格工况后，保证区分所有相反结局所需的补读次数分别升至 **2 和 4 次**。这个数字取决于候选范围，不能直接用于实地布设。
+
+给定带结局的模拟参考表，SmolVLM 在文字与图表主提示下均把 28 题全部判为过阈。仅凭末次补读查表就能答对 25 题。为检验两次观测是否都被利用，另设一组三题，分别固定其中一个读数仍能找到相反结局。该模型未能同时答对三题。这里只检验给定候选表后的信息筛选。
+
+[试验设计与最少次数证明](artifacts/benchmark/r014/update/README.md) · [候选库扩展](artifacts/benchmark/r014/update/expanded.csv) · [提示敏感性](artifacts/benchmark/r014/update/scores.csv) · [两次读数对照](artifacts/benchmark/r014/update/joint.csv)
 
 ## 第九轮发现
 
@@ -151,6 +159,7 @@
 
 | 想了解的内容 | 入口 |
 |---|---|
+| R014 第十轮 | [观测与改判](artifacts/benchmark/r014/update/README.md) · [逐题记录](artifacts/benchmark/r014/update/cases.csv) · [模型试测](artifacts/benchmark/r014/update/diagnostics.csv) |
 | R014 第九轮 | [跨格式复算](artifacts/benchmark/r014/crosscheck/README.md) · [解析解](artifacts/benchmark/r014/crosscheck/verification.csv) · [水槽偏差](artifacts/benchmark/r014/crosscheck/timing.csv) |
 | R014 第八轮 | [前导峰时刻](artifacts/benchmark/r014/lead/README.md) · [规则检查](artifacts/benchmark/r014/lead/scores.csv) · [短间隔复核](artifacts/benchmark/r014/lead/short_check.csv) |
 | R014 第七轮 | [复算步骤](artifacts/benchmark/r014/shape/README.md) · [逐题检查](artifacts/benchmark/r014/shape/cases.csv) · [筛查汇总](artifacts/benchmark/r014/shape/summary.csv) |
@@ -182,7 +191,7 @@
 在仓库根目录使用 Python 3.10 或更高版本。以下命令检查当前检出版本的研究记录与代码。
 
 ```powershell
-python -m pip install -e ".[solver,visualization,geospatial,r014]"
+python -m pip install -e ".[solver,visualization,geospatial,r014]" Pillow==10.4.0
 python scripts/r014_history_audit.py
 python scripts/r014_round5.py
 python scripts/r014_rank_stress.py
@@ -197,6 +206,10 @@ python scripts/r014_lead_audit.py
 python scripts/r014_crosscheck_lab.py
 python scripts/r014_crosscheck_audit.py
 python scripts/r014_crosscheck_sampling.py
+python scripts/r014_update.py
+python scripts/r014_update_expand.py
+python scripts/r014_update_audit.py
+python scripts/r014_update_joint.py
 python scripts/audit_research_state.py
 python -m pytest -q --deselect=tests/test_bathymetry_intake.py::TestBathymetryIntake::test_build_is_deterministic
 ```

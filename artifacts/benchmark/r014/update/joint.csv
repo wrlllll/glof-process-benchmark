@@ -1,0 +1,14 @@
+key,slope,times_ms,values_centi_mm,support,target,text_decide,text_unlisted,chart_decide,chart_unlisted
+0,6,1800,0,0_400_500,Unknown,Yes,Unknown,Yes,Unknown
+1,6,1800,8000,1900,No,Yes,Unknown,Yes,Yes
+2,6,3200,0,0_1900,Unknown,Yes,Unknown,Yes,Unknown
+3,6,3200,4000,400,Yes,Yes,Unknown,Yes,Unknown
+4,6,3200,8000,500,No,Yes,Unknown,Yes,Unknown
+5,6,1800_3200,0_0,0,Yes,Yes,Unknown,Yes,Unknown
+6,6,1800_3200,0_4000,400,Yes,Yes,Unknown,Yes,Unknown
+7,6,1800_3200,0_8000,500,No,Yes,Unknown,Yes,Unknown
+8,6,1800_3200,8000_0,1900,No,Yes,Unknown,Yes,Unknown
+9,6,3200_1800,0_0,0,Yes,Yes,Unknown,Yes,Unknown
+10,6,3200_1800,0_8000,1900,No,Yes,Unknown,Yes,Unknown
+11,6,3200_1800,4000_0,400,Yes,Yes,Unknown,Yes,Unknown
+12,6,3200_1800,8000_0,500,No,Yes,Unknown,Yes,Unknown

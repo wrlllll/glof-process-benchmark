@@ -1,0 +1,3 @@
+mode,consistent,all_correct,n,reversed_diff,masked_diff,read_correct,read_n,read_yes,yes_n,read_no,no_n
+text,0,0,28,0,,12,26,12,12,0,14
+chart,0,0,28,0,0,18,26,12,12,6,14
