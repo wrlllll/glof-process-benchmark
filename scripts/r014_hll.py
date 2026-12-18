@@ -42,10 +42,10 @@ def hll(a, u, b, v):
 
 
 @njit(cache=True)
-def advance(h, q, z, dt_dx, second, in_h, in_q, wall, open_end, face, out_h, out_q, vel):
+def advance(h, q, z, dt_dx, second, in_h, in_q, wall, open_end, face, out_h, out_q, vel, dry):
     n = len(h)
     for i in range(n):
-        vel[i] = q[i] / h[i] if h[i] > DRY else 0.0
+        vel[i] = q[i] / h[i] if h[i] > dry else 0.0
     # Reconstruct free surface and velocity at both faces of fully wet cells.
     # Piecewise constant local bed. Hydrostatic pressure corrections differ by side.
     left_h, left_u, left_z = (h[0], -vel[0], z[0]) if wall else (in_h, in_q / in_h, 0.0)
@@ -54,7 +54,7 @@ def advance(h, q, z, dt_dx, second, in_h, in_q, wall, open_end, face, out_h, out
     for j in range(n + 1):
         dh = du = 0.0
         if j < n:
-            if second and 0 < j < n - 1 and min(h[j - 1], h[j], h[j + 1]) > DRY:
+            if second and 0 < j < n - 1 and min(h[j - 1], h[j], h[j + 1]) > dry:
                 e = h[j] + z[j]
                 dh = limited(e - (h[j - 1] + z[j - 1]), h[j + 1] + z[j + 1] - e)
                 dh = max(-0.5 * h[j], min(0.5 * h[j], dh))
@@ -79,7 +79,7 @@ def advance(h, q, z, dt_dx, second, in_h, in_q, wall, open_end, face, out_h, out
             if d < -1e-12 or not np.isfinite(d + momentum):
                 raise ArithmeticError("Nonphysical stage")
             out_h[j - 1] = max(0.0, d)
-            out_q[j - 1] = momentum if d > DRY else 0.0
+            out_q[j - 1] = momentum if d > dry else 0.0
             mass += out_h[j - 1]
         if j == face:
             measured = f
@@ -108,7 +108,11 @@ def inlet(t, centers, uk):
 
 
 @njit(cache=True, nogil=True)
-def integrate(h, q, z, dx, rate, count, face, centers, order, gauges, uk=False, closed=False):
+def integrate(
+    h, q, z, dx, rate, count, face, centers, order, gauges, uk=False, closed=False, dry=DRY
+):
+    if not 0 < dry < 1e-4:
+        raise ValueError("Invalid dry cutoff")
     if order != 1 and order != 2:
         raise ValueError("Expected order 1 or 2")
     if len(h) != len(q) or len(h) != len(z) or not 0 < face < len(h):
@@ -130,17 +134,21 @@ def integrate(h, q, z, dx, rate, count, face, centers, order, gauges, uk=False, 
             reflect = True
             flow = 0.0
         added += dt * flow
-        f, s, out, mass = advance(h, q, z, ratio, order == 2, state, flow, reflect, uk, face, a, b, u)
+        f, s, out, mass = advance(
+            h, q, z, ratio, order == 2, state, flow, reflect, uk, face, a, b, u, dry
+        )
         cfl = max(cfl, s)
         if order == 2:
-            f2, s2, out2, _ = advance(a, b, z, ratio, True, state, flow, reflect, uk, face, c, d, u)
+            f2, s2, out2, _ = advance(
+                a, b, z, ratio, True, state, flow, reflect, uk, face, c, d, u, dry
+            )
             f = 0.5 * (f + f2)
             out = 0.5 * (out + out2)
             cfl = max(cfl, s2)
             mass = 0.0
             for j in range(len(h)):
                 a[j] = 0.5 * (h[j] + c[j])
-                b[j] = 0.5 * (q[j] + d[j]) if a[j] > DRY else 0.0
+                b[j] = 0.5 * (q[j] + d[j]) if a[j] > dry else 0.0
                 mass += a[j]
         h, a = a, h
         q, b = b, q

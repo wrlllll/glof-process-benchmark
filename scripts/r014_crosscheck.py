@@ -4,12 +4,12 @@ import csv
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from argparse import ArgumentParser
-from itertools import product
 import numpy as np
-from r014_hll import integrate
+from r014_hll import integrate, DRY
 
 OUT = Path(__file__).resolve().parents[1] / "artifacts/benchmark/r014/crosscheck"
 IDS = (0, 1, 2, 16, 32, 33, 34, 48)
+EXCLUDED = (9, 10, 11, 12, 13, 51, 52, 53, 54)
 LEVELS = ((200, 1), (400, 1), (400, 2), (800, 1))
 
 
@@ -27,13 +27,13 @@ def save(name, rows):
 
 
 def scenario(i):
-    if i not in IDS:
+    if i not in IDS + EXCLUDED:
         raise ValueError("Outside locked panel")
-    gap = {0: 0, 1: 400, 2: 500, 16: 1900}[i % 32]
+    gap = 300 + 100 * (i % 32) if i % 32 else 0
     return dict(id=i, slope=3 if i < 32 else 6, gap=gap)
 
 
-def simulate(job):
+def simulate(job, dry=DRY):
     i, n, scale, order = job
     case = scenario(i)
     gap = case["gap"]
@@ -44,7 +44,19 @@ def simulate(job):
     rate = 6 * n * scale
     face = 12 * n + round(0.24 * n)
     log, cfl, err, net, _, edge, _, _ = integrate(
-        h, np.zeros_like(h), bed, 1 / n, rate, 14 * rate, face, times, order, np.empty(0)
+        h,
+        np.zeros_like(h),
+        bed,
+        1 / n,
+        rate,
+        14 * rate,
+        face,
+        times,
+        order,
+        np.empty(0),
+        False,
+        False,
+        dry,
     )
     cut = 67 * rate // 10
     flow = log[:, 0]
@@ -78,7 +90,24 @@ def batch(workers, levels=LEVELS):
                 print(order, n, scale, len(rows), flush=True)
 
 
+def explore(workers):
+    with ThreadPoolExecutor(workers) as pool:
+        for n, scale in LEVELS:
+            rows = list(pool.map(simulate, [(i, n, scale, 2) for i in EXCLUDED]))
+            save(f"excluded_{n}_{scale}", rows)
+            print(n, scale, "excluded", len(rows), flush=True)
+        rows = []
+        for dry in (1e-8, 1e-12):
+            jobs = [(i, 400, 1, 2) for i in IDS]
+            for row in pool.map(simulate, jobs, [dry] * len(jobs)):
+                rows.append(dict(dry=dry, **row))
+            print("dry", dry, flush=True)
+        save("cutoffs", rows)
+
+
 if __name__ == "__main__":
     p = ArgumentParser()
     p.add_argument("--workers", type=int, default=4)
-    batch(p.parse_args().workers)
+    p.add_argument("--explore", action="store_true")
+    a = p.parse_args()
+    (explore if a.explore else batch)(a.workers)
