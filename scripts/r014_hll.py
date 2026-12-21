@@ -93,16 +93,16 @@ def advance(h, q, z, dt_dx, second, in_h, in_q, wall, open_end, face, out_h, out
 
 
 @njit(cache=True)
-def inlet(t, centers, uk):
+def inlet(t, centers, uk, amplitude=0.08, width=0.4):
     if uk:
         speed = sqrt(G * 0.6)
         eta = 0.1 / cosh(sqrt(0.3 / 0.5) * speed * (t - 4.0)) ** 2 if t < 8 else 0.0
         return 0.5 + eta, speed * eta, t >= 8.0
     elevation = 0.0
     for center in centers:
-        phase = (t - center) / 0.4
+        phase = (t - center) / width
         if abs(phase) < 0.5:
-            elevation += 0.04 * (1.0 + cos(2 * pi * phase))
+            elevation += (amplitude * 0.5) * (1.0 + cos(2 * pi * phase))
     depth = 0.3 + elevation
     return depth, 2.0 * depth * (sqrt(G * depth) - sqrt(G * 0.3)), False
 
@@ -123,6 +123,8 @@ def integrate(
     closed=False,
     dry=DRY,
     stations=False,
+    amplitude=0.08,
+    width=0.4,
 ):
     if not 0 < dry < 1e-4:
         raise ValueError("Invalid dry cutoff")
@@ -142,7 +144,7 @@ def integrate(
     initial = np.sum(h) * dx
     added = lost = cfl = error = edge = 0.0
     for k in range(count):
-        state, flow, reflect = inlet((k + 0.5) * dt, centers, uk)
+        state, flow, reflect = inlet((k + 0.5) * dt, centers, uk, amplitude, width)
         if closed:
             reflect = True
             flow = 0.0

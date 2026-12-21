@@ -34,10 +34,16 @@ def cases():
     return valid
 
 
-def simulate(job):
+def simulate(job, history=False):
     row, n, order = job
     slope, gap = int(row["slope"]), int(row["gap"])
-    times = np.array(([3700 - gap] if gap else []) + [3700, 4100], dtype=float) / 1000
+    # Both archives use "late" with different timing. Prefer the explicit schedule.
+    if "t3" in row:
+        times = np.array([float(row[k]) for k in ("t1", "t2", "t3") if row[k]]) / 1000
+    elif row.get("mode") in ("early", "late"):
+        times = np.array([600, 600 + gap if row["mode"] == "early" else 2500, 2500 + gap]) / 1000
+    else:
+        raise ValueError("Unrecognized pulse schedule")
     x = (np.arange(24 * n) + 0.5) / n - 12
     z = np.clip(0.48 + x / slope, 0.0, 0.48)
     h = np.maximum(0.30 - z, 0.0)
@@ -57,6 +63,8 @@ def simulate(job):
         False,
         1e-10,
         True,
+        float(row["height"]) / 1000,
+        float(row["width"]) / 1000,
     )
     cut = 67 * rate // 10
     peak = max(0.0, log[cut:, 0].max())
@@ -68,6 +76,8 @@ def simulate(job):
         and log[:cut, 0].max() <= 0
     ):
         raise ArithmeticError(job)
+    if history:
+        return log[np.arange(1, 121) * (rate // 20) - 1, 1:]
     samples = log[np.arange(1, 7) * rate - 1, 1:].ravel()
     return dict(
         id=row["id"],
@@ -86,8 +96,24 @@ def simulate(job):
 if __name__ == "__main__":
     p = ArgumentParser()
     p.add_argument("--workers", type=int, default=5)
-    with ThreadPoolExecutor(p.parse_args().workers) as pool:
+    p.add_argument("--history", action="store_true")
+    args = p.parse_args()
+    with ThreadPoolExecutor(args.workers) as pool:
         for n, o in LEVELS:
+            if args.history:
+                runs = list(pool.map(lambda r: simulate((r, n, o), True), cases()))
+                rows = [
+                    dict(
+                        id=r["id"],
+                        ms=50 * (j + 1),
+                        **dict(zip([f"{c}{x}" for x in SITES for c in "hq"], values)),
+                    )
+                    for r, log in zip(cases(), runs)
+                    for j, values in enumerate(log)
+                ]
+                save(f"history_{n}_{o}", rows)
+                print(n, o, len(rows), flush=True)
+                continue
             rows = list(pool.map(simulate, [(r, n, o) for r in cases()]))
             save(f"fields_{n}_{o}", rows)
             print(n, o, len(rows), flush=True)

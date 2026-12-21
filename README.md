@@ -1,12 +1,20 @@
 # 面向灾害演进的多模态条件推理与预测可靠性评测——以冰湖涌浪漫顶为例
 
-**GLOF Process Benchmark** · 2026 年 12 月 18 日 · R014 第十轮
+**GLOF Process Benchmark** · 2026 年 12 月 22 日 · R014 第十一轮
 
 **涌浪还在湖中传播，模型能提前判断水会不会越过坝顶吗？** 给定湖盆与坝体剖面、初始条件和一段观测，我们关注模型用到了哪些信息、何时能给出可靠预测，以及来波估计的误差何时会改变漫顶判断。
 
-> **当前阶段**　R014 正在检验参考答案和任务设计。已完成峰高、脉宽、删峰与前导峰时刻试验，第九轮跨算法复算并核对水槽偏差，本轮检查观测需求以及小型视觉语言模型能否随证据更新判断。所有结果仅用于开发，未形成正式排名，也不能用于真实冰湖预警。
+> **当前阶段**　R014 正在检验参考答案和任务设计。已完成峰高、脉宽、删峰与前导峰时刻试验，第九轮跨算法复算并核对水槽偏差，本轮比较时间加密与沿程观测，并复查文字题的提示敏感性。所有结果仅用于开发，未形成正式排名，也不能用于真实冰湖预警。
 
-[研究问题](#研究问题) · [实验发现](#实验发现) · [历史观测的作用](#历史观测的作用) · [第十轮复现](artifacts/benchmark/r014/update/README.md) · [第九轮复现](artifacts/benchmark/r014/crosscheck/README.md) · [第八轮复现](artifacts/benchmark/r014/lead/README.md) · [第七轮复现](artifacts/benchmark/r014/shape/README.md) · [第六轮复现](artifacts/benchmark/r014/six/README.md) · [第五轮复现](artifacts/benchmark/r014/margin/README.md) · [第四轮复现](artifacts/benchmark/r014/history/README.md) · [仓库导航](#仓库导航) · [快速开始](#快速开始)
+[研究问题](#研究问题) · [实验发现](#实验发现) · [历史观测的作用](#历史观测的作用) · [第十一轮复现](artifacts/benchmark/r014/stations/README.md) · [第十轮复现](artifacts/benchmark/r014/update/README.md) · [第九轮复现](artifacts/benchmark/r014/crosscheck/README.md) · [第八轮复现](artifacts/benchmark/r014/lead/README.md) · [第七轮复现](artifacts/benchmark/r014/shape/README.md) · [第六轮复现](artifacts/benchmark/r014/six/README.md) · [第五轮复现](artifacts/benchmark/r014/margin/README.md) · [第四轮复现](artifacts/benchmark/r014/history/README.md) · [仓库导航](#仓库导航) · [快速开始](#快速开始)
+
+## 第十一轮发现
+
+**同样拿到 30 个水位读数，加密入口采样和增加沿程测站的效果有多大？** 在固定峰高和脉宽的 54 个合格工况中，310 对异结局里，单看入口整秒记录仍有 148 对可能混淆。加上四站整秒水位，剩 27 对。改用入口每 0.20 秒一次的记录，按 ±5 mm 读数误差，这一批全部可分。
+
+换用第七轮变峰高、变脉宽的候选库，即使每毫秒读取入口也有 12 对可能混淆。定向复核后 11 对保持足够的过阈裕度，其中 9 对加入四站整秒水位和流量仍有相容记录。另对第十轮文字题复测 Qwen2.5-1.5B，两个小模型在主提示下均未正确识别 12 道信息不足题。
+
+[设计与反例](artifacts/benchmark/r014/stations/README.md) · [同一读数预算](artifacts/benchmark/r014/stations/phase.csv) · [相容记录](artifacts/benchmark/r014/stations/midpoint.csv) · [文字题对照](artifacts/benchmark/r014/stations/models.csv)
 
 ## 第十轮发现
 
@@ -159,6 +167,7 @@
 
 | 想了解的内容 | 入口 |
 |---|---|
+| R014 第十一轮 | [沿程记录](artifacts/benchmark/r014/stations/README.md) · [跨波形复核](artifacts/benchmark/r014/stations/overlaps.csv) · [模型结果](artifacts/benchmark/r014/stations/models.csv) |
 | R014 第十轮 | [观测与改判](artifacts/benchmark/r014/update/README.md) · [逐题记录](artifacts/benchmark/r014/update/cases.csv) · [模型试测](artifacts/benchmark/r014/update/diagnostics.csv) |
 | R014 第九轮 | [跨格式复算](artifacts/benchmark/r014/crosscheck/README.md) · [解析解](artifacts/benchmark/r014/crosscheck/verification.csv) · [水槽偏差](artifacts/benchmark/r014/crosscheck/timing.csv) |
 | R014 第八轮 | [前导峰时刻](artifacts/benchmark/r014/lead/README.md) · [规则检查](artifacts/benchmark/r014/lead/scores.csv) · [短间隔复核](artifacts/benchmark/r014/lead/short_check.csv) |
@@ -210,6 +219,11 @@ python scripts/r014_update.py
 python scripts/r014_update_expand.py
 python scripts/r014_update_audit.py
 python scripts/r014_update_joint.py
+python scripts/r014_stations_audit.py
+python scripts/r014_stations_phase.py
+python scripts/r014_stations_transfer.py
+python scripts/r014_stations_recheck.py
+python scripts/r014_stations_model.py
 python scripts/audit_research_state.py
 python -m pytest -q --deselect=tests/test_bathymetry_intake.py::TestBathymetryIntake::test_build_is_deterministic
 ```
