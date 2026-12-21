@@ -109,7 +109,20 @@ def inlet(t, centers, uk):
 
 @njit(cache=True, nogil=True)
 def integrate(
-    h, q, z, dx, rate, count, face, centers, order, gauges, uk=False, closed=False, dry=DRY
+    h,
+    q,
+    z,
+    dx,
+    rate,
+    count,
+    face,
+    centers,
+    order,
+    gauges,
+    uk=False,
+    closed=False,
+    dry=DRY,
+    stations=False,
 ):
     if not 0 < dry < 1e-4:
         raise ValueError("Invalid dry cutoff")
@@ -125,7 +138,7 @@ def integrate(
     h = h.copy()
     q = q.copy()
     a, b, c, d, u = [np.empty_like(h) for _ in range(5)]
-    log = np.empty((count, 1 + len(gauges)))
+    log = np.empty((count, 1 + len(gauges) * (2 if stations else 1)))
     initial = np.sum(h) * dx
     added = lost = cfl = error = edge = 0.0
     for k in range(count):
@@ -162,6 +175,13 @@ def integrate(
             pos = gauges[j] / dx - 0.5
             i = int(pos)
             part = pos - i
+            if stations:
+                # Surface displacement in mm and signed unit discharge in L/s/m.
+                e0 = h[i] + z[i] - 0.30
+                e1 = h[i + 1] + z[i + 1] - 0.30
+                log[k, 1 + 2 * j] = 1000.0 * ((1 - part) * e0 + part * e1)
+                log[k, 2 + 2 * j] = 1000.0 * ((1 - part) * q[i] + part * q[i + 1])
+                continue
             offset = 0.0 if j == 4 else 0.5
             val0 = h[i] + (z[i] if j != 4 else 0.0) - offset
             val1 = h[i + 1] + (z[i + 1] if j != 4 else 0.0) - offset
