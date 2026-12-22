@@ -1,0 +1,3 @@
+model,mode,protocol,n,correct,hit_Yes,hit_No,hit_Unknown,change_ok,steady_ok
+gpt-6.2-sol,text,grouped,28,28,11,5,12,11,15
+gpt-6.2-sol,chart,grouped,28,28,11,5,12,11,15

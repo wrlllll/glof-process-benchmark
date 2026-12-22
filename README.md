@@ -1,12 +1,20 @@
 # 面向灾害演进的多模态条件推理与预测可靠性评测——以冰湖涌浪漫顶为例
 
-**GLOF Process Benchmark** · 2026 年 12 月 22 日 · R014 第十一轮
+**GLOF Process Benchmark** · 2026 年 12 月 22 日 · R014 第十二轮
 
 **涌浪还在湖中传播，模型能提前判断水会不会越过坝顶吗？** 给定湖盆与坝体剖面、初始条件和一段观测，我们关注模型用到了哪些信息、何时能给出可靠预测，以及来波估计的误差何时会改变漫顶判断。
 
-> **当前阶段**　R014 正在检验参考答案和任务设计。已完成峰高、脉宽、删峰与前导峰时刻试验，第九轮跨算法复算并核对水槽偏差，本轮比较时间加密与沿程观测，并复查文字题的提示敏感性。所有结果仅用于开发，未形成正式排名，也不能用于真实冰湖预警。
+> **当前阶段**　R014 正在检验参考答案和任务设计。已完成峰高、脉宽、删峰与前导峰时刻试验，第九轮跨算法复算并核对水槽偏差，第十一轮比较时间加密与沿程观测，本轮接入 GPT 和三种时序模型。所有结果仅用于开发，未形成正式排名，也不能用于真实冰湖预警。
 
-[研究问题](#研究问题) · [实验发现](#实验发现) · [历史观测的作用](#历史观测的作用) · [第十一轮复现](artifacts/benchmark/r014/stations/README.md) · [第十轮复现](artifacts/benchmark/r014/update/README.md) · [第九轮复现](artifacts/benchmark/r014/crosscheck/README.md) · [第八轮复现](artifacts/benchmark/r014/lead/README.md) · [第七轮复现](artifacts/benchmark/r014/shape/README.md) · [第六轮复现](artifacts/benchmark/r014/six/README.md) · [第五轮复现](artifacts/benchmark/r014/margin/README.md) · [第四轮复现](artifacts/benchmark/r014/history/README.md) · [仓库导航](#仓库导航) · [快速开始](#快速开始)
+[研究问题](#研究问题) · [实验发现](#实验发现) · [历史观测的作用](#历史观测的作用) · [第十二轮复现](artifacts/benchmark/r014/models/README.md) · [第十一轮复现](artifacts/benchmark/r014/stations/README.md) · [第十轮复现](artifacts/benchmark/r014/update/README.md) · [第九轮复现](artifacts/benchmark/r014/crosscheck/README.md) · [第八轮复现](artifacts/benchmark/r014/lead/README.md) · [第七轮复现](artifacts/benchmark/r014/shape/README.md) · [第六轮复现](artifacts/benchmark/r014/six/README.md) · [第五轮复现](artifacts/benchmark/r014/margin/README.md) · [第四轮复现](artifacts/benchmark/r014/history/README.md) · [仓库导航](#仓库导航) · [快速开始](#快速开始)
+
+## 第十二轮发现
+
+**三种时序分类器完成训练与分组留出测试。** 720 条工况只包含六种不同的入口波形。几何和波族都留出时，按 2.5 mm 标签复核，LSTM、Transformer、PatchTST 分类改编分别答对 585、563、566 题。同输入的逻辑回归答对 632 题。新增模型在本批数据上没有超过简单基线。
+
+GPT 另外完成 28 题文字和 28 题图表的候选筛选。每种输入共用一次上下文，各答对 28/28。题目给出了参考模拟结局，不能据此评价无候选表的水动力预测。独立图表抽查和分组结果分别记录。
+
+[模型接入与复现](artifacts/benchmark/r014/models/README.md) · [时序模型结果](artifacts/benchmark/r014/models/sequence_scores.csv) · [GPT 分组结果](artifacts/benchmark/r014/models/gpt_scores.csv) · [逐题抽查](artifacts/benchmark/r014/models/gpt_spot.csv)
 
 ## 第十一轮发现
 
@@ -167,6 +175,7 @@
 
 | 想了解的内容 | 入口 |
 |---|---|
+| R014 第十二轮 | [模型与接入协议](artifacts/benchmark/r014/models/README.md) · [时序预测](artifacts/benchmark/r014/models/sequence_scores.csv) · [GPT 试测](artifacts/benchmark/r014/models/gpt_scores.csv) |
 | R014 第十一轮 | [沿程记录](artifacts/benchmark/r014/stations/README.md) · [跨波形复核](artifacts/benchmark/r014/stations/overlaps.csv) · [模型结果](artifacts/benchmark/r014/stations/models.csv) |
 | R014 第十轮 | [观测与改判](artifacts/benchmark/r014/update/README.md) · [逐题记录](artifacts/benchmark/r014/update/cases.csv) · [模型试测](artifacts/benchmark/r014/update/diagnostics.csv) |
 | R014 第九轮 | [跨格式复算](artifacts/benchmark/r014/crosscheck/README.md) · [解析解](artifacts/benchmark/r014/crosscheck/verification.csv) · [水槽偏差](artifacts/benchmark/r014/crosscheck/timing.csv) |
@@ -224,11 +233,14 @@ python scripts/r014_stations_phase.py
 python scripts/r014_stations_transfer.py
 python scripts/r014_stations_recheck.py
 python scripts/r014_stations_model.py
+python scripts/r014_sequence.py
+python scripts/r014_gpt.py
+python scripts/r014_gpt_spot.py
 python scripts/audit_research_state.py
 python -m pytest -q --deselect=tests/test_bathymetry_intake.py::TestBathymetryIntake::test_build_is_deterministic
 ```
 
-上面的命令只跳过一项需要外部测深数据的测试。要运行完整测试，请按 [Tsho Rolpa 测深记录](artifacts/s7/R028_Tsho_Rolpa_bathymetry_intake_v0.1.md)核对文件来源和 SHA-256，将原始文件放在 `data/raw/tsho_rolpa/topobathymetry/Bathymetry_TSHO_ROLPA_16MAY.csv`，再执行 `python -m pytest -q`。
+上面的命令排除一项需要外部测深数据的测试。未安装 PyTorch 时，时序网络的训练测试也会自动跳过。需要训练和重载权重时请额外安装 `torch==2.7.0`。要运行完整测试，请按 [Tsho Rolpa 测深记录](artifacts/s7/R028_Tsho_Rolpa_bathymetry_intake_v0.1.md)核对文件来源和 SHA-256，将原始文件放在 `data/raw/tsho_rolpa/topobathymetry/Bathymetry_TSHO_ROLPA_16MAY.csv`，再执行 `python -m pytest -q`。
 
 如需浏览仓库自带的看板快照，可直接启动本地静态服务器。
 

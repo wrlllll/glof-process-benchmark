@@ -1,0 +1,4 @@
+key,mode,sha256,protocol,request,model,version,notices,answer
+2,chart,9aefdfb2d1205c51dd06585cdd1b33c8d21bf5de03f0d5518eaecc35ccf82a08,single,9aefdfb2d1205c51dd06585cdd1b33c8d21bf5de03f0d5518eaecc35ccf82a08,gpt-6.2-sol,codex-cli 0.179.0,7,Unknown
+7,chart,2a23dda9460832ed38dca3a8c3504c9bf5c5785c582bb32d972314a1750a315b,single,2a23dda9460832ed38dca3a8c3504c9bf5c5785c582bb32d972314a1750a315b,gpt-6.2-sol,codex-cli 0.179.0,7,Yes
+8,chart,06aa136970d77f47b0f43dd41bf0a9c10125a445faaa0b854f8300567d0f9378,single,06aa136970d77f47b0f43dd41bf0a9c10125a445faaa0b854f8300567d0f9378,gpt-6.2-sol,codex-cli 0.179.0,7,No
