@@ -1,3 +1,5 @@
+> **历史快照 · 已停止维护**　以下进度和编号仅代表旧版。当前使用 mainline-v2，R012 与 R013 仅完成传播先导，R014 进行合成协议审查。正式测试集未冻结。请以[公开状态](README.md)和[运行表](refine-logs/EXPERIMENT_TRACKER.md)为准。
+
 # Benchmark工程框架入口
 
 研究问题和路线选择由 [当前研究主线](RESEARCH_ROUTE_CURRENT.md) 定义；执行顺序见 [路线图](PROJECT_ROADMAP.md)、[实验计划](refine-logs/EXPERIMENT_PLAN.md) 和 [编号映射](refine-logs/MAINLINE_RUN_MAP.json)。

@@ -63,6 +63,16 @@ def audit() -> dict[str, object]:
         "archive/legacy_scope/LEGACY_ASSET_INDEX.md",
         "artifacts/benchmark/RESEARCH_AUDIT_20261209.md",
     ]
+    current = [r["run_id"] for r in mapping["runs"] if r["status"] == "IN_PROGRESS"]
+    if current != [mapping["next_run"]] or not matrix["next_run"].startswith(current[0]+"_"):
+        raise ValueError("Active run mismatch")
+    public = json.loads((REPO_ROOT / "artifacts/benchmark/unified_v01/status.json").read_text(encoding="utf8"))
+    if public["active_run"] != current[0] or public["active_run"] not in (REPO_ROOT/"README.md").read_text(encoding="utf8"):
+        raise ValueError("Public status mismatch")
+    if public["formal_test_frozen"] or public["independent_audit"] != "unavailable":
+        raise ValueError("Pilot status requires an explicit revision and new evidence")
+    from verify_u01 import verify
+    verified_files = verify()
     checked_links = 0
     for path in active_docs:
         doc = REPO_ROOT / path
@@ -76,6 +86,11 @@ def audit() -> dict[str, object]:
             checked_links += 1
     return {
         "status": "pass",
+        "formal_test_frozen": public["formal_test_frozen"],
+        "independent_audit": public["independent_audit"],
+        "evidence_level": public["evidence_level"],
+        "u01_development_files_checked": verified_files,
+        "frozen_scope": "legacy sensitivity pairs, scenarios and configurations only",
         "audit_scope": "planning_links_and_frozen_summary_consistency_only",
         "not_checked": [
             "all_configuration_trajectory_quality",
