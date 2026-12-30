@@ -1,7 +1,17 @@
-# 公开研究状态 · 合成协议开发
+# 灾害链演进推理能力 · 工作交接
 
-当前阶段为 **mainline-v2 / R014 · IN_PROGRESS**，工作范围是样本和评测协议审查。R012、R013 只完成湖内传播先导，未验证跨阶段推理。旧计划中的 R014 正式冻结目标已撤回。正式测试集尚未冻结，独立实验审计未取得结论。
+**v1.4 · 2026-12-30**　mainline-v2 / R014 开发审查中。U01 仅供开发。正式冰湖测试事件、正式 A/B/C 共同事件、合格独立替换事件均为 **0**。
 
-[公开说明](README.md) · [运行表](refine-logs/EXPERIMENT_TRACKER.md) · [合成数据卡](artifacts/benchmark/unified_v01/README.md) · [审计记录](EXPERIMENT_AUDIT.md)
+[研究主线与三问](RESEARCH_ROUTE_CURRENT.md) · [当前证据](CURRENT_WORK_SUMMARY.md) · [下一步](PROJECT_ROADMAP.md) · [实验计划](refine-logs/EXPERIMENT_PLAN.md)
 
-[查阅旧版存档](https://github.com/wrlllll/glof-process-benchmark/blob/18e7c3f/HANDOFF.md)
+灾害链仍在演进时，已有多模态大模型能否从截止时刻前的观测推断下一阶段所需的状态，结合环境条件，可靠判断这次事件是否会触发下一阶段？首个检验场景为冰岩体入湖、涌浪传播、完整坝顶漫顶。预测时刻设在波抵坝前。模型需要推断未来坝前来波，再结合湖盆、初始水位和坝体剖面，判断指定时间窗内是否达到漫顶判据。
+
+以 C 为主，A 与 B 用于诊断。新增工作先标明服务于哪一问、改变哪项资格或能排除什么解释。R014 的开发试测不用于排名。
+
+- v1.4.1 交付带来源、时钟、断面、精度和适用任务的场景记录。
+- v1.4.2 按同一事件关联，记下保留或排除的理由，核对留出、泄漏、图文读数与答案接口。
+- 统筹线分别检查 RQ1 可预测性边界、RQ2 判断可靠性与 RQ3 错误形成及传播，更新进度与证据边界。
+
+先核对图表和数表的读数、单位换算、直接给值判阈与选项顺序，再用通过检查的已有模型做同事件对照。同步寻找独立来波与完整过水记录，检查留出分组和信息泄漏。
+
+[更新前的版本](https://github.com/wrlllll/glof-process-benchmark/blob/638a276c2573a268a283b87ad886ddfde973cd50/HANDOFF.md)

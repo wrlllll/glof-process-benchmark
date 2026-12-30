@@ -1,8 +1,8 @@
 {
   "schema_version": "0.4",
-  "date": "2026-12-25",
+  "date": "2026-12-30",
   "decision": "pilot_only",
-  "paper_question": "Can estimated wave states support conditional overtopping decisions?",
+  "paper_question": "灾害链仍在演进时，已有多模态大模型能否从截止时刻前的观测推断下一阶段所需的状态，结合环境条件，可靠判断这次事件是否会触发下一阶段？",
   "frozen_foundation": {
     "P0": "scenario boundary, intervention semantics, evidence role, and validation",
     "P1": "low-fidelity adapter and traceable source-condition contract",
@@ -23,14 +23,14 @@
   "next_run": "R014_SYNTHETIC_PILOT",
   "run_namespace": "mainline-v2",
   "next_run_status": "IN_PROGRESS",
-  "active_task_contract": "artifacts\\benchmark\\unified_v01/README.md",
+  "active_task_contract": "artifacts/benchmark/unified_v01/README.md",
   "r012_completed_scope": "P2_pilot_only",
   "r012_remaining_scope": "historical_contract_superseded",
   "local_chain_label_status": "no_independent_handoff",
   "g2_final_pass": null,
-  "scope_revision": "pilot-20261225",
+  "scope_revision": "2026-12-30-hazard-chain-v1.4",
   "claim_namespace": "paper-20261210",
-  "paper_title": "面向冰湖涌浪漫顶的跨阶段推理评测设计——合成数据先导研究",
+  "paper_title": "面向冰湖灾害链演进的多模态大模型跨阶段推理能力评测",
   "historical_design": {
     "claims": [
       {
@@ -248,5 +248,21 @@
     "A_wave",
     "B_given_wave",
     "C_joint"
+  ],
+  "project_title": "多模态大模型的灾害链演进推理能力",
+  "research_questions": {
+    "RQ1": "outcome_identifiability",
+    "RQ2": "evidence_responsive_reasoning",
+    "RQ3": "error_formation_and_propagation"
+  },
+  "research_question_titles": {
+    "RQ1": "灾害链演进的可预测性边界",
+    "RQ2": "灾害链演进推理的可靠性",
+    "RQ3": "跨阶段推理的错误形成与传播"
+  },
+  "primary_task": "C",
+  "diagnostic_tasks": [
+    "A",
+    "B"
   ]
 }

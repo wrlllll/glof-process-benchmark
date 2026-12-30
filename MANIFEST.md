@@ -1,5 +1,9 @@
 # Research Output Manifest
 
+> **历史产物清单**　以下条目保留原版本语境，不用于判断当前资格。
+>
+> [研究主线](RESEARCH_ROUTE_CURRENT.md) · [进展](CURRENT_WORK_SUMMARY.md) · [计划](PROJECT_ROADMAP.md) · [U01 数据卡](artifacts/benchmark/unified_v01/README.md) · [R014 复算](artifacts/benchmark/r014/reproduce/README.md)
+
 > 历史产物账本。旧条目的Run编号属于legacy-v1，描述保留当时语义；当前mainline-v2映射与状态见refine-logs/MAINLINE_RUN_MAP.json和EXPERIMENT_TRACKER.md。
 
 | Timestamp | Skill | File | Stage | Description |

@@ -1,11 +1,15 @@
-> **历史快照 · 已停止维护**　以下进度和编号仅代表旧版。当前使用 mainline-v2，R012 与 R013 仅完成传播先导，R014 进行合成协议审查。正式测试集未冻结。请以[公开状态](README.md)和[运行表](refine-logs/EXPERIMENT_TRACKER.md)为准。
+# 面向冰湖灾害链演进的多模态大模型跨阶段推理能力评测
 
-# 项目说明入口
+**v1.4 · 2026-12-30**　mainline-v2 / R014 开发审查中。U01 仅供开发。正式冰湖测试事件、正式 A/B/C 共同事件、合格独立替换事件均为 **0**。
 
-当前项目说明见 [README](README.md)，有效工作见 [当前资产总结](CURRENT_WORK_SUMMARY.md)，Run顺序见 [路线图](PROJECT_ROADMAP.md)。
+灾害链仍在演进时，已有多模态大模型能否从截止时刻前的观测推断下一阶段所需的状态，结合环境条件，可靠判断这次事件是否会触发下一阶段？
 
-研究问题、可选路线、首篇范围与贡献定义见 [当前研究主线](RESEARCH_ROUTE_CURRENT.md)。
+首个检验场景为冰岩体入湖、涌浪传播、完整坝顶漫顶。预测时刻设在波抵坝前。模型需要推断未来坝前来波，再结合湖盆、初始水位和坝体剖面，判断指定时间窗内是否达到漫顶判据。窗口内未触发只描述该段时间。水槽用流量阈值判定，阈下仍可能有微量过水。漫顶本身不能推出侵蚀、溃口或下游洪水。
 
-论文故事见 [引言草稿](PAPER_INTRODUCTION.md)，当前进行中的任务见 [R012局部链契约](artifacts/benchmark/R012_local_chain_task_contract_v0.1.md)。
+1. **RQ1 灾害链演进的可预测性边界**　在什么时刻、哪些观测和误差范围内，能区分将触发与未触发的演进路径？
+2. **RQ2 灾害链演进推理的可靠性**　改变触发条件或补充同一事件的观测后，模型能否在该改判时改判、该保持时保持，在证据不足时保留判断？
+3. **RQ3 跨阶段推理的错误形成与传播**　判断偏差发生在来波估计、状态表达还是触发判别？纠正上游估计能修复哪些错误，又会引入哪些新错误？
 
-旧版总体说明已移至 [历史快照](archive/legacy_scope/pre_audit_20261209/PROJECT_OVERVIEW.md)。旧文件中的待做项和贡献承诺已失效。
+[研究主线](RESEARCH_ROUTE_CURRENT.md) · [进展](CURRENT_WORK_SUMMARY.md) · [计划](PROJECT_ROADMAP.md)
+
+[更新前的版本](https://github.com/wrlllll/glof-process-benchmark/blob/638a276c2573a268a283b87ad886ddfde973cd50/PROJECT_OVERVIEW.md)

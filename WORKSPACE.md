@@ -1,7 +1,9 @@
-# 公开研究状态 · 合成协议开发
+# 冰湖灾害链演进推理能力评测 · 导航
 
-当前阶段为 **mainline-v2 / R014 · IN_PROGRESS**，工作范围是样本和评测协议审查。R012、R013 只完成湖内传播先导，未验证跨阶段推理。旧计划中的 R014 正式冻结目标已撤回。正式测试集尚未冻结，独立实验审计未取得结论。
+**v1.4 · 2026-12-30**　mainline-v2 / R014 开发审查中。U01 仅供开发。正式冰湖测试事件、正式 A/B/C 共同事件、合格独立替换事件均为 **0**。
 
-[公开说明](README.md) · [运行表](refine-logs/EXPERIMENT_TRACKER.md) · [合成数据卡](artifacts/benchmark/unified_v01/README.md) · [审计记录](EXPERIMENT_AUDIT.md)
+[研究主线与三问](RESEARCH_ROUTE_CURRENT.md) · [当前证据](CURRENT_WORK_SUMMARY.md) · [下一步](PROJECT_ROADMAP.md) · [实验计划](refine-logs/EXPERIMENT_PLAN.md)
 
-[查阅旧版存档](https://github.com/wrlllll/glof-process-benchmark/blob/18e7c3f/WORKSPACE.md)
+[项目说明](PROJECT_OVERVIEW.md) · [工作交接](HANDOFF.md) · [数据与复算](MANIFEST.md) · [审计状态](EXPERIMENT_AUDIT.md)
+
+[更新前的版本](https://github.com/wrlllll/glof-process-benchmark/blob/638a276c2573a268a283b87ad886ddfde973cd50/WORKSPACE.md)
